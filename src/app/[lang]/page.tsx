@@ -1,37 +1,28 @@
 import { notFound } from "next/navigation";
-import { Areas } from "@/components/sections/Areas";
-import { Case } from "@/components/sections/Case";
 import { Clients } from "@/components/sections/Clients";
-import { Contact } from "@/components/sections/Contact";
-import { CycleScene } from "@/components/sections/CycleScene";
-import { Faq } from "@/components/sections/Faq";
+import { Closing } from "@/components/sections/Closing";
 import { Figures } from "@/components/sections/Figures";
-import { Founder } from "@/components/sections/Founder";
 import { Hero } from "@/components/sections/Hero";
-import { InvoiceScene } from "@/components/sections/InvoiceScene";
 import { Services } from "@/components/sections/Services";
-import { Support } from "@/components/sections/Support";
+import { Start } from "@/components/sections/Start";
+import { Why } from "@/components/sections/Why";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
+// Els blocs i l'ordre són els de l'apartat 4 del briefing v2.1.
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
   return (
     <>
-      <Hero t={t} />
-      <Clients t={t} />
-      <Services t={t} />
-      <Areas t={t} />
-      <InvoiceScene locale={lang} t={t} />
-      <CycleScene t={t} />
-      <Support t={t} />
+      <Hero locale={lang} t={t} />
+      <Services locale={lang} t={t} />
+      <Why t={t} />
       <Figures t={t} />
-      <Case locale={lang} t={t} />
-      <Founder locale={lang} t={t} />
-      <Faq t={t} />
-      <Contact locale={lang} t={t} />
+      <Start locale={lang} t={t} />
+      <Clients t={t} />
+      <Closing locale={lang} t={t} title={t.closing.title} text={t.closing.text} />
     </>
   );
 }

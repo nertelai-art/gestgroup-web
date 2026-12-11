@@ -366,45 +366,40 @@ Abans de publicar hem de confirmar cada punt:
 
 ## Com encaixa amb el web d'ara
 
-Això no és del briefing: és la nostra lectura de què toca a aquest repositori. **Encara no s'ha
-aplicat res**; el web continua com el va acceptar Gestgroup el 12-11-2026.
+Això no és del briefing: és com l'hem aplicat a aquest repositori, a la branca `feat/briefing-v2.1`.
+Producció ensenya el web d'abans fins que Gestgroup validi la previsualització.
 
 ### Adreces
 
-| Briefing (web vella) | Aquí | Estat |
-| --- | --- | --- |
-| `index.php` | `/[lang]` | Existeix; s'ha de refer |
-| `gestcost.php` | `/[lang]/gestcost` | No existeix |
-| `gesthelp.php` | `/[lang]/gesthelp` | No existeix |
-| `gestmentoring.php` | `/[lang]/gestmentoring` | No existeix |
-| `quienes-somos.php` | `/[lang]/empresa` | Existeix; reescriure (i decidir si canvia de ruta) |
-| `blog.php` («Actualidad») | — | No n'hi ha; només el cas `/[lang]/casos/mdm-intune-samsung` |
-| `contactar.php#reunion` | secció de contacte de la portada | No hi ha pàgina de contacte pròpia |
+| Briefing (web vella) | Aquí |
+| --- | --- |
+| `index.php` | `/[lang]` |
+| `gestcost.php` | `/[lang]/gestcost` |
+| `gesthelp.php` | `/[lang]/gesthelp` |
+| `gestmentoring.php` | `/[lang]/gestmentoring` |
+| `quienes-somos.php` | `/[lang]/quienes-somos` (abans `/empresa`, que hi redirigeix) |
+| `contactar.php#reunion` | `/[lang]/contacto#reunion` |
+| `blog.php` («Actualidad») | No n'hi ha: no és al menú ni al peu |
 
 Les redireccions de les adreces `.php` velles són a la PR #5 (`feat/go-live-prep`, en esborrany):
-caldrà afegir-hi `gestinnova.php` i apuntar-les a les rutes noves.
+caldrà afegir-hi `gestinnova.php` i apuntar-les a aquestes rutes.
 
-### El que xoca amb el que hi ha
+### Decisions nostres
 
-- **Posicionament.** El web presenta Gestgroup com a consultoria d'IT (CIO as a Service, LeanIT +
-  Kaizen, llicències, programari i maquinari). Tot això cau.
-- **Acció principal.** Ara és «demanar l'anàlisi gratuïta». Passa a ser «Reserva 20 minutos», i
-  «gratuito» queda prohibit.
-- **Escenes.** `Areas` (Gestor Global, l'esquema CIO amb sis àrees) i `Services` («Qué hacemos») no
-  tenen lloc al guió nou tal com són. La factura (`InvoiceScene`) baixa un 30% i gira al voltant de
-  l'estalvi: la xifra del briefing és 33 % i la paraula «ahorro» no pot sortir. El dial del mètode
-  (`CycleScene`) i el segell «Bajo control» del hero no surten al briefing.
-- **Xifres.** Les noves són quatre i fixes (4.4).
-- **Cas MDM / Intune / Samsung.** És gestió de dispositius: s'ha de preguntar si compta com a
-  comunicacions o és «IT general».
-- **Formulari.** Guanya camps (càrrec, línies o usuaris, servei d'interès, casella de privacitat) i ja
-  té destinació: `gestgroup@gestgroup.es`. Això tanca el «Pendent» del `CLAUDE.md`; l'enviament amb
-  Resend és a la PR #5.
-- **Legals.** El briefing vol tres enllaços (avís legal, privacitat, galetes). La PR #5 treu l'avís
-  legal perquè la seva web no en té: s'ha de resoldre abans de fusionar-la.
-- **Galetes.** Fins ara el web no en feia servir. Amb Microsoft Bookings incrustat n'hi haurà de
-  tercers: política de galetes i consentiment.
-- **Català.** El briefing només porta els textos en castellà.
+- **Es segueix el guió bloc per bloc.** De les escenes animades només queda la pila de factures del
+  hero, amb les etiquetes passades a comunicacions (no són text del briefing). Gestor Global, la factura
+  de l'estalvi, el dial del mètode, el tiquet del suport, les preguntes freqüents i la cita del CEO
+  s'han tret: o bé parlen d'IT general, o bé fan servir paraules prohibides.
+- **El cas MDM / Intune / Samsung s'ha tret** (gestió de dispositius i ciberseguretat). L'adreça
+  redirigeix a la portada.
+- **Fotos**: les tres de la seva web (de banc d'imatges), una per servei.
+- **Calendari de reserves**: pendent del seu enllaç de Microsoft Bookings (`NEXT_PUBLIC_BOOKINGS_URL`).
+  Sense, `#reunion` ensenya un avís amb el telèfon i el correu.
+- **Formulari**: camps i missatge del briefing. Encara no s'envia (l'enviament és a la PR #5).
+- **Legals**: tres enllaços al peu, com demana el briefing. L'avís legal és el que vam redactar
+  nosaltres; la PR #5 el treia, i s'ha de resoldre abans de fusionar-la.
+- **Català**: traducció nostra de tots els textos.
+- **Tancament de «Quiénes somos»**: el briefing no en porta; hi hem posat el de la portada.
 
 ## Pendent de confirmar amb Gestgroup
 

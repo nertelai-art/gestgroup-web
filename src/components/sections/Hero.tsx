@@ -1,19 +1,21 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { site } from "@/data/site";
+import Link from "next/link";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { routes } from "@/lib/routes";
 import { useReducedMotion, useScrollProgress } from "../scroll/scroll";
 import { chaos, heroState, SHEETS } from "./hero-phases";
 import { Words } from "./Words";
 
 /**
- * Primera pantalla: una pila desordenada de factures de paper, una per cada àrea que Gestgroup revisa.
+ * Primera pantalla: una pila desordenada de factures de comunicacions, com les que Gestgroup revisa.
  * En baixar, l'auditor hi marca en magenta el que sobra, les factures s'ordenen en una sola pila i hi
  * cau el segell «Bajo control». L'HTML porta la pila desordenada (el que es veu en arribar); amb
  * moviment reduït es pinta directament ordenada i segellada.
  */
-export function Hero({ t }: { t: Dictionary }) {
+export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
   const reduced = useReducedMotion();
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -52,8 +54,7 @@ export function Hero({ t }: { t: Dictionary }) {
 
         <div className="container-x relative grid h-full grid-rows-[auto_minmax(0,1fr)] gap-2 pb-4 pt-[calc(var(--header-h)+1.5rem)] md:grid-rows-1 md:items-center md:gap-10 md:pb-0 md:pt-[var(--header-h)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
           <div ref={copy}>
-            <p className="eyebrow reveal text-sky-light">{t.hero.eyebrow}</p>
-            <h1 id="hero-title" className="display reveal-words mt-5 text-[clamp(2.5rem,7vw,5.75rem)]">
+            <h1 id="hero-title" className="display reveal-words text-[clamp(2.25rem,5.6vw,4.75rem)]">
               <Words text={t.hero.titleStart} />
               <Words text={t.hero.titleHighlight} offset={startWords} className="gradient-text pb-[0.08em]" />
               <Words text={t.hero.titleEnd} offset={startWords + highlightWords} />
@@ -62,11 +63,11 @@ export function Hero({ t }: { t: Dictionary }) {
               {t.hero.lead}
             </p>
             <div className="reveal mt-8 flex flex-wrap items-center gap-3" style={{ "--i": 4 } as React.CSSProperties}>
-              <a href="#contacto" className="btn btn-primary">
-                {t.hero.cta} <span className="arrow" aria-hidden>→</span>
-              </a>
-              <a href={site.phoneHref} className="btn btn-ghost">
-                {t.hero.call} · <span className="num">{site.phone}</span>
+              <Link href={routes.booking(locale)} className="btn btn-primary">
+                {t.hero.cta}
+              </Link>
+              <a href="#servicios" className="btn btn-ghost">
+                {t.hero.secondary}
               </a>
             </div>
           </div>

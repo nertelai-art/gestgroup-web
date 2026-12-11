@@ -1,30 +1,28 @@
 # Gestgroup — web
 
-Web nova de Gestgroup (gestgroup.es), acceptada pel client el 12-11-2026: consultoria IT de Girona que revisa les factures de
-comunicacions, llicències, programari i maquinari de les empreses i n'optimitza el cost (CIO as a
-Service, LeanIT + Kaizen), amb helpdesk 24/7 sense permanència i un departament d'innovació. Públic:
-pimes i empreses sense departament d'IT propi. Acció principal: **demanar l'anàlisi gratuïta** (formulari
-o trucada). Idiomes: castellà (per defecte, com la seva web) i català.
+Web nova de Gestgroup (gestgroup.es): **especialistes en comunicacions d'empresa**, de Girona. Negocien
+amb els operadors, controlen les factures i donen suport 24/7 amb resposta en 20 minuts. Tres línies de
+servei: **Gestcost**, **GestHelp** i **GestMentoring**. Acció principal: **«Reserva 20 minutos»** (una
+reunió al Microsoft Bookings del comercial). Idiomes: castellà (per defecte, com la seva web) i català.
 
 Les regles de casa (`~/.claude/CLAUDE.md`) valen aquí. Això és el que és propi d'aquest repositori.
 
-## Briefing v2.1: el web ha de canviar (pendent d'aplicar)
+## Briefing v2.1: el guió del web
 
-L'11-12-2026 Gestgroup va passar un briefing nou (`docs/briefing-v2.1.md`, transcripció sencera) que
-**canvia què és l'empresa al web**: només comunicacions d'empresa, amb tres línies (Gestcost, GestHelp,
-GestMentoring), i l'acció principal passa a ser **«Reserva 20 minutos»** (Microsoft Bookings incrustat).
-Encara no s'ha aplicat: la resta d'aquest fitxer descriu el web tal com és ara. Qualsevol feina nova de
-contingut segueix el briefing, no el paràgraf de dalt.
+L'11-12-2026 Gestgroup va passar un briefing (`docs/briefing-v2.1.md`, transcripció sencera) que canvia
+què és l'empresa al web: deixa de ser consultoria d'IT i passa a ser només comunicacions. La branca
+`feat/briefing-v2.1` l'aplica; **producció encara ensenya el web d'abans** (el que Gestgroup va acceptar
+el 12-11-2026) fins que validin la previsualització.
 
 - Els textos del briefing es copien literals i no s'amplien.
 - Prohibit a tot arreu (textos, alt, metadades, URLs, noms de fitxer): «ahorro» i derivades;
   «gratis», «gratuito», «sin coste», «sin compromiso»; anglicismes visibles (SLA, RFP, CTO, CIO,
   blog…; excepció: GestMentoring); «telecomunicaciones» i «voz, fijo y móvil» (es diu «conectividad» o
-  «comunicaciones»); i qualsevol servei d'IT general.
+  «comunicaciones»); i qualsevol servei d'IT general. Hi ha una prova que ho fa complir als diccionaris
+  (`dictionaries.test.ts`), també en català («estalvi», «gratuït»…).
 - Ni preus, ni imports, ni durades, ni la facturació.
-- Cap sistema de reserves propi.
-- Abans d'aplicar-lo, mira «Com encaixa amb el web d'ara» i «Pendent de confirmar» d'aquell fitxer:
-  hi ha escenes que no tenen lloc al guió nou i preguntes obertes amb Gestgroup.
+- Cap sistema de reserves propi: el calendari és el seu Microsoft Bookings, incrustat.
+- Cap botó apunta a `#`: les adreces internes surten de `src/lib/routes.ts`.
 
 ## Ordres
 
@@ -38,34 +36,30 @@ contingut segueix el briefing, no el paràgraf de dalt.
 
 ## Contingut
 
-- **Tot el que es diu del client és real** i surt de la seva web o de les fonts de `docs/fonts.md`.
-  El que no quadra o falta és a «Pendent de confirmar» d'aquell fitxer; no s'inventa.
-- La factura de l'escena és un **exemple il·lustratiu** (`src/data/invoice.ts`) i el web ho diu.
-  Ha de baixar exactament el 30% (hi ha una prova).
-- Textos a `src/i18n/dictionaries/`. El castellà és la referència de tipus: el català ha de tenir les
-  mateixes claus i llistes (hi ha una prova). Dades a `src/data/`.
+- **Tot el que es diu del client és seu**: surt del briefing v2.1 o, el que ve d'abans, de
+  `docs/fonts.md`. El que no quadra o falta és a «Pendent de confirmar» de `docs/briefing-v2.1.md`.
+- Textos a `src/i18n/dictionaries/`. El castellà és la referència de tipus i és **literal del briefing**;
+  el català és traducció nostra (l'han de validar) i ha de tenir les mateixes claus i llistes (hi ha una
+  prova). Dades a `src/data/`.
+- Les tres pàgines de servei són dades (`servicePages`, amb els tipus de `src/i18n/types.ts`): una llista
+  de blocs (`cards`, `list`, `statement`) que pinta `ServiceView`.
+- El que **no** és del briefing i hem posat nosaltres: les etiquetes de la pila de factures del hero,
+  els títols de les dades de contacte, «Escríbenos», els errors del formulari i el tancament de
+  «Quiénes somos» (reaprofita el de la portada).
 
 ## Escenes
 
-- Escenes guiades pel scroll, sense three.js: la primera pantalla (pila de factures en 3D CSS que
-  l'auditor marca, s'ordena i rep el segell «Bajo control»), Gestor Global (`Areas`: l'esquema CIO, el
-  logotip de Gestgroup al centre i les sis àrees que s'encenen), la factura (`InvoiceScene`) i el dial
-  del mètode (`CycleScene`). La coreografia va en fitxers `*-phases.ts` de TypeScript pur, amb proves.
-- «Qué hacemos» (`Services`) no és una escena: una fila per servei, foto i text junts, alternant el
-  costat. En entrar, la foto s'obre cap al text i després apareix el text (`.reveal-group` de
-  `RevealObserver`). L'usuari no volia gràfics ni dades aquí, i la foto fixa amb cortina li va semblar
-  un embolic (23-10-2026).
-- `Areas` només passa a mode fix (`data-mode="scroll"`) un cop hidratat i sense moviment reduït; sense
-  JS es veu com a secció normal amb tot el contingut.
+- Només en queda una: la primera pantalla (pila de factures de comunicacions en 3D CSS que l'auditor
+  marca, s'ordena i rep el segell «Bajo control»). La coreografia és a `hero-phases.ts`, TypeScript pur
+  amb proves. Gestor Global (l'esquema CIO), la factura de l'estalvi, el dial LeanIT i el tiquet del
+  suport es van treure amb el briefing v2.1: són a l'historial de git, abans de `feat/briefing-v2.1`.
 - La primera pantalla porta a l'HTML la pila desordenada (el que es veu en arribar), no l'estat final:
   és l'única excepció. Amb moviment reduït es pinta ordenada i segellada.
 - Res de xips de xifres flotants ni del logotip girant: l'usuari els va trobar «molt d'IA» (23-10-2026).
 - Progrés en refs i DOM tocat directament des del scroll (`useScrollProgress`); mai `setState` per
   fotograma. S'actualitza a l'esdeveniment, sense rAF: en un panell de navegador amagat el rAF no corre.
-- Cada escena té l'estat final a l'HTML i respecta `prefers-reduced-motion`.
+- La resta de blocs entren amb `.reveal` (`RevealObserver`) i respecten `prefers-reduced-motion`.
 - Direcció visual i logotip: `docs/direccio-visual.md`. El logotip és redibuixat i provisional.
-- Les coordenades dels SVG calculades amb sin/cos s'arrodoneixen (`pointAt`): Node i el navegador no
-  coincideixen a l'últim decimal i donava error d'hidratació.
 
 ## Temes
 
@@ -78,23 +72,28 @@ contingut segueix el briefing, no el paràgraf de dalt.
 
 ## Portada
 
-- Hero → clients → «Qué hacemos» (fotos i una frase per servei) → «Gestor Global» (l'esquema CIO) → la
-  factura → el mètode → «Soporte 24/7» (el tiquet i el helpdesk) → xifres → cas → filosofia →
-  preguntes → contacte. L'usuari va demanar «Qué hacemos» i Gestor Global més entenedors i animats
-  (23-10-2026): cada servei, una peça que l'explica sense haver de llegir-ho tot.
+- L'ordre és el de l'apartat 4 del briefing: hero → «Tres formas de ayudarte» (`#servicios`, una targeta
+  per servei) → «Especialistas, no generalistas» → xifres → «Cómo empezamos» → clients → tancament.
 
 ## Pàgines
 
-- `/[lang]` portada, `/[lang]/empresa` (Compañía), `/[lang]/casos/mdm-intune-samsung` (el cas del seu
-  blog), `/[lang]/aviso-legal`, `/[lang]/privacidad` i `/[lang]/cookies`. Les legals són en castellà en
-  tots dos idiomes (`lang="es"`), com a la seva web.
+- `/[lang]` portada, `/[lang]/gestcost`, `/[lang]/gesthelp`, `/[lang]/gestmentoring`,
+  `/[lang]/quienes-somos`, `/[lang]/contacto` (amb `#reunion`, on porten tots els botons «Reserva 20
+  minutos»), `/[lang]/aviso-legal`, `/[lang]/privacidad` i `/[lang]/cookies`. Les legals són en castellà
+  en tots dos idiomes (`lang="es"`), com a la seva web.
+- `/[lang]/empresa` i `/[lang]/casos/…` (el web d'abans) redirigeixen des de `next.config.ts`.
 - `src/proxy.ts` només fa la redirecció de l'arrel a l'idioma del navegador.
 
 ## Pendent
 
-- **El formulari no s'envia enlloc**: `/api/contact` valida i respon `delivered: false`. Cal decidir
-  amb Gestgroup on han d'arribar les sol·licituds (correu o CRM) abans de publicar-lo de debò.
-- Avís legal redactat per nosaltres i taules de galetes de la web vella: vegeu `docs/fonts.md`.
+- **El calendari de reserves no hi és**: Gestgroup ens ha de passar la seva pàgina de Microsoft Bookings.
+  Va a `NEXT_PUBLIC_BOOKINGS_URL`; mentre no hi sigui, `#reunion` ensenya un avís amb el telèfon i el
+  correu. Quan hi sigui, la política de galetes ha de dir que hi ha un servei de Microsoft incrustat.
+- **El formulari no s'envia enlloc**: `/api/contact` valida i respon `delivered: false`. Ha d'arribar a
+  `gestgroup@gestgroup.es`; l'enviament (Resend) és a la PR #5.
+- **«Actualidad»** no és al menú ni al peu: aquest web no té notícies. S'ha de decidir amb Gestgroup.
+- La traducció al català, el cas MDM (tret), l'avís legal i la resta de preguntes: «Pendent de
+  confirmar» de `docs/briefing-v2.1.md`.
 - `og:image` pròpia.
 
 ## Ja no és una demo

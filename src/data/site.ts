@@ -1,4 +1,4 @@
-// Dades reals de Gestgroup (gestgroup.es, consultada el 23-10-2026; vegeu docs/fonts.md).
+// Dades reals de Gestgroup (gestgroup.es, consultada el 23-10-2026, i el briefing v2.1; vegeu docs/).
 
 export const site = {
   name: "Gestgroup",
@@ -30,6 +30,11 @@ export const site = {
   copyrightYear: 2026,
   /** Adreça pública del web nou. Es canvia quan passi al domini del client. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://gestgroup-web.vercel.app",
+  /**
+   * Pàgina de Microsoft Bookings de Gestgroup (briefing 9.1). Ens l'han de passar: mentre no hi sigui,
+   * la zona de reserva ensenya un avís en lloc del calendari.
+   */
+  bookingsUrl: process.env.NEXT_PUBLIC_BOOKINGS_URL ?? "",
 } as const;
 
 /** Logos de clients que Gestgroup ja ensenya a la seva web, en el mateix ordre. */
