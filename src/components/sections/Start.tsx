@@ -13,16 +13,17 @@ const ticks = Array.from({ length: 60 }, (_, minute) => minute);
  * avançar l'agulla i encén els passos (CSS, globals.css). L'HTML porta l'estat final: els 20 minuts
  * marcats i els tres passos a la vista.
  *
- * És l'escena fosca de la portada (.scene-dark) i en fa de tancament: el rètol «¿Hablamos 20 minutos?»
- * del briefing (4.7) repetia la mateixa crida just a sota i l'usuari el va treure (11-12-2026).
+ * Fa de tancament de la portada: el rètol «¿Hablamos 20 minutos?»
+ * del briefing (4.7) repetia la mateixa crida just a sota i l'usuari el va treure (11-12-2026). Va ser
+ * una escena fosca unes hores; l'usuari la va voler en clar com la resta.
  */
 export function Start({ locale, t }: { locale: Locale; t: Dictionary }) {
   const gradient = useId().replace(/:/g, "");
   return (
-    <section id="como-empezamos" aria-labelledby="como-empezamos-title" className="dial-scene scene-dark relative">
+    <section id="como-empezamos" aria-labelledby="como-empezamos-title" className="dial-scene relative">
       <div className="dial-sticky flex items-center overflow-hidden pb-16 pt-[calc(var(--header-h)+1.5rem)] lg:py-28">
         <span aria-hidden className="bubble -left-20 top-[14%] size-64 max-md:hidden" />
-        <span aria-hidden className="aurora -right-40 -top-40 size-[34rem] opacity-40" />
+        <span aria-hidden className="aurora -right-40 -top-40 size-[34rem] opacity-20" />
         <span aria-hidden className="blob -right-28 bottom-[-9rem] size-72 max-md:size-44" />
         {/* Mòbil: titular i esfera en una fila, i els passos a sota. Escriptori: l'esfera ocupa la columna dreta. */}
         <div className="container-x relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-7 lg:grid-cols-[1.1fr_0.9fr] lg:gap-x-16 lg:gap-y-10">

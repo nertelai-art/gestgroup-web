@@ -64,8 +64,14 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
 - **Dues coses s'aparten del briefing perquè l'usuari ho va demanar** (11-12-2026): la portada no té el
   tancament «¿Hablamos 20 minutos?» (4.7), i la pàgina de contacte té un sol titular, el de la reserva
   (fora «Hablemos 20 minutos»). S'ha de dir a Gestgroup.
-- «Cómo empezamos» és una **escena fosca** (`.scene-dark`): redefineix els tokens del tema fosc dins
-  d'un tram de la pàgina. És l'única excepció al tema clar.
+- «Cómo empezamos» va ser una escena fosca unes hores (11-12-2026) i l'usuari la va voler en clar com
+  la resta: no hi ha cap tram fosc dins del tema clar, i no s'hi torna.
+- **El que hem afegit nosaltres i no és al briefing** (11-12-2026, apartat 6 de
+  `docs/redisseny-2026-12.md`): el diagnòstic de cinc preguntes (`/[lang]/diagnostico`,
+  `src/lib/diagnosis.ts` amb proves, i la crida de la portada), i a «Quiénes somos» el retrat i la cita
+  del fundador, «Quién te atiende» i l'entrevista del pòdcast (`Interview`, que no carrega res de YouTube
+  fins que es prem). Noms, càrrecs, cita, permís del vídeo i preguntes: pendents que Gestgroup ho confirmi.
+- **No hi ha pàgina de casos d'èxit**: no n'hi ha cap de publicat enlloc i no se n'inventen.
 - Les seccions amb taques retallen només de costat (`overflow-x-clip`): amb `overflow-hidden` les
   rodones quedaven tallades rectes pel caire de la secció.
 - El selector d'idioma és `LanguageMenu` (desplegable amb bandera); un idioma nou s'afegeix a
@@ -101,13 +107,14 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
 
 ## Portada
 
-- L'ordre és el de l'apartat 4 del briefing: hero → «Tres formas de ayudarte» (`#servicios`, una targeta
-  per servei) → «Especialistas, no generalistas» → xifres → «Cómo empezamos» → clients → tancament.
+- L'ordre és el de l'apartat 4 del briefing, amb dos blocs nostres pel mig: hero → «Tres formas de
+  ayudarte» (`#servicios`, una targeta per servei) → crida al diagnòstic → «Especialistas, no
+  generalistas» → xifres → «Cómo empezamos» → clients → entrevista. Sense el tancament (4.7).
 
 ## Pàgines
 
 - `/[lang]` portada, `/[lang]/gestcost`, `/[lang]/gesthelp`, `/[lang]/gestmentoring`,
-  `/[lang]/quienes-somos`, `/[lang]/contacto` (amb `#reunion`, on porten tots els botons «Reserva 20
+  `/[lang]/quienes-somos`, `/[lang]/diagnostico`, `/[lang]/contacto` (amb `#reunion`, on porten tots els botons «Reserva 20
   minutos»), `/[lang]/aviso-legal`, `/[lang]/privacidad` i `/[lang]/cookies`. Les legals són en castellà
   en tots dos idiomes (`lang="es"`), com a la seva web.
 - `/[lang]/empresa` i `/[lang]/casos/…` (el web d'abans) redirigeixen des de `next.config.ts`.

@@ -172,3 +172,54 @@ sabem si ja el tenen muntat**: el briefing el dona per fet però no en porta l'e
 6. **Casos d'èxit**: una pàgina per cas (problema, què es va fer, resultat) amb el logo del client. Cal
    material seu: no en tenim cap de comunicacions (el d'abans era de gestió de dispositius).
 7. **L'equip a «Quiénes somos»**: fotos i càrrecs dels tres socis. No en tenim cap foto.
+
+## 6. Tercera volta (11-12-2026): diagnòstic, «Quiénes somos» i l'entrevista
+
+L'usuari va demanar: fer el diagnòstic, tornar «Cómo empezamos» al tema clar (l'havíem fet fosca a la
+segona volta per donar contrast i no li va agradar), refer «Quiénes somos» perquè s'hi vegi qui són, i
+casos d'èxit «com el vídeo de YouTube», buscant informació a internet.
+
+### Què s'ha trobat buscant
+
+- **No hi ha casos d'èxit publicats enlloc**: ni a gestgroup.es, ni a gestcost.com, ni ressenyes, ni
+  premsa. Només fitxes de directori, LinkedIn i el pòdcast. Per tant **no s'ha fet cap pàgina de casos**:
+  inventar-ne seria mentir en nom del client. La prova que sí que hi ha (i s'ha fet servir) és l'entrevista.
+- **gestgroup.es/quienes-somos.php**: l'única foto real és el retrat de l'Albert Giró (ja el teníem,
+  `albert-giro.webp`); la resta són de banc d'imatges. Hi ha un text seu en primera persona sobre com va
+  començar el 2010; la segona meitat parla d'ampliar cap a IT i no es fa servir.
+- **`Gestgroup_Quienes_Somos_3.0.pdf`**: porta dos retrats (pàgina de contacte, «ALBERT & CRISTIAN»),
+  sense càrrecs. Són `equipo-albert.webp` i `equipo-cristian.webp`.
+- **LinkedIn** (es.linkedin.com/company/gestgroup): empresa del 2010, l'Albert Giró com a responsable i
+  un Cristian Borrego a l'equip. D'aquí surt el segon cognom.
+- **El vídeo**: l'Albert porta la part comercial, en Cristian l'atenció al client i en Paco la tècnica.
+  D'aquí surten els càrrecs. D'en Paco no tenim foto ni cognom, i no surt al web.
+
+### Què s'ha fet
+
+| Bloc | On | D'on surt |
+|---|---|---|
+| Diagnòstic de cinc preguntes | `/[lang]/diagnostico`, crida a la portada sota els serveis, enllaç al peu | Preguntes i criteri **nostres**, a partir dels tres serveis del briefing (`src/lib/diagnosis.ts`) |
+| Retrat del fundador a la capçalera de «Quiénes somos» | `AboutView` | La seva web |
+| Cita del fundador | `people.quote` | La seva web, retallada abans de la part d'IT i amb la puntuació polida |
+| «Quién te atiende» (dos retrats) | `people.items` | PDF corporatiu (fotos), LinkedIn i el vídeo (cognom i càrrecs) |
+| Entrevista | «Quiénes somos» i final de la portada (`Interview`) | El pòdcast «Gana & Sé Feliz» (YouTube `zGlUmBO57xs`), des del minut 29, que és on apuntava el seu enllaç |
+
+El diagnòstic no desa ni envia res: el resultat es calcula al navegador. «Enviar mis respuestas» deixa el
+resum a `sessionStorage` (`gg-diagnostico`) i el formulari de contacte el posa al missatge. L'entrevista
+no carrega res de YouTube fins que es prem (cartell nostre; reproductor de `youtube-nocookie.com`).
+
+### Què s'ha de confirmar amb Gestgroup (afegit a la llista de l'apartat 4)
+
+1. Que el segon retrat és en **Cristian Borrego** i que els càrrecs són «Fundador» i «Atención al
+   cliente». Hem evitat «CEO» perquè el briefing no vol anglicismes.
+2. Si hi ha de sortir **en Paco** (i la seva foto), i fotos de més resolució de tots tres: el retrat de
+   la capçalera fa 350 × 525 px.
+3. Que els va bé la **cita** tal com queda, i que la podem traduir.
+4. **Permís** per incrustar l'entrevista (seu i del pòdcast), i si volen que comenci al minut 29.
+5. Les **cinc preguntes del diagnòstic**, les opcions i quin servei recomana cada resposta.
+6. **Casos reals**: client, problema, què es va fer i resultat (sense imports: el briefing no en vol).
+7. Dir-los que el diagnòstic, la crida de la portada, la cita, l'equip i l'entrevista **no són al
+   briefing**.
+
+Nosaltres, quan es publiqui: la política de galetes ha de dir que hi ha un vídeo de YouTube incrustat
+(és text legal seu, no l'hem tocat).

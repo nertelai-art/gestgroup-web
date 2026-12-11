@@ -286,6 +286,71 @@ const ca: Dictionary = {
     text: "Potser l'enllaç és antic. El que buscaves segurament és a la pàgina principal.",
     back: "Ves a l'inici",
   },
+  // El que segueix NO és del briefing. La cita és de l'Albert a la seva web actual (quienes-somos.php),
+  // retallada on passa a parlar d'IT i polida de puntuació; els noms i els retrats, del PDF corporatiu; el
+  // segon cognom i els càrrecs, de LinkedIn i de l'entrevista: s'han de confirmar. Les preguntes del
+  // diagnòstic les hem escrit nosaltres a partir dels serveis del briefing: Gestgroup les ha de validar.
+  people: {
+    founderAlt: "Albert Giró, fundador de Gestgroup",
+    quote: "Quan l'any 2010 començo amb Gestcost com a analista i gestor en les comunicacions, ni els més propers creien en aquest projecte; només jo. Gràcies a la constància, a no renunciar als teus ideals i a escoltar molt els meus clients, hem arribat amb tota la humilitat on som avui.",
+    title: "Qui t'atén",
+    items: [
+      { name: "Albert Giró", role: "Fundador", alt: "Retrat d'Albert Giró" },
+      { name: "Cristian Borrego", role: "Atenció al client", alt: "Retrat de Cristian Borrego" },
+    ],
+  },
+  interview: {
+    title: "Gestgroup, explicat pel seu fundador",
+    text: "L'Albert Giró explica al pòdcast Gana & Sé Feliz com va néixer Gestcost i per què el servei va abans que el preu.",
+    play: "Veure l'entrevista",
+    note: "El vídeo es carrega des de YouTube en prémer.",
+    frameTitle: "Entrevista a Albert Giró al pòdcast Gana & Sé Feliz",
+  },
+  diag: {
+    meta: {
+      title: "Diagnòstic de les teves comunicacions | Gestgroup",
+      description: "Cinc preguntes per saber per on començar a posar les teves comunicacions sota control.",
+    },
+    teaser: {
+      title: "Com estan les teves comunicacions?",
+      text: "Cinc preguntes i sabràs per on començaríem.",
+      cta: "Fes el diagnòstic",
+    },
+    title: "Diagnòstic de les teves comunicacions",
+    lead: "Cinc preguntes. En acabar et diem per on començaríem.",
+    progress: "Pregunta {n} de {total}",
+    back: "Anterior",
+    questions: [
+      {
+        q: "Quantes línies o usuaris gestiona la teva empresa?",
+        options: ["Menys de 10", "Entre 10 i 50", "Entre 50 i 200", "Més de 200"],
+      },
+      {
+        q: "Qui revisa les factures dels teus operadors?",
+        options: ["Ningú les revisa a fons", "Administració, quan pot", "Una persona dedicada", "Un proveïdor extern"],
+      },
+      {
+        q: "Quan venç el contracte amb el teu operador?",
+        options: ["En menys de sis mesos", "Entre sis mesos i un any", "D'aquí a més d'un any", "No ho sé"],
+      },
+      {
+        q: "Quan hi ha una incidència, quant triguen a respondre't?",
+        options: ["Minuts", "Hores", "Dies", "Depèn de amb qui parli"],
+      },
+      {
+        q: "Qui porta la tecnologia a la teva empresa?",
+        options: ["Ningú en concret", "Un tècnic intern", "Un responsable d'informàtica", "Un proveïdor extern"],
+      },
+    ],
+    result: {
+      title: "Per aquí començaríem",
+      text: "Segons les teves respostes, això és el que més et pot ajudar. Ho mirem amb tu en 20 minuts.",
+      fine: "Ho tens ben encaminat. Tot i així, en 20 minuts ho contrastem amb tu amb dades.",
+      send: "Enviar les meves respostes",
+      again: "Repetir el diagnòstic",
+      summary: "Les meves respostes al diagnòstic:",
+    },
+  },
 };
 
 export default ca;

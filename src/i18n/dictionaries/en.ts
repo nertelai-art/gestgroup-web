@@ -286,6 +286,71 @@ const en: Dictionary = {
     text: "The link may be out of date. What you were looking for is probably on the home page.",
     back: "Go to the home page",
   },
+  // El que segueix NO és del briefing. La cita és de l'Albert a la seva web actual (quienes-somos.php),
+  // retallada on passa a parlar d'IT i polida de puntuació; els noms i els retrats, del PDF corporatiu; el
+  // segon cognom i els càrrecs, de LinkedIn i de l'entrevista: s'han de confirmar. Les preguntes del
+  // diagnòstic les hem escrit nosaltres a partir dels serveis del briefing: Gestgroup les ha de validar.
+  people: {
+    founderAlt: "Albert Giró, founder of Gestgroup",
+    quote: "When I started Gestcost in 2010 as a communications analyst and manager, not even those closest to me believed in the project; only I did. Thanks to perseverance, to not giving up on your ideals and to listening closely to my clients, we have humbly reached where we are today.",
+    title: "Who looks after you",
+    items: [
+      { name: "Albert Giró", role: "Founder", alt: "Portrait of Albert Giró" },
+      { name: "Cristian Borrego", role: "Customer service", alt: "Portrait of Cristian Borrego" },
+    ],
+  },
+  interview: {
+    title: "Gestgroup, in its founder's words",
+    text: "On the Gana & Sé Feliz podcast, Albert Giró explains how Gestcost began and why service comes before price. Interview in Spanish.",
+    play: "Watch the interview",
+    note: "The video loads from YouTube when you press play.",
+    frameTitle: "Interview with Albert Giró on the Gana & Sé Feliz podcast",
+  },
+  diag: {
+    meta: {
+      title: "Communications check-up | Gestgroup",
+      description: "Five questions to find out where to start getting your communications under control.",
+    },
+    teaser: {
+      title: "How are your communications doing?",
+      text: "Five questions and you will know where we would start.",
+      cta: "Take the check-up",
+    },
+    title: "Your communications check-up",
+    lead: "Five questions. At the end we tell you where we would start.",
+    progress: "Question {n} of {total}",
+    back: "Previous",
+    questions: [
+      {
+        q: "How many lines or users does your company manage?",
+        options: ["Fewer than 10", "Between 10 and 50", "Between 50 and 200", "More than 200"],
+      },
+      {
+        q: "Who checks your operators' invoices?",
+        options: ["Nobody checks them thoroughly", "Admin, when they can", "A dedicated person", "An external provider"],
+      },
+      {
+        q: "When does the contract with your operator end?",
+        options: ["In less than six months", "In six months to a year", "In more than a year", "I don't know"],
+      },
+      {
+        q: "When there is an incident, how long does it take to get a reply?",
+        options: ["Minutes", "Hours", "Days", "It depends on who I speak to"],
+      },
+      {
+        q: "Who looks after technology in your company?",
+        options: ["Nobody in particular", "An in-house technician", "A head of IT", "An external provider"],
+      },
+    ],
+    result: {
+      title: "This is where we would start",
+      text: "Based on your answers, this is what can help you most. We go through it with you in 20 minutes.",
+      fine: "You are on the right track. Even so, in 20 minutes we can check it with you against the data.",
+      send: "Send my answers",
+      again: "Take the check-up again",
+      summary: "My check-up answers:",
+    },
+  },
 };
 
 export default en;

@@ -290,6 +290,71 @@ const es = {
     text: "Puede que el enlace sea antiguo. Lo que buscabas seguramente está en la página principal.",
     back: "Ir al inicio",
   },
+  // El que segueix NO és del briefing. La cita és de l'Albert a la seva web actual (quienes-somos.php),
+  // retallada on passa a parlar d'IT i polida de puntuació; els noms i els retrats, del PDF corporatiu; el
+  // segon cognom i els càrrecs, de LinkedIn i de l'entrevista: s'han de confirmar. Les preguntes del
+  // diagnòstic les hem escrit nosaltres a partir dels serveis del briefing: Gestgroup les ha de validar.
+  people: {
+    founderAlt: "Albert Giró, fundador de Gestgroup",
+    quote: "Cuando en el año 2010 empiezo con Gestcost como analista y gestor en las comunicaciones, ni mis más allegados creían en este proyecto; solo yo. Gracias a la constancia, a no renunciar a tus ideales y a escuchar mucho a mis clientes, hemos llegado con toda la humildad donde hoy estamos.",
+    title: "Quién te atiende",
+    items: [
+      { name: "Albert Giró", role: "Fundador", alt: "Retrato de Albert Giró" },
+      { name: "Cristian Borrego", role: "Atención al cliente", alt: "Retrato de Cristian Borrego" },
+    ],
+  },
+  interview: {
+    title: "Gestgroup, contado por su fundador",
+    text: "Albert Giró explica en el pódcast Gana & Sé Feliz cómo nació Gestcost y por qué el servicio va antes que el precio.",
+    play: "Ver la entrevista",
+    note: "El vídeo se carga desde YouTube al pulsar.",
+    frameTitle: "Entrevista a Albert Giró en el pódcast Gana & Sé Feliz",
+  },
+  diag: {
+    meta: {
+      title: "Diagnóstico de tus comunicaciones | Gestgroup",
+      description: "Cinco preguntas para saber por dónde empezar a poner tus comunicaciones bajo control.",
+    },
+    teaser: {
+      title: "¿Cómo están tus comunicaciones?",
+      text: "Cinco preguntas y sabrás por dónde empezaríamos.",
+      cta: "Haz el diagnóstico",
+    },
+    title: "Diagnóstico de tus comunicaciones",
+    lead: "Cinco preguntas. Al acabar te decimos por dónde empezaríamos.",
+    progress: "Pregunta {n} de {total}",
+    back: "Anterior",
+    questions: [
+      {
+        q: "¿Cuántas líneas o usuarios gestiona tu empresa?",
+        options: ["Menos de 10", "Entre 10 y 50", "Entre 50 y 200", "Más de 200"],
+      },
+      {
+        q: "¿Quién revisa las facturas de tus operadores?",
+        options: ["Nadie las revisa a fondo", "Administración, cuando puede", "Una persona dedicada", "Un proveedor externo"],
+      },
+      {
+        q: "¿Cuándo vence el contrato con tu operador?",
+        options: ["En menos de seis meses", "Entre seis meses y un año", "Dentro de más de un año", "No lo sé"],
+      },
+      {
+        q: "Cuando hay una incidencia, ¿cuánto tardan en responderte?",
+        options: ["Minutos", "Horas", "Días", "Depende de con quién hable"],
+      },
+      {
+        q: "¿Quién lleva la tecnología en tu empresa?",
+        options: ["Nadie en concreto", "Un técnico interno", "Un responsable de informática", "Un proveedor externo"],
+      },
+    ],
+    result: {
+      title: "Por aquí empezaríamos",
+      text: "Según tus respuestas, esto es lo que más te puede ayudar. Lo vemos contigo en 20 minutos.",
+      fine: "Lo tienes bien encaminado. Aun así, en 20 minutos lo contrastamos contigo con datos.",
+      send: "Enviar mis respuestas",
+      again: "Repetir el diagnóstico",
+      summary: "Mis respuestas al diagnóstico:",
+    },
+  },
 };
 
 export default es;

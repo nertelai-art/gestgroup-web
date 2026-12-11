@@ -286,6 +286,76 @@ const fr: Dictionary = {
     text: "Le lien est peut-être ancien. Ce que vous cherchiez se trouve sûrement sur la page d'accueil.",
     back: "Aller à l'accueil",
   },
+  // El que segueix NO és del briefing. La cita és de l'Albert a la seva web actual (quienes-somos.php),
+  // retallada on passa a parlar d'IT i polida de puntuació; els noms i els retrats, del PDF corporatiu; el
+  // segon cognom i els càrrecs, de LinkedIn i de l'entrevista: s'han de confirmar. Les preguntes del
+  // diagnòstic les hem escrit nosaltres a partir dels serveis del briefing: Gestgroup les ha de validar.
+  people: {
+    founderAlt: "Albert Giró, fondateur de Gestgroup",
+    quote: "Quand je commence en 2010 avec Gestcost comme analyste et gestionnaire des communications, même mes proches ne croyaient pas à ce projet ; moi seul. Grâce à la constance, au refus de renoncer à ses idéaux et à une grande écoute de mes clients, nous sommes arrivés en toute humilité là où nous sommes aujourd'hui.",
+    title: "Qui vous répond",
+    items: [
+      { name: "Albert Giró", role: "Fondateur", alt: "Portrait d'Albert Giró" },
+      { name: "Cristian Borrego", role: "Service client", alt: "Portrait de Cristian Borrego" },
+    ],
+  },
+  interview: {
+    title: "Gestgroup, raconté par son fondateur",
+    text: "Albert Giró explique dans le podcast Gana & Sé Feliz comment est né Gestcost et pourquoi le service passe avant le prix. Entretien en espagnol.",
+    play: "Voir l'entretien",
+    note: "La vidéo se charge depuis YouTube au clic.",
+    frameTitle: "Entretien avec Albert Giró dans le podcast Gana & Sé Feliz",
+  },
+  diag: {
+    meta: {
+      title: "Diagnostic de vos communications | Gestgroup",
+      description: "Cinq questions pour savoir par où commencer à reprendre le contrôle de vos communications.",
+    },
+    teaser: {
+      title: "Où en sont vos communications ?",
+      text: "Cinq questions et vous saurez par où nous commencerions.",
+      cta: "Faites le diagnostic",
+    },
+    title: "Diagnostic de vos communications",
+    lead: "Cinq questions. À la fin, nous vous disons par où nous commencerions.",
+    progress: "Question {n} sur {total}",
+    back: "Précédente",
+    questions: [
+      {
+        q: "Combien de lignes ou d'utilisateurs votre entreprise gère-t-elle ?",
+        options: ["Moins de 10", "Entre 10 et 50", "Entre 50 et 200", "Plus de 200"],
+      },
+      {
+        q: "Qui vérifie les factures de vos opérateurs ?",
+        options: [
+          "Personne ne les vérifie à fond",
+          "L'administration, quand elle peut",
+          "Une personne dédiée",
+          "Un prestataire externe",
+        ],
+      },
+      {
+        q: "Quand le contrat avec votre opérateur arrive-t-il à échéance ?",
+        options: ["Dans moins de six mois", "Entre six mois et un an", "Dans plus d'un an", "Je ne sais pas"],
+      },
+      {
+        q: "En cas d'incident, en combien de temps vous répond-on ?",
+        options: ["Quelques minutes", "Quelques heures", "Plusieurs jours", "Cela dépend de l'interlocuteur"],
+      },
+      {
+        q: "Qui s'occupe de la technologie dans votre entreprise ?",
+        options: ["Personne en particulier", "Un technicien interne", "Un responsable informatique", "Un prestataire externe"],
+      },
+    ],
+    result: {
+      title: "Voici par où nous commencerions",
+      text: "D'après vos réponses, voici ce qui peut le plus vous aider. Nous le voyons avec vous en 20 minutes.",
+      fine: "Vous êtes sur la bonne voie. Nous pouvons tout de même le vérifier avec vous, chiffres à l'appui, en 20 minutes.",
+      send: "Envoyer mes réponses",
+      again: "Refaire le diagnostic",
+      summary: "Mes réponses au diagnostic :",
+    },
+  },
 };
 
 export default fr;

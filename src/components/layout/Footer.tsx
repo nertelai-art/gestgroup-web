@@ -18,6 +18,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
   // «Actualidad» hi entrarà quan el web tingui notícies (pendent de confirmar amb Gestgroup).
   const company = [
     { href: routes.about(locale), label: t.nav.about },
+    { href: routes.diagnostic(locale), label: t.diag.teaser.cta },
     { href: routes.contact(locale), label: t.nav.contact },
   ];
   const heading = "eyebrow text-slate";

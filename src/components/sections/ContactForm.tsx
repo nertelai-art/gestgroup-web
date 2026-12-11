@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { diagnosisStorageKey } from "@/lib/diagnosis";
 import { isServiceChoice, serviceChoices, validateContact, type ContactErrors, type ContactField, type ContactInput } from "@/lib/contact";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -17,6 +18,19 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
+
+  // Si es ve del diagnòstic amb «Enviar mis respuestas», el resum entra al missatge (un sol cop).
+  useEffect(() => {
+    try {
+      const summary = sessionStorage.getItem(diagnosisStorageKey);
+      const message = form.current?.querySelector<HTMLTextAreaElement>('[name="message"]');
+      if (!summary || !message || message.value) return;
+      message.value = summary;
+      sessionStorage.removeItem(diagnosisStorageKey);
+    } catch {
+      // Sense sessionStorage no hi ha res a omplir.
+    }
+  }, []);
 
   function read(): ContactInput {
     const data = new FormData(form.current ?? undefined);
@@ -158,7 +172,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
         <textarea
           id="message"
           name="message"
-          rows={4}
+          rows={6}
           maxLength={4000}
           className="mt-2 w-full resize-y rounded-xl border border-line bg-night px-4 py-3 text-snow focus:border-cyan focus:outline-none"
         />
