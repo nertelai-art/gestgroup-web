@@ -49,7 +49,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
           <Logo />
         </Link>
 
-        <nav aria-label={t.nav.label} className="hidden items-center gap-7 lg:flex">
+        <nav aria-label={t.nav.label} className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-7">
           {links.map((link) => (
             <Link key={link.href} href={link.href} className="text-sm font-semibold text-slate transition-colors hover:text-snow">
               {link.label}
@@ -60,7 +60,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
         <div className="flex items-center gap-3">
           <ThemeToggle labels={{ light: t.nav.themeLight, dark: t.nav.themeDark }} />
           <LanguageSwitch locale={locale} label={t.nav.language} className="hidden sm:flex" />
-          <Link href={routes.booking(locale)} className="btn btn-primary hidden min-h-10 px-5 py-2 text-sm sm:inline-flex">
+          <Link href={routes.booking(locale)} className="btn btn-primary hidden min-h-10 whitespace-nowrap px-5 py-2 text-sm sm:inline-flex">
             {t.nav.cta}
           </Link>
           <button
