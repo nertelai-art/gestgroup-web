@@ -143,18 +143,7 @@ const ca: Dictionary = {
     lead: "Negociem amb els teus operadors, controlem les teves factures i resolem les teves incidències. Tu et dediques al teu negoci.",
     cta: "Reserva 20 minuts",
     secondary: "Coneix els nostres serveis",
-    pileLabel: "Factures de comunicacions d'una empresa: Gestgroup les revisa, hi marca els errors i les deixa sota control.",
-    invoice: "FACTURA",
-    total: "TOTAL",
-    stamp: "Sota control",
-    sheets: [
-      { label: "Línies", finding: "Sense ús" },
-      { label: "Connectivitat", finding: "Tarifa antiga" },
-      { label: "Terminals", finding: "Duplicat" },
-      { label: "Centraleta", finding: "Error" },
-      { label: "Dades", finding: "Fora de contracte" },
-      { label: "Operador", finding: "Sense reclamar" },
-    ],
+    photoAlt: "Dues persones revisen sobre la taula un informe amb gràfics",
   },
   services: {
     title: "Tres maneres d'ajudar-te",
@@ -162,6 +151,7 @@ const ca: Dictionary = {
   },
   why: {
     title: "Especialistes, no generalistes",
+    photoAlt: "Una professional mira pel finestral d'una oficina",
     items: [
       { title: "Només comunicacions.", text: "Preferim ser els millors en una cosa." },
       { title: "Al teu costat.", text: "Defensem els teus interessos davant dels operadors." },
@@ -180,6 +170,7 @@ const ca: Dictionary = {
   },
   start: {
     title: "20 minuts per saber què et podem aportar",
+    dialLabel: "Esfera d'un rellotge amb els 20 minuts de la reunió marcats",
     steps: [
       "Reserves una reunió de 20 minuts a la nostra agenda.",
       "Respons 2 o 3 preguntes: quants serveis o usuaris tens i quant pagues, aproximadament.",

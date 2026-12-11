@@ -7,26 +7,21 @@ type Theme = "light" | "dark";
 
 /**
  * Script que va al <head>: posa el tema desat abans de pintar, perquè no hi hagi un instant del tema
- * equivocat. Sense res desat, mana el sistema (el CSS ja ho resol amb prefers-color-scheme).
+ * equivocat. Sense res desat, el web és clar (el del model de pàgines de Gestgroup), sigui quin sigui
+ * el tema del sistema.
  */
 export const themeScript = `try{var t=localStorage.getItem("${THEME_KEY}");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 const listeners = new Set<() => void>();
-const media = () => window.matchMedia("(prefers-color-scheme: light)");
 
 function current(): Theme {
-  const chosen = document.documentElement.dataset.theme;
-  if (chosen === "light" || chosen === "dark") return chosen;
-  return media().matches ? "light" : "dark";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 function subscribe(callback: () => void) {
   listeners.add(callback);
-  const query = media();
-  query.addEventListener("change", callback);
   return () => {
     listeners.delete(callback);
-    query.removeEventListener("change", callback);
   };
 }
 
@@ -41,8 +36,8 @@ function choose(theme: Theme) {
 }
 
 export function ThemeToggle({ labels, className }: { labels: { light: string; dark: string }; className?: string }) {
-  // Al servidor no se sap: es pinta com a fosc i s'ajusta en hidratar.
-  const theme = useSyncExternalStore(subscribe, current, () => "dark" as Theme);
+  // Al servidor es pinta el tema per defecte (clar) i s'ajusta en hidratar si n'hi ha un de desat.
+  const theme = useSyncExternalStore(subscribe, current, () => "light" as Theme);
   const next: Theme = theme === "dark" ? "light" : "dark";
   return (
     <button

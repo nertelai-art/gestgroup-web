@@ -1,6 +1,6 @@
 // Textos en castellà. Són la referència de tipus: el català ha de tenir les mateixes claus.
 // Surten literals del briefing v2.1 de Gestgroup (docs/briefing-v2.1.md): no s'amplien ni es retoquen.
-// El que no és del briefing (etiquetes d'accessibilitat, errors del formulari, la pila del hero) hi diu.
+// El que no és del briefing (etiquetes d'accessibilitat, textos alternatius, errors del formulari) hi diu.
 
 import type { ServiceId, ServicePage } from "../types";
 
@@ -142,19 +142,8 @@ const es = {
     lead: "Negociamos con tus operadores, controlamos tus facturas y resolvemos tus incidencias. Tú te dedicas a tu negocio.",
     cta: "Reserva 20 minutos",
     secondary: "Conoce nuestros servicios",
-    // La pila de factures no és del briefing: és l'escena del web, amb les etiquetes passades a comunicacions.
-    pileLabel: "Facturas de comunicaciones de una empresa: Gestgroup las revisa, marca los errores y las deja bajo control.",
-    invoice: "FACTURA",
-    total: "TOTAL",
-    stamp: "Bajo control",
-    sheets: [
-      { label: "Líneas", finding: "Sin uso" },
-      { label: "Conectividad", finding: "Tarifa antigua" },
-      { label: "Terminales", finding: "Duplicado" },
-      { label: "Centralita", finding: "Error" },
-      { label: "Datos", finding: "Fuera de contrato" },
-      { label: "Operador", finding: "Sin reclamar" },
-    ],
+    // No és del briefing: descriu la foto del cercle (és una de les del seu model de pàgines).
+    photoAlt: "Dos personas revisan sobre la mesa un informe con gráficos",
   },
   services: {
     title: "Tres formas de ayudarte",
@@ -162,6 +151,8 @@ const es = {
   },
   why: {
     title: "Especialistas, no generalistas",
+    // No és del briefing: descriu la foto (del seu model de pàgines).
+    photoAlt: "Una profesional mira por el ventanal de una oficina",
     items: [
       { title: "Solo comunicaciones.", text: "Preferimos ser los mejores en una cosa." },
       { title: "De tu lado.", text: "Defendemos tus intereses ante los operadores." },
@@ -180,6 +171,8 @@ const es = {
   },
   start: {
     title: "20 minutos para saber qué te podemos aportar",
+    // No és del briefing: descriu l'esfera del rellotge per a qui no la veu.
+    dialLabel: "Esfera de un reloj con los 20 minutos de la reunión marcados",
     steps: [
       "Reserva una reunión de 20 minutos en nuestra agenda.",
       "Respondes a 2 o 3 preguntas: cuántos servicios o usuarios tienes y cuánto pagas, aproximadamente.",
