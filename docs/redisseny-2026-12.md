@@ -223,3 +223,23 @@ no carrega res de YouTube fins que es prem (cartell nostre; reproductor de `yout
 
 Nosaltres, quan es publiqui: la política de galetes ha de dir que hi ha un vídeo de YouTube incrustat
 (és text legal seu, no l'hem tocat).
+
+## 7. Quarta volta (11-12-2026): les tres pàgines de servei
+
+L'usuari va trobar «horrible» el disseny de Gestcost, GestHelp i GestMentoring (encara tenien la maqueta
+d'abans) i va demanar animació de scroll i una «anatomia». S'ha refet `ServiceView` sense tocar cap text:
+
+- **Capçalera** com la de la portada: foto en cercle, disc de degradat i anell, amb l'etiqueta del servei
+  del seu color.
+- **Anatomia**: el bloc de tres punts de cada pàgina («Servicios» a Gestcost i GestHelp, «Qué aporta» a
+  GestMentoring) és una secció fixa amb un dibuix en tres peces que el scroll va encaixant: una factura
+  (qui la cobra, què s'hi cobra, el que queda controlat), un mòbil (l'anell de les 24 hores, el senyal de
+  l'operador, les incidències que es posen en ordre) i tres graons (del tècnic al responsable). Els
+  dibuixos són nostres i no porten xifres ni imports.
+- **Llistes** («Qué obtienes», «Por qué GestHelp», «Para quién es»): files amb el vist taronja que entren
+  de costat. **La frase gran** («Si tu empresa no gana…», «Programa individual…») s'acosta en entrar.
+- **Les altres dues línies** al final, amb els textos de les targetes de la portada i la frase «Contrata
+  cada servicio por separado o la línea completa» (briefing 4.2). Aquest bloc no és al briefing de les
+  pàgines de servei: s'ha de dir a Gestgroup.
+
+Les tres fotos continuen sent les de la seva web vella (banc d'imatges): convé canviar-les per seves.

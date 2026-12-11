@@ -1323,3 +1323,263 @@
     translate: 1.5rem 0;
   }
 }
+
+/*
+ * Pàgines de servei (redisseny de l'11-12-2026): l'etiqueta del servei, l'«anatomia» (un dibuix en tres
+ * peces, una per punt), les files de «Qué obtienes» i la frase gran. El que hi ha aquí és la composició
+ * final; el moviment és al bloc de sota.
+ */
+.svc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  background: var(--svc);
+  color: #fff;
+  padding: 0.45rem 1.1rem 0.45rem 0.8rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  box-shadow: 0 14px 26px -14px var(--svc);
+}
+.svc-tag::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: #fff;
+}
+.svc-art {
+  width: min(100%, 33rem);
+}
+.ana-figure {
+  position: relative;
+  width: min(100%, 30rem);
+  margin-inline: auto;
+}
+.ana-disc {
+  inset: 8% -6% 4% 6%;
+  opacity: 0.16;
+}
+.ana-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 30px 34px rgb(44 49 56 / 0.2));
+}
+.ana-part {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ana-ring {
+  transform-box: view-box;
+  transform-origin: 200px 210px;
+}
+.ana-paper {
+  fill: var(--color-night-2);
+  stroke: var(--color-line);
+  stroke-width: 1.5;
+}
+.ana-soft {
+  fill: var(--color-night-3);
+}
+.ana-paper-line {
+  fill: var(--color-night-2);
+}
+.ana-seal {
+  fill: var(--color-amber);
+}
+.ana-tick {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ana-pin circle {
+  fill: var(--svc);
+  stroke: #fff;
+  stroke-width: 3;
+}
+.ana-pin text,
+.ana-big {
+  fill: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+}
+.ana-big {
+  font-size: 26px;
+  opacity: 0.92;
+}
+.ana-step {
+  position: relative;
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-night-2);
+  box-shadow: var(--card-shadow);
+  padding: 1.35rem 1.5rem 1.35rem 3rem;
+}
+.ana-step .svc-num {
+  top: 50%;
+  translate: 0 -50%;
+  width: 3.2rem;
+  height: 3.2rem;
+  color: #fff;
+}
+.gain-mark {
+  position: absolute;
+  left: -2.5rem;
+  top: -2.5rem;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 999px;
+  border: 2px dashed var(--color-amber);
+  opacity: 0.7;
+}
+.gain-row {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-night);
+  box-shadow: var(--card-shadow);
+  padding: 1.25rem 1.5rem;
+  font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+  font-weight: 600;
+}
+@media (min-width: 1024px) {
+  .gain-row {
+    margin-left: calc(var(--i) * 1.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gain-mark {
+    animation: ring-spin 60s linear infinite;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Les files entren de costat, una darrere l'altra, i la frase gran s'acosta. */
+    .gain-row {
+      animation: gain-in linear both;
+      animation-timeline: view(block 0px);
+      animation-range: entry 0% cover 30%;
+    }
+    .statement {
+      animation: statement-in linear both;
+      animation-timeline: view(block 0px);
+      animation-range: entry 0% cover 45%;
+    }
+    /* Sense secció fixa (mòbil, finestres baixes): el dibuix es munta mentre entra. */
+    .ana-figure {
+      view-timeline: --ana-fig block;
+      view-timeline-inset: 0px;
+    }
+    .ana-part {
+      animation: ana-part linear both;
+      animation-timeline: --ana-fig;
+      animation-range: entry 10% cover 50%;
+    }
+    .ana-step {
+      animation: gain-in linear both;
+      animation-timeline: view(block 0px);
+      animation-range: entry 0% cover 30%;
+    }
+  }
+
+  /* L'anatomia: la secció queda fixa i cada tram de scroll encaixa una peça i encén el seu punt. */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 680px) {
+    .ana-scene {
+      height: 300svh;
+      view-timeline: --ana block;
+      view-timeline-inset: 0px;
+    }
+    .ana-sticky {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+    }
+    .ana-step {
+      animation-name: ana-step;
+    }
+    .ana-pin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ana-pin linear both;
+    }
+    .ana-part-1,
+    .ana-step:nth-child(1),
+    .ana-part-1 .ana-pin {
+      animation-range: entry 70% contain 14%;
+    }
+    .ana-part-2,
+    .ana-step:nth-child(2),
+    .ana-part-2 .ana-pin {
+      animation-range: contain 32% contain 50%;
+    }
+    .ana-part-3,
+    .ana-step:nth-child(3),
+    .ana-part-3 .ana-pin {
+      animation-range: contain 66% contain 84%;
+    }
+    .ana-note {
+      animation: dial-cta linear both;
+    }
+    .ana-disc {
+      animation: ana-disc linear both;
+    }
+    /* Després de les dreceres «animation», que tornarien la línia de temps a «auto». */
+    .ana-part,
+    .ana-step,
+    .ana-pin,
+    .ana-note,
+    .ana-disc {
+      animation-timeline: --ana;
+    }
+    .ana-disc {
+      animation-range: contain 0% contain 90%;
+    }
+    .ana-note {
+      animation-range: contain 84% contain 94%;
+    }
+  }
+}
+@keyframes gain-in {
+  from {
+    opacity: 0;
+    transform: translateX(4rem);
+  }
+}
+@keyframes statement-in {
+  from {
+    opacity: 0.15;
+    transform: scale(0.82);
+  }
+}
+@keyframes ana-part {
+  from {
+    opacity: 0.22;
+    transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--rot, 0deg)) scale(0.94);
+  }
+}
+@keyframes ana-step {
+  from {
+    opacity: 0.3;
+    transform: translateX(1.5rem);
+  }
+}
+@keyframes ana-pin {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@keyframes ana-disc {
+  from {
+    opacity: 0.05;
+    transform: scale(0.7);
+  }
+}

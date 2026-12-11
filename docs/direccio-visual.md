@@ -34,6 +34,8 @@ blocs hi ha la composició final i completa.
 - **Hero**: l'anell, el disc i la foto es desplacen a ritmes diferents en marxar de la primera pantalla.
 - **Esfera dels 20 minuts**: secció fixa de 280svh (només si la finestra fa 620 px d'alt o més). El
   número és un `@property` enter pintat amb `counter()`.
+- **Anatomia** (pàgines de servei): un dibuix en tres peces que el scroll munta mentre s'encén el punt
+  de cada peça. Secció fixa de 300svh a partir de 1024 × 680; més petit, es munta en entrar.
 - La resta entra amb `.reveal`.
 
 ## Imatges

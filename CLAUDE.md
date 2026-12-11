@@ -55,9 +55,9 @@ PowerPoint), la plantilla corporativa, la presentació vella i una entrevista en
 guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12.md`; l'aspecte, a
 `docs/direccio-visual.md`. Els originals, a `_source/2026-12-redisseny/` (fora del repositori).
 
-- La branca `feat/redesign-model-pages` (surt de `feat/briefing-v2.1`) refà la **portada** amb el
-  llenguatge del model. Les pàgines interiors hereten colors i lletra, però encara tenen la maqueta
-  d'abans: és la fase següent.
+- La branca `feat/redesign-model-pages` (surt de `feat/briefing-v2.1`) refà amb el llenguatge del model
+  la **portada**, «Quiénes somos» i les **tres pàgines de servei** (`ServiceView`). Contacte i les legals
+  hereten colors i lletra, però tenen la maqueta d'abans.
 - **El briefing mana sobre el text i el model sobre l'aspecte.** Els textos del model són de farciment i
   la presentació vella parla d'IT i d'estalvi: no se'n copia res.
 - Les dues fotos de la portada són les del model (banc d'imatges, llicència per confirmar).
@@ -82,7 +82,14 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
 - Tot el moviment és **CSS lligat al scroll** (`animation-timeline`), sense JavaScript, dins de
   `@supports (animation-timeline: view())` i `prefers-reduced-motion: no-preference`. Fora d'aquests
   blocs, l'HTML i el CSS són la composició final.
-- Dues escenes: el hero (anell, disc i foto a ritmes diferents) i **l'esfera dels 20 minuts** de «Cómo
+- A les pàgines de servei hi ha **l'anatomia** (`Anatomy.tsx`, estils `.ana-`): un dibuix en SVG fet
+  de tres peces (la factura a Gestcost, el mòbil a GestHelp, els graons a GestMentoring), una per punt
+  del bloc. A partir de 1024 × 680 la secció queda fixa (300svh) i el scroll encaixa cada peça i encén
+  el seu punt; més petit, el dibuix es munta en entrar. Els dibuixos no porten ni xifres ni imports.
+  Quin bloc es pinta així ho diu `anatomyAt` a `ServiceView`.
+- Compte amb la drecera `animation`: torna `animation-timeline` a `auto`. La línia de temps amb nom
+  es declara **després** de les dreceres (va passar amb els números de l'anatomia).
+- Dues escenes a la portada: el hero (anell, disc i foto a ritmes diferents) i **l'esfera dels 20 minuts** de «Cómo
   empezamos» (`Start.tsx`): secció fixa on el scroll fa avançar l'agulla fins a 20 i encén els tres
   passos. Al mòbil l'esfera va petita al costat del titular perquè tot càpiga en una pantalla.
 - Les línies de temps amb nom porten `view-timeline-inset: 0px` (la pàgina té `scroll-padding-top`).
