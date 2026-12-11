@@ -43,28 +43,47 @@ el 12-11-2026) fins que validin la previsualització.
   prova). Dades a `src/data/`.
 - Les tres pàgines de servei són dades (`servicePages`, amb els tipus de `src/i18n/types.ts`): una llista
   de blocs (`cards`, `list`, `statement`) que pinta `ServiceView`.
-- El que **no** és del briefing i hem posat nosaltres: les etiquetes de la pila de factures del hero,
-  els títols de les dades de contacte, «Escríbenos», els errors del formulari i el tancament de
+- El que **no** és del briefing i hem posat nosaltres: els textos alternatius de les dues fotos de la
+  portada, l'etiqueta de l'esfera dels 20 minuts (`start.dialLabel`), els títols de les dades de contacte, «Escríbenos», els errors del formulari i el tancament de
   «Quiénes somos» (reaprofita el de la portada).
+
+## Redisseny de desembre de 2026
+
+L'11-12-2026 Gestgroup va demanar un canvi de disseny i va passar un **model de pàgines** (maquetes en
+PowerPoint), la plantilla corporativa, la presentació vella i una entrevista en vídeo. El context, la
+guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12.md`; l'aspecte, a
+`docs/direccio-visual.md`. Els originals, a `_source/2026-12-redisseny/` (fora del repositori).
+
+- La branca `feat/redesign-model-pages` (surt de `feat/briefing-v2.1`) refà la **portada** amb el
+  llenguatge del model. Les pàgines interiors hereten colors i lletra, però encara tenen la maqueta
+  d'abans: és la fase següent.
+- **El briefing mana sobre el text i el model sobre l'aspecte.** Els textos del model són de farciment i
+  la presentació vella parla d'IT i d'estalvi: no se'n copia res.
+- Les dues fotos de la portada són les del model (banc d'imatges, llicència per confirmar).
 
 ## Escenes
 
-- Només en queda una: la primera pantalla (pila de factures de comunicacions en 3D CSS que l'auditor
-  marca, s'ordena i rep el segell «Bajo control»). La coreografia és a `hero-phases.ts`, TypeScript pur
-  amb proves. Gestor Global (l'esquema CIO), la factura de l'estalvi, el dial LeanIT i el tiquet del
-  suport es van treure amb el briefing v2.1: són a l'historial de git, abans de `feat/briefing-v2.1`.
-- La primera pantalla porta a l'HTML la pila desordenada (el que es veu en arribar), no l'estat final:
-  és l'única excepció. Amb moviment reduït es pinta ordenada i segellada.
+- Tot el moviment és **CSS lligat al scroll** (`animation-timeline`), sense JavaScript, dins de
+  `@supports (animation-timeline: view())` i `prefers-reduced-motion: no-preference`. Fora d'aquests
+  blocs, l'HTML i el CSS són la composició final.
+- Dues escenes: el hero (anell, disc i foto a ritmes diferents) i **l'esfera dels 20 minuts** de «Cómo
+  empezamos» (`Start.tsx`): secció fixa on el scroll fa avançar l'agulla fins a 20 i encén els tres
+  passos. Al mòbil l'esfera va petita al costat del titular perquè tot càpiga en una pantalla.
+- Les línies de temps amb nom porten `view-timeline-inset: 0px` (la pàgina té `scroll-padding-top`).
+- L'anell de les xifres clau s'omple segons `gaugeFill` (`gauge.ts`, amb proves).
+- La pila de factures del hero, `hero-phases.ts` i `useScrollProgress` es van treure amb el redisseny;
+  Gestor Global, la factura de l'estalvi, el dial LeanIT i el tiquet, amb el briefing v2.1. Tot és a
+  l'historial de git.
 - Res de xips de xifres flotants ni del logotip girant: l'usuari els va trobar «molt d'IA» (23-10-2026).
-- Progrés en refs i DOM tocat directament des del scroll (`useScrollProgress`); mai `setState` per
-  fotograma. S'actualitza a l'esdeveniment, sense rAF: en un panell de navegador amagat el rAF no corre.
 - La resta de blocs entren amb `.reveal` (`RevealObserver`) i respecten `prefers-reduced-motion`.
-- Direcció visual i logotip: `docs/direccio-visual.md`. El logotip és redibuixat i provisional.
+- El logotip és el fitxer original (`public/images/gestgroup-logo.webp`); `icon.svg` encara és el
+  redibuixat, provisional.
 
 ## Temes
 
-- Fosc i clar. Per defecte, el del sistema; el botó de la capçalera (`ThemeToggle`) el fixa i el desa a
-  `localStorage` (`gg-theme`), i un script al `<head>` el posa abans de pintar.
+- Clar i fosc. **Per defecte, el clar** (és el del model de pàgines), sigui quin sigui el del sistema;
+  el botó de la capçalera (`ThemeToggle`) passa al fosc i ho desa a `localStorage` (`gg-theme`), i un
+  script al `<head>` el posa abans de pintar.
 - Els tokens de `globals.css` són **papers, no colors**: `night` = fons, `night-2` = targetes, `snow` =
   text, `slate` = text secundari. En clar canvien de valor; les classes (`bg-night`, `text-snow`…) no.
   Res de `dark:` ni de blancs fixos: si un color ha de canviar amb el tema, ha de ser un token.

@@ -1,0 +1,126 @@
+# Redisseny de desembre de 2026: context, guia i què necessitem
+
+L'11-12-2026 Gestgroup va demanar un canvi de paradigma i de disseny del web i ens va passar quatre
+fitxers i un vídeo. Aquest document en desa el context, proposa què fer-ne i llista què ens han de
+passar ells. El guió de textos continua sent `docs/briefing-v2.1.md`; l'aspecte, `docs/direccio-visual.md`.
+
+Els originals són a `_source/2026-12-redisseny/` (fora del repositori, que és públic). No s'hi ha copiat
+cap correu ni telèfon personal dels que surten a les presentacions.
+
+## 1. El material
+
+| Fitxer | Què és | Què en fem |
+| --- | --- | --- |
+| `Gestgroup_Briefing_Web_v2.1.docx` | El guió de textos, pàgina per pàgina | Mana sobre el contingut. Transcrit a `docs/briefing-v2.1.md` |
+| `Gestgroup_modelo-paginas.pptx` (6 diapositives) | **El disseny que volen**: maquetes de pàgina | Mana sobre l'aspecte. Descrit a `docs/direccio-visual.md` |
+| `Gestgroup_Plantilla_Estandar.pptx` (5 diapositives) | La plantilla corporativa de presentacions | D'aquí surt el logotip original. Les etiquetes i els noms que hi surten són vells |
+| `Gestgroup_Quienes_Somos_3.0.pdf` | La presentació corporativa d'abans | Només context: parla de consultoria d'IT i d'estalvi, que el briefing prohibeix |
+| Vídeo (YouTube `zGlUmBO57xs`, 73 min) | Entrevista al fundador en un pòdcast de negocis | Explica el **perquè** del canvi de paradigma |
+
+### El model de pàgines
+
+Fons clar (blanc cap a gris pàl·lid) amb cercles suaus; taques amb el degradat del logotip (cel, violeta,
+magenta); fotos en cercle amb vora blanca i un anell taronja discontinu; el titular de bloc en una placa
+magenta; targetes de color pla (blau, violeta) amb un número (01-04) en un cercle de vora blanca; una
+franja de degradat amb xifres grans; discos blancs amb un anell que s'omple; llistes amb un vist taronja;
+una cita dins d'un rètol de degradat amb una «G» grisa de fons. Lletra Poppins (SemiBold i Light).
+Colors: `#00B3FF`, `#7B65E8`, `#FFAD20`, `#2C3138`, `#757070`.
+
+Els textos del model són de farciment (lorem ipsum, «Euros de ahorro», «Reforzamos la gestión de su
+empresa»): **no són contingut** i alguns xoquen amb el briefing.
+
+### El que contradiu el briefing (i per tant no es fa servir)
+
+- La presentació «Quiénes somos 3.0» presenta Gestgroup com a consultoria d'IT, amb «30 % de ahorro»,
+  26 empleats, més de 100 clients, una cronologia 2010-2022 i els noms Gest Manager, Gest Cost, Gest
+  Help i GestWorld. La plantilla hi afegeix «Gest-Learn» i les etiquetes «Negociación / Ahorro /
+  Reporting / Soporte».
+- El briefing v2.1 és posterior i diu el contrari: només comunicacions, tres línies (Gestcost, GestHelp,
+  GestMentoring), ni «ahorro» ni anglicismes. **Mana el briefing.**
+
+## 2. Per què canvien de paradigma (el vídeo)
+
+L'enllaç que ens van passar apunta cap al minut 29; el tram que més toca el web és entre els minuts 29 i
+35. El que en surt, resumit:
+
+- **El valor no és l'estalvi, és el servei.** El que venen és temps de resposta i tranquil·litat;
+  l'estalvi «ja vindrà». Per això el briefing prohibeix la paraula.
+- **El fullet de l'«estudi gratuït» va ser un error** (cap al minut 32-34): atreia qui buscava preu, no
+  qui valorava el servei. Per això tampoc hi pot haver «gratis» ni «sin compromiso».
+- **Escoltar abans de vendre**: la reunió comença amb preguntes obertes («¿qué te preocupa?») i ells
+  parlen poc. La reunió de 20 minuts del web és això.
+- **Els clients els tracten com a equip intern** i s'hi queden molts anys. És la prova més forta que
+  tenen i avui el web no l'ensenya.
+- **L'origen**: el 2009 el fundador deixa un distribuïdor d'operador per posar-se «al costat del
+  client», i comença sol amb Gestcost. Avui són tres socis: direcció comercial i financera, direcció
+  tècnica, i atenció al client i màrqueting.
+- **GestMentoring** neix de fer de responsable de tecnologia extern durant un temps acotat i deixar
+  l'equip del client preparat.
+- **Saber dir que no** i mirar la rendibilitat client per client: no volen volum, volen encaix.
+- Prefereix **vendre en persona**: el web no ha de tancar res, ha de portar a la conversa.
+
+Xifres que diu al vídeo i **no són al briefing** (no es publiquen fins que les confirmin): satisfacció
+del 98,5 %, el 95 % dels clients des de fa onze o dotze anys, resposta en 10 minuts (el briefing en diu
+20), i el cost de la mentoria comparat amb el d'un responsable en plantilla.
+
+## 3. Guia d'implementació
+
+Per fases, cadascuna amb la seva branca i la seva PR. Producció no es toca fins que ho diguin.
+
+1. **Portada amb el llenguatge del model** (fet, branca `feat/redesign-model-pages`). Tema clar per
+   defecte, Poppins, logotip original, composició del hero amb foto en cercle, placa magenta, targetes de
+   color numerades, franja de xifres amb anells, i l'escena dels 20 minuts.
+2. **Pàgines de servei i «Quiénes somos» amb el mateix llenguatge.** Ara hereten colors i lletra però
+   conserven la maqueta d'abans. `ServiceView` pinta blocs (`cards`, `list`, `statement`): cal vestir
+   cada tipus de bloc amb la peça del model que li toca (targetes numerades, llista amb vistos, rètol de
+   degradat).
+3. **La reserva de debò.** Incrustar el Microsoft Bookings (`NEXT_PUBLIC_BOOKINGS_URL`) i actualitzar la
+   política de galetes.
+4. **El formulari que arriba.** Fusionar la PR #5 (enviament amb Resend a la bústia general) un cop
+   resolt l'avís legal.
+5. **Fotos pròpies.** Substituir les del model pel que ens passin (equip, oficina).
+6. **Sortida al domini**: redireccions de les adreces `.php` velles una per una, SEO i GEO segons
+   `nertel-seo`, `og:image`, i obrir la indexació.
+
+### Funcions que proposem
+
+Ordenades pel que creiem que els ajuda més. Són propostes: cap es fa sense el seu sí, i cap pot portar
+text que no sigui seu.
+
+| Funció | Per què | Què cal |
+| --- | --- | --- |
+| **Una pregunta abans de reservar** («¿Qué te preocupa de tus comunicaciones?») | És com comencen les reunions segons el vídeo; el comercial hi arriba sabent de què parlar | Bookings admet preguntes pròpies: es configura al seu compte, no al web |
+| **Prova de clients** al costat de cada servei: una frase d'un client amb nom i empresa | «Ens tracten com a equip intern» és el seu millor argument i ara no es veu | Dues o tres cites amb permís escrit |
+| **Xifres de fidelitat** a la franja de xifres | Diuen més que «+100 empreses» | Que confirmin les del vídeo i com es mesuren |
+| **L'entrevista a «Quiénes somos»** | Explica l'origen millor que cap text nostre | Permís seu i del pòdcast. Vídeo de tercers incrustat: s'ha de dir a la política de galetes |
+| **L'equip amb cara** (els tres socis) | Venen confiança i tracte personal | Fotos i el càrrec tal com el vulguin escrit |
+| **Contacte ràpid al mòbil** (trucar amb un toc) | Al mòbil, la reunió de 20 minuts competeix amb una trucada | Res; només decidir si el volen |
+| **«Actualidad»** | És al menú del briefing, però el web no té notícies | Decidir: portar les de la web vella, o treure l'entrada |
+
+El que **no** proposem: calculadores o simuladors d'estalvi, xat automàtic, preus ni cap sistema de
+reserves propi. Van contra el briefing o contra el que expliquen al vídeo.
+
+## 4. Què necessitem de Gestgroup
+
+**Per publicar**
+
+1. L'enllaç o el codi d'inserció del **Microsoft Bookings**.
+2. Confirmar que el formulari ha d'arribar a la bústia general, i qui el respon.
+3. **L'avís legal** (no en tenen) i la revisió de privacitat i galetes.
+4. Accés a les **DNS** de gestgroup.es, o qui les porta.
+
+**Per al disseny**
+
+5. **Logotip en vectorial** (SVG o AI), sencer i només la marca. Ara fem servir el PNG de la plantilla.
+6. **D'on surten les dues fotos del model** i si en tenen llicència per al web. Si no, les canviem.
+7. **Fotos pròpies**: els tres socis, l'equip i l'oficina.
+8. Confirmar que el model de pàgines és la referència també per a les pàgines interiors.
+
+**De contingut**
+
+9. Quin **titular** és el bo (el document en porta dos).
+10. **«+25 años»** al costat de **«Desde 2010»**: què compten els vint-i-cinc.
+11. La versió en **català**: la volen? Qui la valida?
+12. Si les xifres del vídeo es poden publicar, i si la resposta és en **10 o en 20 minuts**.
+13. Cites de clients amb permís, si volen la prova de clients.
+14. «Actualidad» i el cas MDM: es queden?
