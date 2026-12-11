@@ -178,3 +178,9 @@ function Steps() {
 }
 
 const art: Record<ServiceId, () => React.JSX.Element> = { gestcost: Invoice, gesthelp: Phone, gestmentoring: Steps };
+
+/** El dibuix d'un servei tot sol, per a la seva targeta de la portada (`Services`). */
+export function ServiceArt({ id }: { id: ServiceId }) {
+  const Art = art[id];
+  return <Art />;
+}

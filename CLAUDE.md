@@ -130,6 +130,10 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
   ayudarte» (`#servicios`, una targeta per servei) → crida al diagnòstic → «Especialistas, no
   generalistas» → xifres → «Cómo empezamos» → clients → entrevista. Sense el tancament (4.7).
 
+- Les targetes de «Tres formas de ayudarte» són `svc-tile`: clares, amb el dibuix de l'anatomia de cada
+  servei a dalt (`ServiceArt`, sense els números), que es munta en entrar i s'obre una mica en passar-hi.
+  Les de color pla (`svc-card`) continuen a «Quiénes somos» i al peu de les pàgines de servei.
+
 ## Pàgines
 
 - `/[lang]` portada, `/[lang]/gestcost`, `/[lang]/gesthelp`, `/[lang]/gestmentoring`,

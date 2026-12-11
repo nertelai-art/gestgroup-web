@@ -114,7 +114,7 @@ export function Diagnostic({ locale, t }: { locale: Locale; t: Dictionary }) {
                         <ServiceMark id={id} />
                       </span>
                       <span className="min-w-0">
-                        <span className="display block text-2xl">{page.name}</span>
+                        <span className="diag-result-name display block text-2xl">{page.name}</span>
                         <span className="diag-result-tag block font-semibold">{page.tagline}</span>
                         <span className="mt-2 block text-slate">{page.cardText}</span>
                         {/* Per què surt: les respostes de l'usuari que l'han fet sortir, tal com les va triar. */}
