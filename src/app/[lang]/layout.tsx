@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/layout/JsonLd";
 import { RevealObserver } from "@/components/layout/RevealObserver";
 import { themeScript } from "@/components/layout/ThemeToggle";
 import { site } from "@/data/site";
-import { defaultLocale, isLocale, locales } from "@/i18n/config";
+import { defaultLocale, isLocale, localeInfo, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import "../globals.css";
 
@@ -36,12 +36,12 @@ export async function generateMetadata({ params }: Pick<LayoutProps<"/[lang]">, 
     robots: indexable ? undefined : { index: false, follow: false },
     alternates: {
       canonical: `/${lang}`,
-      languages: { "es-ES": "/es", "ca-ES": "/ca", "x-default": `/${defaultLocale}` },
+      languages: { ...Object.fromEntries(locales.map((code) => [localeInfo[code].hreflang, `/${code}`])), "x-default": `/${defaultLocale}` },
     },
     openGraph: {
       title: t.meta.title,
       description: t.meta.description,
-      locale: lang === "ca" ? "ca_ES" : "es_ES",
+      locale: localeInfo[lang].og,
       siteName: "Gestgroup",
       type: "website",
     },

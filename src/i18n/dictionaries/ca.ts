@@ -223,8 +223,6 @@ const ca: Dictionary = {
       title: "Contacte · Reserva 20 minuts | Gestgroup",
       description: "Reserva una reunió de 20 minuts o escriu-nos. Gestgroup, Girona. 931 156 344.",
     },
-    title: "Parlem 20 minuts",
-    lead: "Reserva una reunió a la nostra agenda o escriu-nos.",
     booking: {
       title: "Reserva 20 minuts amb nosaltres",
       text: "Tria el dia i l'hora. En 20 minuts sabràs què et podem aportar i amb quin preu orientatiu. Rebràs la confirmació per correu amb l'enllaç a la videotrucada.",

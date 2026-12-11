@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import ca from "./ca";
+import en from "./en";
 import es from "./es";
+import fr from "./fr";
+
+/** El castellà és la referència (literal del briefing); la resta són traduccions nostres. */
+const translations = { ca, fr, en };
+const all = [es, ca, fr, en];
 
 /** Totes les rutes de claus d'un objecte, amb la mida de cada llista (les llistes han de quadrar). */
 function shape(value: unknown, path = ""): string[] {
@@ -18,34 +24,38 @@ function strings(value: unknown): string[] {
 }
 
 describe("diccionaris", () => {
-  it("el català té les mateixes claus i llistes que el castellà", () => {
-    expect(shape(ca)).toEqual(shape(es));
+  it.each(Object.entries(translations))("%s té les mateixes claus i llistes que el castellà", (_code, dictionary) => {
+    expect(shape(dictionary)).toEqual(shape(es));
   });
 
   it("cap text queda buit", () => {
-    for (const text of [...strings(es), ...strings(ca)]) expect(text.trim()).not.toBe("");
+    for (const text of all.flatMap(strings)) expect(text.trim()).not.toBe("");
   });
 
-  it("les xifres dels comptadors són iguals en els dos idiomes", () => {
-    expect(ca.figures.items.map((i) => i.value)).toEqual(es.figures.items.map((i) => i.value));
+  it.each(Object.entries(translations))("les xifres dels comptadors de %s són les del castellà", (_code, dictionary) => {
+    expect(dictionary.figures.items.map((i) => i.value)).toEqual(es.figures.items.map((i) => i.value));
   });
 
   // Regles editorials del briefing v2.1 (docs/briefing-v2.1.md, apartats 1 i 11). Els textos legals són
   // a src/data/legal.ts i no passen per aquí: són còpia de la seva «Nota legal».
   const forbidden: [string, RegExp][] = [
-    ["«ahorro» i derivades", /ahorr|estalvi/i],
-    ["«gratis» i derivades", /grat[uï]|gratis|sin coste|sense cost|sin compromiso|sense comprom/i],
-    ["«telecomunicaciones»", /telecomunicaci/i],
-    ["«voz, fijo y móvil»", /voz, fijo|veu, fix/i],
-    ["serveis d'IT general", /puesto de trabajo|lloc de treball|licencia|llic[eè]ncia|cortafuegos|tallafocs|ciberseguridad|ciberseguretat|automatiza|automatitza/i],
-    ["anglicismes", /\b(SLA|RFP|CTO|CIO|reporting|blog|helpdesk|call center|online)\b/i],
+    ["«ahorro» i derivades", /ahorr|estalvi|économ|épargn|\bsav(e|es|ed|ing|ings)\b/i],
+    ["«gratis» i derivades", /grat[uï]|gratis|sin coste|sense cost|sin compromiso|sense comprom|sans frais|sans engagement|\bfree\b|at no cost|no obligation|no commitment/i],
+    ["«telecomunicaciones»", /t[eé]l[eé]com/i],
+    ["«voz, fijo y móvil»", /voz, fijo|veu, fix|voix, fixe|voice, landline/i],
+    ["serveis d'IT general", /puesto de trabajo|lloc de treball|licencia|llic[eè]ncia|cortafuegos|tallafocs|ciberseguridad|ciberseguretat|automatiza|automatitza|poste de travail|licen[cs]e|pare-feu|cybers|automatis|automation|workstation|firewall/i],
+    ["anglicismes", /\b(SLA|RFP|CTO|CIO|reporting|blog|helpdesk|call cent(?:er|re)|online)\b/i],
   ];
 
   it.each(forbidden)("cap text fa servir %s", (_rule, pattern) => {
-    for (const text of [...strings(es), ...strings(ca)]) expect(text).not.toMatch(pattern);
+    for (const text of all.flatMap(strings)) expect(text).not.toMatch(pattern);
+  });
+
+  it("cap text porta una fletxa", () => {
+    for (const text of all.flatMap(strings)) expect(text).not.toMatch(/[→←↗↘›‹»«]\s*$|^\s*[→←]/);
   });
 
   it("no es publica cap preu ni cap import", () => {
-    for (const text of [...strings(es), ...strings(ca)]) expect(text).not.toMatch(/€|\beur(os)?\b/i);
+    for (const text of all.flatMap(strings)) expect(text).not.toMatch(/€|\beur(os)?\b/i);
   });
 });

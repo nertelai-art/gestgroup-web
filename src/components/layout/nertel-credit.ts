@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/config";
 // Ara és el host de Vercel: quan el web passi al domini del client, canvia-ho a «gestgroup.es».
 const SOURCE = "gestgroup-web.vercel.app";
 
-/** nertel.ai té `es` i `ca`, els dos idiomes d'aquest web: cada pàgina hi porta en el seu. */
+/** nertel.ai té `es` i `ca`: el català hi porta en català, i la resta d'idiomes d'aquest web, en castellà. */
 export function nertelCreditUrl(locale: Locale) {
-  return `https://nertel.ai/${locale}?utm_source=${SOURCE}&utm_medium=credit`;
+  return `https://nertel.ai/${locale === "ca" ? "ca" : "es"}?utm_source=${SOURCE}&utm_medium=credit`;
 }
