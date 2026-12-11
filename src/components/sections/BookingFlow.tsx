@@ -221,7 +221,6 @@ export function BookingFlow({ locale, t }: { locale: Locale; t: Dictionary }) {
                 </label>
               ))}
             </div>
-            {diagnosis ? <Answers title={f.diagTitle} lines={diagnosis.lines} className="mt-7" /> : null}
           </>
         ) : null}
 
@@ -259,7 +258,6 @@ export function BookingFlow({ locale, t }: { locale: Locale; t: Dictionary }) {
                   ))}
                 </ol>
               </div>
-              {diagnosis ? <Answers title={f.diagTitle} lines={diagnosis.lines} /> : null}
             </div>
             <div className="book-note mt-5">
               <p>{f.demoNote}</p>
@@ -295,20 +293,6 @@ export function BookingFlow({ locale, t }: { locale: Locale; t: Dictionary }) {
           </>
         )}
       </div>
-    </div>
-  );
-}
-
-/** Les respostes del diagnòstic que viatgen amb la cita. */
-function Answers({ title, lines, className = "" }: { title: string; lines: string[]; className?: string }) {
-  return (
-    <div className={`book-answers ${className}`}>
-      <p className="font-semibold">{title}</p>
-      <ul className="mt-2 grid gap-1 text-slate">
-        {lines.map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
     </div>
   );
 }

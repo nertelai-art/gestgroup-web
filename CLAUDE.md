@@ -75,7 +75,8 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
 - `ServiceMark` és l'anell del logotip tenyit del color de cada servei (etiqueta de la pàgina de servei,
   resultat del diagnòstic, formulari). **Proposta nostra, no un logotip oficial**: Gestgroup l'ha de
   validar, i no se li dona més pes (capçalera, peu, favicon) sense que ho diguin.
-- Al formulari, «Servicio de interés» són quatre opcions a la vista (`radio`, en 2 × 2), no un desplegable.
+- Al formulari, «Servicio de interés» són quatre opcions a la vista (caselles, en 2 × 2), no un desplegable, i
+  se'n pot marcar més d'una (`services` a `ContactInput`; «No lo sé aún» va sol), com a la reserva.
 - El resultat del diagnòstic, a partir de 1024 px, va en dues columnes (titular i reserva a l'esquerra,
   els serveis a la dreta) perquè càpiga en una pantalla, i la targeta es porta a dalt en acabar. Compte:
   `scroll-margin-top` **se suma** al `scroll-padding-top` de la pàgina, que ja és l'alçada de la capçalera.
@@ -158,7 +159,8 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
 - A partir de 1024 px la targeta de la reserva va **al costat del titular** (no a sota), perquè es vegi sencera
   amb el botó «Continuar» sense fer scroll; les dades de contacte, sota el titular. Al mòbil: titular, targeta, dades.
 - Qui ve del diagnòstic (botó de reserva o «Enviar mis respuestas») porta les respostes a la cita i els
-  serveis recomanats ja triats (`gg-diagnostico-cita` a sessionStorage).
+  serveis recomanats ja triats. Les respostes **no s'ensenyen** a la reserva (l'usuari ho va treure l'11-12-2026):
+  viatgen per darrere, per al dia que la cita es creï de debò (`gg-diagnostico-cita` a sessionStorage).
 - **WhatsApp**: el botó de la pàgina de contacte només surt amb `NEXT_PUBLIC_WHATSAPP` (xifres amb el 34).
   A la seva web només hi ha el fix: s'ha de demanar a Gestgroup quin número té WhatsApp.
 - Si s'acaba incrustant el Bookings, la política de galetes ha de dir que hi ha un servei de Microsoft.

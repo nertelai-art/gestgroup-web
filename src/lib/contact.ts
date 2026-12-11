@@ -3,7 +3,7 @@
 
 import { serviceIds } from "@/i18n/types";
 
-/** «Servicio de interés»: les tres línies i «No lo sé aún». */
+/** «Servicio de interés»: les tres línies i «No lo sé aún». Se'n pot marcar més d'una; «No lo sé aún» va sol. */
 export const serviceChoices = [...serviceIds, "unknown"] as const;
 export type ServiceChoice = (typeof serviceChoices)[number];
 
@@ -15,7 +15,8 @@ export type ContactInput = {
   phone: string;
   /** Nombre aproximat de línies o usuaris, tal com s'ha escrit. Opcional. */
   lines: string;
-  service: ServiceChoice | "";
+  /** Els serveis marcats, en l'ordre de `serviceChoices` i sense repetir. */
+  services: ServiceChoice[];
   message: string;
   privacy: boolean;
 };
@@ -39,7 +40,8 @@ export function validateContact(input: ContactInput): ContactErrors {
   if (!EMAIL.test(input.email.trim()) || input.email.length > LIMITS.email) errors.email = true;
   if (!PHONE.test(input.phone.trim())) errors.phone = true;
   if (input.lines.trim() && !LINES.test(input.lines.trim())) errors.lines = true;
-  if (!isServiceChoice(input.service)) errors.service = true;
+  const alone = input.services.includes("unknown") && input.services.length > 1;
+  if (input.services.length === 0 || alone || !input.services.every(isServiceChoice)) errors.service = true;
   if (!input.privacy) errors.privacy = true;
   return errors;
 }
@@ -56,7 +58,7 @@ export function parseContact(body: unknown): ContactInput | null {
     email: text("email", LIMITS.email + 1),
     phone: text("phone", LIMITS.phone + 1),
     lines: text("lines", LIMITS.lines),
-    service: isServiceChoice(raw.service) ? raw.service : "",
+    services: Array.isArray(raw.services) ? serviceChoices.filter((id) => (raw.services as unknown[]).includes(id)) : [],
     message: text("message", LIMITS.message),
     privacy: raw.privacy === true,
   };

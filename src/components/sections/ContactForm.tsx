@@ -6,7 +6,8 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { ServiceMark } from "@/components/layout/ServiceMark";
 import { diagnosisStorageKey } from "@/lib/diagnosis";
-import { isServiceChoice, serviceChoices, validateContact, type ContactErrors, type ContactField, type ContactInput } from "@/lib/contact";
+import { serviceChoices, validateContact, type ContactErrors, type ContactField, type ContactInput, type ServiceChoice } from "@/lib/contact";
+import { toggleTopic } from "@/lib/booking";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -20,6 +21,8 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
+  // «Servicio de interés»: se'n pot marcar més d'un, i «No lo sé aún» va sol (la mateixa regla que a la reserva).
+  const [services, setServices] = useState<ServiceChoice[]>([]);
 
   // Si es ve del diagnòstic amb «Enviar mis respuestas», el resum entra al missatge (un sol cop).
   useEffect(() => {
@@ -37,7 +40,6 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
   function read(): ContactInput {
     const data = new FormData(form.current ?? undefined);
     const text = (key: string) => String(data.get(key) ?? "");
-    const service = text("service");
     return {
       name: text("name"),
       company: text("company"),
@@ -45,7 +47,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
       email: text("email"),
       phone: text("phone"),
       lines: text("lines"),
-      service: isServiceChoice(service) ? service : "",
+      services,
       message: text("message"),
       privacy: data.get("privacy") === "on",
     };
@@ -98,6 +100,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
             onClick={() => {
               setStatus("idle");
               setErrors({});
+              setServices([]);
             }}
           >
             {f.again}
@@ -138,24 +141,28 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
       </div>
 
       <fieldset>
-        <legend className="text-sm font-semibold">{f.service}</legend>
+        <legend className="text-sm font-semibold">
+          {f.service} <span className="font-normal text-slate">({t.contact.form.serviceHint})</span>
+        </legend>
         <div
-          role="radiogroup"
+          role="group"
           aria-label={f.service}
-          aria-required
-          aria-invalid={errors.service || undefined}
           aria-describedby={errors.service ? "service-error" : undefined}
           className="mt-2 grid gap-3 sm:grid-cols-2"
         >
           {serviceChoices.map((id) => (
             <label key={id} className="svc-choice" style={{ "--svc": colors[id] } as React.CSSProperties}>
               <input
-                type="radio"
+                type="checkbox"
                 name="service"
                 value={id}
-                required
+                checked={services.includes(id)}
                 className="sr-only"
-                onChange={() => revalidate("service")}
+                onChange={() => {
+                  const next = toggleTopic(services, id);
+                  setServices(next);
+                  if (next.length) setErrors((current) => ({ ...current, service: undefined }));
+                }}
               />
               <span aria-hidden className="svc-choice-mark">
                 {id === "unknown" ? "?" : <ServiceMark id={id} />}
