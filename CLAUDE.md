@@ -11,9 +11,10 @@ Les regles de casa (`~/.claude/CLAUDE.md`) valen aquí. Això és el que és pro
 ## Briefing v2.1: el guió del web
 
 L'11-12-2026 Gestgroup va passar un briefing (`docs/briefing-v2.1.md`, transcripció sencera) que canvia
-què és l'empresa al web: deixa de ser consultoria d'IT i passa a ser només comunicacions. La branca
-`feat/briefing-v2.1` l'aplica; **producció encara ensenya el web d'abans** (el que Gestgroup va acceptar
-el 12-11-2026) fins que validin la previsualització.
+què és l'empresa al web: deixa de ser consultoria d'IT i passa a ser només comunicacions. El briefing i el
+redisseny de desembre són a `developer` i a `main` des de l'11-12-2026 (PR #7 i #8), i **producció
+(`gestgroup-web.vercel.app`) ja els ensenya**: l'usuari ho va demanar per passar-los aquesta adreça, abans
+que Gestgroup ho hagi validat.
 
 - Els textos del briefing es copien literals i no s'amplien.
 - Prohibit a tot arreu (textos, alt, metadades, URLs, noms de fitxer): «ahorro» i derivades;
@@ -203,9 +204,13 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
     (reading '1')») i les de previsualització no: la memòria cau de build de producció era vella.
     `vercel deploy --prod --force` (sense memòria cau) ho va resoldre.
   - Pla Pro: s'hi pot allotjar la web d'un client (ús comercial).
+  - No hi ha promoció automàtica a `main`: es fa per avanç ràpid des de `developer` (`git push origin main`,
+    sense forçar), i producció es desplega amb la CLI **des de la branca `main` local**
+    (`vercel link` i `vercel deploy --prod`; `ignoreCommand` mira la branca). `vercel link` afegeix línies a
+    `.gitignore` i un `VERCEL_OIDC_TOKEN` a `.env.local`: es desfà després.
 - **Previsualització del briefing v2.1: `gestgroup-v2.vercel.app`**, lligada a la branca
   `feat/briefing-v2.1` (11-12-2026), per ensenyar-la a Gestgroup. Perquè s'hi entri sense sessió es va
   desactivar la «Vercel Authentication» del projecte (ho va demanar l'usuari): **totes les
-  previsualitzacions són públiques** per a qui en tingui l'enllaç. Quan el briefing es fusioni, es treu
-  el domini i es torna a activar. El connector de Vercel no pot escriure al projecte: es fa amb la CLI.
+  previsualitzacions són públiques** per a qui en tingui l'enllaç. El briefing ja s'ha fusionat (11-12-2026): **queda pendent** treure
+  el domini i tornar-la a activar. El connector de Vercel no pot escriure al projecte: es fa amb la CLI.
 - El web no s'indexa (`noindex`) mentre no sigui al domini del client (`SITE_INDEXABLE=true` ho obre).
