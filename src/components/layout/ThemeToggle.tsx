@@ -25,14 +25,37 @@ function subscribe(callback: () => void) {
   };
 }
 
-function choose(theme: Theme) {
+function apply(theme: Theme) {
   document.documentElement.dataset.theme = theme;
+  listeners.forEach((listener) => listener());
+}
+
+/**
+ * Canvia de tema. On el navegador té transicions de vista, el tema nou s'obre en cercle des del botó
+ * (CSS: «::view-transition-new(root)» a globals.css); si no en té, o es demana menys moviment, el canvi
+ * és immediat.
+ */
+function choose(theme: Theme, origin?: HTMLElement) {
+  const root = document.documentElement;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calm && typeof document.startViewTransition === "function") {
+    const box = origin?.getBoundingClientRect();
+    const x = box ? box.left + box.width / 2 : window.innerWidth / 2;
+    const y = box ? box.top + box.height / 2 : 0;
+    root.style.setProperty("--theme-x", `${x}px`);
+    root.style.setProperty("--theme-y", `${y}px`);
+    root.style.setProperty("--theme-r", `${Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))}px`);
+    root.dataset.themeSwitch = "";
+    const transition = document.startViewTransition(() => apply(theme));
+    void transition.finished.finally(() => delete root.dataset.themeSwitch);
+  } else {
+    apply(theme);
+  }
   try {
     localStorage.setItem(THEME_KEY, theme);
   } catch {
     // Sense emmagatzematge (navegació privada): el canvi val fins que es tanqui la pàgina.
   }
-  listeners.forEach((listener) => listener());
 }
 
 export function ThemeToggle({ labels, className }: { labels: { light: string; dark: string }; className?: string }) {
@@ -42,7 +65,7 @@ export function ThemeToggle({ labels, className }: { labels: { light: string; da
   return (
     <button
       type="button"
-      onClick={() => choose(next)}
+      onClick={(event) => choose(next, event.currentTarget)}
       aria-label={labels[next]}
       title={labels[next]}
       className={`grid size-10 place-items-center rounded-full border border-line text-snow transition-colors hover:bg-snow/10 ${className ?? ""}`}

@@ -21,11 +21,19 @@ export function Diagnostic({ locale, t }: { locale: Locale; t: Dictionary }) {
   const [answers, setAnswers] = useState<number[]>([]);
   const [step, setStep] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
+  const card = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
 
   // En canviar de pregunta, el focus va al nou titular: si no, es queda en un botó que ja no hi és.
   useEffect(() => {
-    if (moved.current) heading.current?.focus();
+    if (!moved.current) return;
+    heading.current?.focus({ preventScroll: true });
+    // I la targeta torna a dalt de la finestra: el resultat és més alt que una pregunta i quedava tallat.
+    const box = card.current?.getBoundingClientRect();
+    if (box && (box.top < 0 || box.bottom > window.innerHeight)) {
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      card.current?.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+    }
   }, [step]);
 
   function go(next: number) {
@@ -51,7 +59,7 @@ export function Diagnostic({ locale, t }: { locale: Locale; t: Dictionary }) {
   const question = d.questions[step];
 
   return (
-    <div className="diag-card">
+    <div ref={card} className="diag-card">
       <div className="diag-bar" aria-hidden>
         <span style={{ transform: `scaleX(${Math.min(step, total) / total})` }} />
       </div>
@@ -81,8 +89,8 @@ export function Diagnostic({ locale, t }: { locale: Locale; t: Dictionary }) {
           ) : null}
         </div>
       ) : (
-        <div className="diag-step">
-          <div className="flex items-start gap-4">
+        <div className={`diag-step ${services.length ? "diag-done" : ""}`}>
+          <div className="diag-done-head flex items-start gap-4">
             <span aria-hidden className="check mt-1.5 max-sm:hidden">
               <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m3.5 8.5 3 3 6-7" />
@@ -96,7 +104,7 @@ export function Diagnostic({ locale, t }: { locale: Locale; t: Dictionary }) {
             </div>
           </div>
           {services.length ? (
-            <ul className="mt-9 grid gap-4">
+            <ul className="diag-done-list grid gap-4">
               {services.map((id, i) => {
                 const page = t.servicePages[id];
                 return (
@@ -125,7 +133,7 @@ export function Diagnostic({ locale, t }: { locale: Locale; t: Dictionary }) {
               })}
             </ul>
           ) : null}
-          <div className="closing-panel diag-cta mt-8">
+          <div className="closing-panel diag-cta">
             <p className="display relative max-w-xl text-[clamp(1.35rem,2.6vw,2rem)]">{t.start.title}</p>
             <div className="relative flex flex-wrap items-center gap-3">
               <Link href={routes.booking(locale)} className="btn btn-light">

@@ -1851,3 +1851,91 @@
     height: 2.75rem;
   }
 }
+
+/*
+ * Canvi de tema: el tema nou s'obre en cercle des del botó (ThemeToggle posa --theme-x/y/r). Només
+ * mentre dura el canvi (data-theme-switch), perquè no afecti cap altra transició de vista.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme-switch]::view-transition-old(root),
+  :root[data-theme-switch]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  :root[data-theme-switch]::view-transition-new(root) {
+    animation: theme-open 0.65s var(--ease-out-expo) both;
+  }
+}
+@keyframes theme-open {
+  from {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+  to {
+    clip-path: circle(var(--theme-r) at var(--theme-x) var(--theme-y));
+  }
+}
+
+/*
+ * Resultat del diagnòstic a l'escriptori: a l'esquerra el titular i l'acció, a la dreta els serveis.
+ * Així cap en una pantalla. La targeta deixa lloc a la capçalera quan es porta a dalt de la finestra.
+ */
+/* S'afegeix al scroll-padding-top de la pàgina (l'alçada de la capçalera): només cal l'aire. */
+.diag-card {
+  scroll-margin-top: 1rem;
+}
+.diag-done-list {
+  margin-top: 2.25rem;
+}
+.diag-cta {
+  margin-top: 2rem;
+}
+.svc-choice {
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  .diag-done {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-areas:
+      "head list"
+      "cta list"
+      "again list";
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+  .diag-done-head {
+    grid-area: head;
+  }
+  .diag-done-list {
+    grid-area: list;
+    margin-top: 0;
+  }
+  .diag-done .diag-cta {
+    grid-area: cta;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .diag-done .diag-again {
+    grid-area: again;
+    justify-self: start;
+  }
+  /* A la columna dreta la fila és més estreta: l'enllaç del servei baixa sota el text. */
+  .diag-done .diag-result {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.6rem 1.1rem;
+    padding: 1rem 1.25rem 1rem 1.6rem;
+  }
+  .diag-done .diag-result-mark {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+  /* Amb els tres serveis recomanats ha de cabre en una pantalla de portàtil. */
+  .diag-card:has(.diag-done) {
+    padding-block: 2.25rem;
+  }
+  .diag-done .diag-result-link {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

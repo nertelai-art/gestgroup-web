@@ -145,7 +145,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
           aria-required
           aria-invalid={errors.service || undefined}
           aria-describedby={errors.service ? "service-error" : undefined}
-          className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-2 grid gap-3 sm:grid-cols-2"
         >
           {serviceChoices.map((id) => (
             <label key={id} className="svc-choice" style={{ "--svc": colors[id] } as React.CSSProperties}>

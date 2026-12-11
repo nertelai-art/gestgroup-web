@@ -74,7 +74,10 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
 - `ServiceMark` és l'anell del logotip tenyit del color de cada servei (etiqueta de la pàgina de servei,
   resultat del diagnòstic, formulari). **Proposta nostra, no un logotip oficial**: Gestgroup l'ha de
   validar, i no se li dona més pes (capçalera, peu, favicon) sense que ho diguin.
-- Al formulari, «Servicio de interés» són quatre opcions a la vista (`radio`), no un desplegable.
+- Al formulari, «Servicio de interés» són quatre opcions a la vista (`radio`, en 2 × 2), no un desplegable.
+- El resultat del diagnòstic, a partir de 1024 px, va en dues columnes (titular i reserva a l'esquerra,
+  els serveis a la dreta) perquè càpiga en una pantalla, i la targeta es porta a dalt en acabar. Compte:
+  `scroll-margin-top` **se suma** al `scroll-padding-top` de la pàgina, que ja és l'alçada de la capçalera.
 - **No hi ha pàgina de casos d'èxit**: no n'hi ha cap de publicat enlloc i no se n'inventen.
 - Les seccions amb taques retallen només de costat (`overflow-x-clip`): amb `overflow-hidden` les
   rodones quedaven tallades rectes pel caire de la secció.
@@ -114,6 +117,8 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
 - Clar i fosc. **Per defecte, el clar** (és el del model de pàgines), sigui quin sigui el del sistema;
   el botó de la capçalera (`ThemeToggle`) passa al fosc i ho desa a `localStorage` (`gg-theme`), i un
   script al `<head>` el posa abans de pintar.
+- El canvi de tema s'anima: el tema nou s'obre en cercle des del botó (View Transitions,
+  `data-theme-switch` i `theme-open` a `globals.css`). Sense suport o amb menys moviment, canvia de cop.
 - Els tokens de `globals.css` són **papers, no colors**: `night` = fons, `night-2` = targetes, `snow` =
   text, `slate` = text secundari. En clar canvien de valor; les classes (`bg-night`, `text-snow`…) no.
   Res de `dark:` ni de blancs fixos: si un color ha de canviar amb el tema, ha de ser un token.
