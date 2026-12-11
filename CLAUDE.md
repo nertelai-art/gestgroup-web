@@ -71,6 +71,10 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
   `src/lib/diagnosis.ts` amb proves, i la crida de la portada), i a «Quiénes somos» el retrat i la cita
   del fundador, «Quién te atiende» i l'entrevista del pòdcast (`Interview`, que no carrega res de YouTube
   fins que es prem). Noms, càrrecs, cita, permís del vídeo i preguntes: pendents que Gestgroup ho confirmi.
+- `ServiceMark` és l'anell del logotip tenyit del color de cada servei (etiqueta de la pàgina de servei,
+  resultat del diagnòstic, formulari). **Proposta nostra, no un logotip oficial**: Gestgroup l'ha de
+  validar, i no se li dona més pes (capçalera, peu, favicon) sense que ho diguin.
+- Al formulari, «Servicio de interés» són quatre opcions a la vista (`radio`), no un desplegable.
 - **No hi ha pàgina de casos d'èxit**: no n'hi ha cap de publicat enlloc i no se n'inventen.
 - Les seccions amb taques retallen només de costat (`overflow-x-clip`): amb `overflow-hidden` les
   rodones quedaven tallades rectes pel caire de la secció.

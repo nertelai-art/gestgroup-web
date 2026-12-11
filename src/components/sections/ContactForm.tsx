@@ -4,13 +4,15 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { ServiceMark } from "@/components/layout/ServiceMark";
 import { diagnosisStorageKey } from "@/lib/diagnosis";
 import { isServiceChoice, serviceChoices, validateContact, type ContactErrors, type ContactField, type ContactInput } from "@/lib/contact";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 const fieldOrder: ContactField[] = ["name", "company", "email", "phone", "lines", "service", "privacy"];
-const control = "mt-2 h-12 w-full rounded-xl border bg-night px-4 text-snow transition-colors focus:outline-none";
+const control = "field mt-2 h-[3.25rem] w-full px-4";
+const colors = { gestcost: "#1d74b3", gesthelp: "#6a52e0", gestmentoring: "#b00080", unknown: "#5b6472" } as const;
 
 /** Formulari de contacte: els camps, l'ordre i el missatge de confirmació són els del briefing (9.2). */
 export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
@@ -82,7 +84,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
 
   if (status === "sent") {
     return (
-      <div role="status" className="grid min-h-[28rem] place-items-center rounded-[1.75rem] border border-line bg-night-2 p-8 text-center">
+      <div role="status" className="form-card grid min-h-[28rem] place-items-center text-center">
         <div>
           <span className="mx-auto grid size-16 place-items-center rounded-full bg-[image:var(--brand-gradient)]">
             <svg viewBox="0 0 24 24" className="size-8 text-white" aria-hidden>
@@ -109,7 +111,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
   const optional = <span className="font-normal text-slate">({f.optional})</span>;
 
   return (
-    <form ref={form} noValidate onSubmit={submit} className="grid gap-5 rounded-[1.75rem] border border-line bg-night-2/90 p-6 backdrop-blur md:p-9" aria-busy={sending}>
+    <form ref={form} noValidate onSubmit={submit} className="form-card grid gap-6" aria-busy={sending}>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field name="name" label={f.name} autoComplete="name" error={errors.name ? f.errors.name : undefined} onInput={() => revalidate("name")} required />
         <Field
@@ -135,35 +137,39 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
         />
       </div>
 
-      <div>
-        <label htmlFor="service" className="text-sm font-semibold">
-          {f.service}
-        </label>
-        <select
-          id="service"
-          name="service"
-          required
-          defaultValue=""
+      <fieldset>
+        <legend className="text-sm font-semibold">{f.service}</legend>
+        <div
+          role="radiogroup"
+          aria-label={f.service}
+          aria-required
           aria-invalid={errors.service || undefined}
           aria-describedby={errors.service ? "service-error" : undefined}
-          onChange={() => revalidate("service")}
-          className={`${control} ${errors.service ? "border-pink-light" : "border-line focus:border-cyan"}`}
+          className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
         >
-          <option value="" disabled>
-            {f.serviceChoose}
-          </option>
           {serviceChoices.map((id) => (
-            <option key={id} value={id}>
-              {id === "unknown" ? f.serviceUnknown : t.servicePages[id].name}
-            </option>
+            <label key={id} className="svc-choice" style={{ "--svc": colors[id] } as React.CSSProperties}>
+              <input
+                type="radio"
+                name="service"
+                value={id}
+                required
+                className="sr-only"
+                onChange={() => revalidate("service")}
+              />
+              <span aria-hidden className="svc-choice-mark">
+                {id === "unknown" ? "?" : <ServiceMark id={id} />}
+              </span>
+              <span>{id === "unknown" ? f.serviceUnknown : t.servicePages[id].name}</span>
+            </label>
           ))}
-        </select>
+        </div>
         {errors.service ? (
           <p id="service-error" className="mt-2 text-sm font-semibold text-pink-light">
             {f.errors.service}
           </p>
         ) : null}
-      </div>
+      </fieldset>
 
       <div>
         <label htmlFor="message" className="text-sm font-semibold">
@@ -174,7 +180,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
           name="message"
           rows={6}
           maxLength={4000}
-          className="mt-2 w-full resize-y rounded-xl border border-line bg-night px-4 py-3 text-snow focus:border-cyan focus:outline-none"
+          className="field mt-2 w-full resize-y px-4 py-3"
         />
       </div>
 
@@ -209,7 +215,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
         </p>
       ) : null}
 
-      <button type="submit" className="btn btn-primary w-full sm:w-auto sm:justify-self-start" disabled={sending}>
+      <button type="submit" className="btn btn-primary min-h-[3.4rem] w-full px-10 text-base sm:w-auto sm:justify-self-start" disabled={sending}>
         {sending ? (
           <>
             <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden />
@@ -263,7 +269,7 @@ function Field({
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         onInput={onInput}
-        className={`${control} ${error ? "border-pink-light" : "border-line focus:border-cyan"}`}
+        className={control}
       />
       {error ? (
         <p id={errorId} className="mt-2 text-sm font-semibold text-pink-light">

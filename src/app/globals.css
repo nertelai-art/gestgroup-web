@@ -1153,20 +1153,6 @@
   background: var(--brand-gradient);
   border-color: transparent;
 }
-.diag-service {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  border-radius: 1.1rem;
-  padding: 1.4rem 1.5rem;
-  color: #fff;
-  background: var(--svc);
-  box-shadow: 0 22px 40px -24px var(--svc);
-  transition: transform 0.4s var(--ease-out-expo);
-}
-.diag-service:hover {
-  transform: translateY(-4px);
-}
 .diag-teaser {
   display: grid;
   align-items: center;
@@ -1581,5 +1567,287 @@
   from {
     opacity: 0.05;
     transform: scale(0.7);
+  }
+}
+
+/*
+ * Resultat del diagnòstic, contacte i formulari (11-12-2026). La marca de cada servei (ServiceMark) és
+ * l'anell del logotip tenyit del seu color: proposta nostra, pendent que Gestgroup la validi.
+ */
+.svc-tag::before {
+  content: none;
+}
+.svc-tag {
+  padding-left: 0.4rem;
+}
+.svc-tag > span,
+.diag-result-mark,
+.svc-choice-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 999px;
+  background: #fff;
+}
+.svc-tag > span {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+.svc-tag svg {
+  width: 62%;
+}
+.diag-result {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.1rem 1.4rem;
+  overflow: hidden;
+  border-radius: 1.4rem;
+  border: 1.5px solid var(--color-line);
+  background: var(--color-night);
+  padding: 1.4rem 1.5rem 1.4rem 1.9rem;
+  transition:
+    border-color 0.25s,
+    transform 0.4s var(--ease-out-expo),
+    box-shadow 0.4s var(--ease-out-expo);
+}
+.diag-result::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0.5rem;
+  background: var(--svc);
+}
+.diag-result:hover {
+  border-color: var(--svc);
+  transform: translateY(-3px);
+  box-shadow: 0 26px 40px -28px var(--svc);
+}
+.diag-result-mark {
+  width: 4.25rem;
+  height: 4.25rem;
+  box-shadow:
+    0 0 0 1.5px var(--color-line),
+    0 14px 24px -14px var(--svc);
+}
+.diag-result-mark svg {
+  width: 58%;
+}
+.diag-result-tag {
+  color: var(--svc);
+}
+:root[data-theme="dark"] .diag-result-tag {
+  color: color-mix(in srgb, var(--svc) 55%, #fff);
+}
+.diag-chip {
+  border-radius: 999px;
+  background: var(--color-night-3);
+  padding: 0.3rem 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.diag-result-link {
+  grid-column: 1 / -1;
+  justify-self: start;
+  border-radius: 999px;
+  background: var(--svc);
+  color: #fff;
+  padding: 0.6rem 1.15rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+@media (min-width: 768px) {
+  .diag-result {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .diag-result-link {
+    grid-column: auto;
+    justify-self: end;
+  }
+}
+.diag-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  border-radius: 1.4rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+.diag-again {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-slate);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+.diag-again:hover {
+  color: var(--color-snow);
+  text-decoration-color: currentColor;
+}
+
+.contact-way {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  border-radius: 1.4rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-night-2);
+  box-shadow: var(--card-shadow);
+  padding: 1.1rem 1.4rem;
+  transition:
+    transform 0.4s var(--ease-out-expo),
+    border-color 0.25s;
+}
+.contact-way:hover {
+  transform: translateX(6px);
+  border-color: var(--svc);
+}
+.contact-way-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 999px;
+  background: var(--svc);
+  color: #fff;
+  box-shadow: 0 14px 24px -12px var(--svc);
+}
+.booking-pending {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem 2rem;
+  border-radius: 1.75rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-night-2);
+  box-shadow: var(--card-shadow);
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+}
+@media (min-width: 900px) {
+  .booking-pending {
+    grid-template-columns: auto 1fr auto;
+  }
+}
+.booking-pending-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 999px;
+  color: var(--color-magenta);
+}
+.booking-pending-icon .dash-ring {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.booking-frame {
+  border-radius: 1.75rem;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  box-shadow: var(--card-shadow);
+}
+.form-card {
+  border-radius: 1.75rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-night-2);
+  box-shadow: var(--card-shadow);
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+.field {
+  border-radius: 0.9rem;
+  border: 1.5px solid var(--color-line);
+  background: var(--color-night);
+  color: var(--color-snow);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+.field:hover {
+  border-color: color-mix(in srgb, #6a52e0 45%, var(--color-line));
+}
+.field:focus {
+  outline: none;
+  border-color: #6a52e0;
+  background: var(--color-night-2);
+  box-shadow: 0 0 0 4px rgb(106 82 224 / 0.18);
+}
+.field[aria-invalid="true"] {
+  border-color: var(--color-magenta);
+  box-shadow: 0 0 0 4px rgb(176 0 128 / 0.12);
+}
+.svc-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.6rem;
+  cursor: pointer;
+  border-radius: 0.9rem;
+  border: 1.5px solid var(--color-line);
+  background: var(--color-night);
+  padding: 0.6rem 0.9rem;
+  font-weight: 600;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s,
+    color 0.2s;
+}
+.svc-choice-mark {
+  width: 2.2rem;
+  height: 2.2rem;
+  box-shadow: 0 0 0 1.5px var(--color-line);
+  color: var(--svc);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.svc-choice-mark svg {
+  width: 60%;
+}
+.svc-choice:hover {
+  border-color: var(--svc);
+}
+.svc-choice:has(input:checked) {
+  border-color: var(--svc);
+  background: var(--svc);
+  color: #fff;
+  box-shadow: 0 16px 26px -16px var(--svc);
+}
+.svc-choice:has(input:focus-visible) {
+  outline: 3px solid color-mix(in srgb, var(--svc) 45%, transparent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .diag-row {
+    animation: diag-in 0.55s var(--ease-out-expo) both;
+    animation-delay: calc(0.12s + var(--i) * 0.1s);
+  }
+  .diag-cta {
+    animation: diag-in 0.55s var(--ease-out-expo) 0.4s both;
+  }
+}
+/* Al mòbil la marca del resultat va petita i a dalt, perquè el text tingui tota l'amplada que pugui. */
+@media (max-width: 639px) {
+  .diag-result {
+    align-items: start;
+    gap: 0.9rem 0.9rem;
+    padding: 1.15rem 1.1rem 1.15rem 1.5rem;
+  }
+  .diag-result-mark {
+    width: 2.75rem;
+    height: 2.75rem;
   }
 }

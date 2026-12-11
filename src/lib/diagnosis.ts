@@ -30,10 +30,14 @@ export function isComplete(answers: readonly number[]): boolean {
   return answers.length === questionCount && answers.every((answer) => Number.isInteger(answer) && answer >= 0);
 }
 
+/** Per a un servei, les preguntes la resposta de les quals l'ha fet sortir, en ordre. Buit: no surt. */
+export function reasons(answers: readonly number[], service: ServiceId): number[] {
+  return signals.filter((signal) => signal.service === service && signal.options.includes(answers[signal.question] ?? -1)).map((signal) => signal.question);
+}
+
 /** Els serveis que recomanen les respostes, en l'ordre del menú i sense repetir. Buit: tot va bé. */
 export function diagnose(answers: readonly number[]): ServiceId[] {
-  const found = new Set(signals.filter((signal) => signal.options.includes(answers[signal.question] ?? -1)).map((signal) => signal.service));
-  return serviceIds.filter((id) => found.has(id));
+  return serviceIds.filter((id) => reasons(answers, id).length > 0);
 }
 
 /** El resum en text pla que s'envia amb el formulari: un titular i una línia per pregunta. */

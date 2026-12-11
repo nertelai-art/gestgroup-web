@@ -4,6 +4,7 @@ import { Anatomy } from "@/components/sections/Anatomy";
 import { Closing } from "@/components/sections/Closing";
 import { DashRing } from "@/components/sections/DashRing";
 import { Words } from "@/components/sections/Words";
+import { ServiceMark } from "@/components/layout/ServiceMark";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { serviceIds, type ServiceId, type ServiceSection } from "@/i18n/types";
@@ -34,7 +35,12 @@ export function ServiceView({ id, locale, t }: { id: ServiceId; locale: Locale; 
         <span aria-hidden className="blob -bottom-36 -left-28 z-10 size-72 rotate-180 max-md:-bottom-20 max-md:-left-20 max-md:size-40" />
         <div className="container-x relative grid items-center gap-12 pb-20 pt-[calc(var(--header-h)+2.5rem)] lg:min-h-[min(100svh,52rem)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10 lg:pb-24">
           <div className="hero-copy">
-            <p className="svc-tag reveal">{page.name}</p>
+            <p className="svc-tag reveal">
+              <span>
+                <ServiceMark id={id} />
+              </span>
+              {page.name}
+            </p>
             <h1 id="servei-title" className="display reveal-words mt-5 text-[clamp(2.3rem,4.8vw,4.3rem)] leading-[1.05]">
               <Words text={page.hero.title} />
             </h1>

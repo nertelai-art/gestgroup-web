@@ -243,3 +243,24 @@ d'abans) i va demanar animació de scroll i una «anatomia». S'ha refet `Servic
   pàgines de servei: s'ha de dir a Gestgroup.
 
 Les tres fotos continuen sent les de la seva web vella (banc d'imatges): convé canviar-les per seves.
+
+## 8. Cinquena volta (11-12-2026): final del diagnòstic, contacte i formulari
+
+L'usuari no va trobar clar el final del diagnòstic (dues targetes de color i tres botons iguals) i va
+trobar «horribles» la pàgina de contacte i el formulari. També va preguntar si valia la pena un logotip
+per servei, com el de Gestgroup amb altres colors.
+
+- **Resultat del diagnòstic**: cada servei recomanat és una fila amb la seva marca, el nom, el subtítol,
+  la frase de la targeta de la portada i **les respostes de l'usuari que l'han fet sortir** (`reasons`,
+  amb prova). A sota, un sol rètol amb l'acció principal («Reserva 20 minutos») i la secundària («Enviar
+  mis respuestas»); «Repetir» passa a ser un enllaç discret.
+- **Contacte**: el titular de la reserva amb el telèfon, el correu i l'adreça al costat, en tres
+  targetes; l'avís del calendari pendent és una franja, no un requadre buit; el formulari va sol a sota.
+- **Formulari**: camps més alts amb focus i error visibles, i «Servicio de interés» ja no és un
+  desplegable sinó quatre opcions a la vista (els tres serveis i «No lo sé aún»). Els camps, l'ordre i
+  els textos són els del briefing (9.2); `serviceChoose` («Elige una opción») ja no es pinta.
+- **Marca per servei** (`ServiceMark`): l'anell del logotip tenyit de blau (Gestcost), lila (GestHelp) i
+  magenta (GestMentoring). Es fa servir petita: a l'etiqueta de cada pàgina de servei, al resultat del
+  diagnòstic i al formulari. **És una proposta nostra, no un logotip oficial**: modificar el logotip d'un
+  client és decisió seva, i s'ha de fer amb el vectorial original (el nostre anell és redibuixat). S'ha
+  de preguntar a Gestgroup abans de fer-la servir fora del web o de donar-li més pes.

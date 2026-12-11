@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { diagnose, isComplete, questionCount, summarize } from "./diagnosis";
+import { diagnose, isComplete, questionCount, reasons, summarize } from "./diagnosis";
 
 describe("diagnòstic", () => {
   it("si tot està controlat no recomana res", () => {
@@ -25,6 +25,13 @@ describe("diagnòstic", () => {
 
   it("els serveis surten en l'ordre del menú", () => {
     expect(diagnose([3, 0, 0, 2, 0])).toEqual(["gestcost", "gesthelp", "gestmentoring"]);
+  });
+
+  it("diu quines respostes han fet sortir cada servei", () => {
+    const answers = [0, 0, 3, 2, 2];
+    expect(reasons(answers, "gestcost")).toEqual([1, 2]);
+    expect(reasons(answers, "gesthelp")).toEqual([3]);
+    expect(reasons(answers, "gestmentoring")).toEqual([]);
   });
 
   it("la mida de l'empresa sola no recomana res", () => {
