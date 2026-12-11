@@ -52,6 +52,11 @@ Pàgines: portada, quienes-somos, gestcost, gestinnova, gesthelp, blog, el cas M
 
 ## Pendent de confirmar amb Gestgroup
 
+> El briefing v2.1 (11-12-2026, `docs/briefing-v2.1.md`) tanca alguns d'aquests punts: clients «+100»,
+> reducció mitjana del 33 % (sense la paraula «ahorro»), la facturació no es publica, i el formulari va
+> a `gestgroup@gestgroup.es`. Encara no s'ha aplicat al web. Les preguntes noves que obre són al final
+> d'aquell fitxer.
+
 - **Avís legal**: la seva web no en té. El del web nou el redacta Nertel amb les seves dades; l'han de
   revisar (i hi falten les dades del Registre Mercantil).
 - **Política de galetes**: és la de la seva web, i les taules descriuen les galetes de la web vella

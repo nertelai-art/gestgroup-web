@@ -1,5 +1,16 @@
-export const locales = ["es", "ca"] as const;
+export const locales = ["es", "ca", "fr", "en"] as const;
 export type Locale = (typeof locales)[number];
+
+/**
+ * El nom de cada idioma en el seu propi idioma (per al selector), i com es diu a `hreflang` i a Open
+ * Graph. El francès i l'anglès es van afegir l'11-12-2026 a petició de l'usuari: són traducció nostra.
+ */
+export const localeInfo: Record<Locale, { name: string; hreflang: string; og: string }> = {
+  es: { name: "Español", hreflang: "es-ES", og: "es_ES" },
+  ca: { name: "Català", hreflang: "ca-ES", og: "ca_ES" },
+  fr: { name: "Français", hreflang: "fr", og: "fr_FR" },
+  en: { name: "English", hreflang: "en", og: "en_GB" },
+};
 
 /** El castellà va primer: és l'idioma de la web actual de Gestgroup i del seu públic fora de Catalunya. */
 export const defaultLocale: Locale = "es";

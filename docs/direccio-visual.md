@@ -1,34 +1,55 @@
 # Direcció visual
 
+Des de l'11-12-2026 l'aspecte surt del **model de pàgines** que ens va passar Gestgroup
+(`Gestgroup_modelo-paginas.pptx`; context a `docs/redisseny-2026-12.md`). La direcció d'abans (fons blau
+nit, Montserrat, la pila de factures) és a l'historial de git, abans de `feat/redesign-model-pages`.
+
 Cinc decisions, cadascuna amb d'on ve:
 
-0. **Dos temes.** Fosc (el de sempre) i clar (fons #f4f6fb, targetes blanques, tinta #141a2e), a
-   petició de l'usuari (23-10-2026): el fosc sol se li feia massa fosc. Mateixos accents en tots dos.
-1. **Color dominant (tema fosc): blau nit (#0a0e1c).** És el blau marí del peu de la web actual (#192032),
-   enfosquit. Una consultoria que parla de suport 24/7 i de tecnologia; i el degradat del logotip
-   llueix sobre fosc. Franges clares (#f3f5fa) per als logos de clients, els serveis i la filosofia,
-   que passen a fosc si el sistema està en mode fosc.
-2. **Accent: el degradat de l'anell del logotip**, mostrejat del PNG: cian #00bded → cel #3593cb →
-   indi #4d46c0 → violeta #9c25b6 → magenta #b00080. Botó principal, xifres i el titular destacat.
-   «Gest» és el cel i «group» el magenta, com al logotip.
-3. **Titulars: Montserrat 800. Text: Mulish.** Són les dues lletres de la seva web actual (Montserrat i
-   Muli). El nom del logotip, en Ubuntu 500, la lletra oberta més propera a la del seu logo.
-4. **Motiu gràfic: el paper de factura.** La primera pantalla és una pila de factures de paper (les
-   àrees que revisen) que l'auditor marca amb magenta; números de factura en monoespaiada del sistema,
-   com un tiquet. El degradat de l'anell del logotip omple el dial del mètode, un segment per fase.
-   Res de logotips que giren ni de xips de xifres flotants: l'usuari els va descartar (23-10-2026).
-5. **Imatges.** L'argument es fa sobretot amb la factura, el cicle i la flota de 800 mòbils (cas real),
-   dibuixats. A «Qué hacemos» l'usuari va demanar fotos (23-10-2026): són tres fotos de banc d'imatges
-   **de la seva web actual** (slider-6, help-desk-3, slider-4), retallades i sense l'enfosquiment que hi
-   tenien. Provisionals: el millor seria fotos pròpies de Gestgroup. No es van poder generar (Hugging
-   Face sense crèdit i Gemini sense facturació).
+1. **Fons clar (#f6f7fa) amb targetes blanques i tinta #2c3138.** És el fons del model (blanc cap a gris
+   pàl·lid) i el seu gris de text. El tema clar és el de sortida, sigui quin sigui el del sistema; el
+   fosc (blau nit, el d'abans) només s'activa amb el botó de la capçalera.
+2. **Accent: el degradat del logotip** (cel #3593cb → violeta #7b65e8 → magenta #b00080), que al model
+   omple les taques, la franja de xifres i el rètol de la cita. El **taronja #ffad20** del model va als
+   anells discontinus i als vistos, i enlloc més. Les tres targetes de servei porten un color pla
+   cadascuna (blau, violeta, magenta), com les targetes numerades del model.
+3. **Lletra: Poppins**, 700 als titulars i 400 al text. És la del model (SemiBold i Light). El web de
+   Nertel també la fa servir, però aquí la tria el client.
+4. **Motius gràfics, tots del model**: cercles pàl·lids de fons, taques de degradat, la foto en cercle
+   amb vora blanca i anell taronja discontinu, la placa magenta del titular de bloc, el número en un
+   cercle de vora blanca, els discos blancs amb un anell que s'omple i la «G» grisa de fons.
+5. **Una sola idea nostra: l'esfera dels 20 minuts.** A «Cómo empezamos», el disc amb anell del model es
+   torna l'esfera d'un rellotge que marca els vint minuts de la reunió mentre es fa scroll i s'encenen
+   els tres passos. Ve de l'acció principal del briefing («Reserva 20 minutos») i de la resposta en vint
+   minuts.
 
-Les webs veïnes d'aquesta carpeta són de fons crema o blanc amb serif o grotesques (Ferrés, Casamoner,
-càmping) o Poppins (Nertel): aquesta no en repeteix ni el fons ni la lletra.
+Es manté el que l'usuari va descartar el 23-10-2026: ni logotips que giren ni xips de xifres flotants.
+
+## Moviment
+
+Tot és CSS lligat al scroll (`animation-timeline`), sense JavaScript, dins de
+`@supports (animation-timeline: view())` i `prefers-reduced-motion: no-preference`. Fora d'aquests dos
+blocs hi ha la composició final i completa.
+
+- **Hero**: l'anell, el disc i la foto es desplacen a ritmes diferents en marxar de la primera pantalla.
+- **Esfera dels 20 minuts**: secció fixa de 280svh (només si la finestra fa 620 px d'alt o més). El
+  número és un `@property` enter pintat amb `counter()`.
+- **Anatomia** (pàgines de servei): un dibuix en tres peces que el scroll munta mentre s'encén el punt
+  de cada peça. Secció fixa de 300svh a partir de 1024 × 680; més petit, es munta en entrar.
+- La resta entra amb `.reveal`.
+
+## Imatges
+
+- `public/images/portada-revision.webp` i `especialistas.webp` són **les dues fotos del model**, que són
+  de banc d'imatges. No en sabem l'origen ni la llicència: s'ha de preguntar a Gestgroup abans de
+  publicar, i el millor seria substituir-les per fotos seves.
+- Les tres fotos de les pàgines de servei continuen sent les de la seva web vella.
 
 ## El logotip
 
-`GMark` (`src/components/layout/Logo.tsx`) i `src/app/icon.svg` són l'anell redibuixat a partir del PNG
-de 59 px de la seva web: tres peces (arc de dalt, arc de baix i falca magenta), resseguides sobre una
-quadrícula dels píxels i comprovades superposades a l'original. **Provisional** fins que Gestgroup ens
-en passi el vectorial.
+`Logo` (`src/components/layout/Logo.tsx`) és el **fitxer original** (anell i «Gestgroup»), tret de la
+plantilla de presentacions: un PNG de 1000 × 266 passat a WebP. En tema fosc s'aclareix amb un filtre
+perquè «group» es llegeixi. `gestgroup-g-gris.webp` és la «G» grisa del model.
+
+`src/app/icon.svg` encara és l'anell que vam redibuixar a partir del PNG de 59 px de la web vella:
+**provisional** fins que ens passin el vectorial.

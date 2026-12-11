@@ -1,20 +1,41 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { interestIds, validateContact, type ContactErrors, type ContactField, type ContactInput, type InterestId } from "@/lib/contact";
+import { ServiceMark } from "@/components/layout/ServiceMark";
+import { diagnosisStorageKey } from "@/lib/diagnosis";
+import { serviceChoices, validateContact, type ContactErrors, type ContactField, type ContactInput, type ServiceChoice } from "@/lib/contact";
+import { toggleTopic } from "@/lib/booking";
 
-type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; name: string } | { kind: "error" };
+type Status = "idle" | "sending" | "sent" | "error";
 
-const fieldOrder: ContactField[] = ["name", "company", "email", "phone", "privacy"];
+const fieldOrder: ContactField[] = ["name", "company", "email", "phone", "lines", "service", "privacy"];
+const control = "field mt-2 h-[3.25rem] w-full px-4";
+const colors = { gestcost: "#1d74b3", gesthelp: "#6a52e0", gestmentoring: "#b00080", unknown: "#5b6472" } as const;
 
+/** Formulari de contacte: els camps, l'ordre i el missatge de confirmació són els del briefing (9.2). */
 export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
   const f = t.contact.form;
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<ContactErrors>({});
-  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [status, setStatus] = useState<Status>("idle");
+  // «Servicio de interés»: se'n pot marcar més d'un, i «No lo sé aún» va sol (la mateixa regla que a la reserva).
+  const [services, setServices] = useState<ServiceChoice[]>([]);
+
+  // Si es ve del diagnòstic amb «Enviar mis respuestas», el resum entra al missatge (un sol cop).
+  useEffect(() => {
+    try {
+      const summary = sessionStorage.getItem(diagnosisStorageKey);
+      const message = form.current?.querySelector<HTMLTextAreaElement>('[name="message"]');
+      if (!summary || !message || message.value) return;
+      message.value = summary;
+      sessionStorage.removeItem(diagnosisStorageKey);
+    } catch {
+      // Sense sessionStorage no hi ha res a omplir.
+    }
+  }, []);
 
   function read(): ContactInput {
     const data = new FormData(form.current ?? undefined);
@@ -22,9 +43,11 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
     return {
       name: text("name"),
       company: text("company"),
+      role: text("role"),
       email: text("email"),
       phone: text("phone"),
-      interests: data.getAll("interests").map(String).filter((id): id is InterestId => interestIds.includes(id as InterestId)),
+      lines: text("lines"),
+      services,
       message: text("message"),
       privacy: data.get("privacy") === "on",
     };
@@ -40,7 +63,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
       form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    setStatus({ kind: "sending" });
+    setStatus("sending");
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -48,9 +71,9 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
         body: JSON.stringify(input),
       });
       if (!response.ok) throw new Error(String(response.status));
-      setStatus({ kind: "sent", name: input.name.trim().split(" ")[0] ?? "" });
+      setStatus("sent");
     } catch {
-      setStatus({ kind: "error" });
+      setStatus("error");
     }
   }
 
@@ -61,22 +84,23 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
     if (!found[field]) setErrors((current) => ({ ...current, [field]: undefined }));
   }
 
-  if (status.kind === "sent") {
+  if (status === "sent") {
     return (
-      <div role="status" className="grid min-h-[28rem] place-items-center rounded-[1.75rem] border border-line bg-night-2 p-8 text-center">
+      <div role="status" className="form-card grid min-h-[28rem] place-items-center text-center">
         <div>
           <span className="mx-auto grid size-16 place-items-center rounded-full bg-[image:var(--brand-gradient)]">
             <svg viewBox="0 0 24 24" className="size-8 text-white" aria-hidden>
               <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </span>
-          <p className="display mx-auto mt-6 max-w-sm text-2xl">{f.success.replace("{name}", status.name)}</p>
+          <p className="display mx-auto mt-6 max-w-md text-2xl">{f.success}</p>
           <button
             type="button"
             className="btn btn-ghost mt-8"
             onClick={() => {
-              setStatus({ kind: "idle" });
+              setStatus("idle");
               setErrors({});
+              setServices([]);
             }}
           >
             {f.again}
@@ -86,10 +110,11 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
     );
   }
 
-  const sending = status.kind === "sending";
+  const sending = status === "sending";
+  const optional = <span className="font-normal text-slate">({f.optional})</span>;
 
   return (
-    <form ref={form} noValidate onSubmit={submit} className="grid gap-5 rounded-[1.75rem] border border-line bg-night-2/90 p-6 backdrop-blur md:p-9" aria-busy={sending}>
+    <form ref={form} noValidate onSubmit={submit} className="form-card grid gap-6" aria-busy={sending}>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field name="name" label={f.name} autoComplete="name" error={errors.name ? f.errors.name : undefined} onInput={() => revalidate("name")} required />
         <Field
@@ -100,51 +125,69 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
           onInput={() => revalidate("company")}
           required
         />
+        <Field name="role" label={f.role} hint={f.optional} autoComplete="organization-title" />
         <Field name="email" type="email" label={f.email} autoComplete="email" error={errors.email ? f.errors.email : undefined} onInput={() => revalidate("email")} required />
+        <Field name="phone" type="tel" label={f.phone} autoComplete="tel" error={errors.phone ? f.errors.phone : undefined} onInput={() => revalidate("phone")} required />
         <Field
-          name="phone"
-          type="tel"
-          label={f.phone}
+          name="lines"
+          type="number"
+          label={f.lines}
           hint={f.optional}
-          autoComplete="tel"
-          error={errors.phone ? f.errors.phone : undefined}
-          onInput={() => revalidate("phone")}
+          min={1}
+          inputMode="numeric"
+          error={errors.lines ? f.errors.lines : undefined}
+          onInput={() => revalidate("lines")}
         />
       </div>
 
       <fieldset>
-        <legend className="mb-3 text-sm font-semibold">{f.interests}</legend>
-        <div className="flex flex-wrap gap-2">
-          {interestIds.map((id) => (
-            <label key={id} className="group cursor-pointer">
-              <input type="checkbox" name="interests" value={id} className="peer sr-only" defaultChecked={id === "costs"} />
-              {/* Xip de casella: vora visible sempre; marcat, vora cian, fons tenyit i ✓. */}
-              <span className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-snow/25 bg-night py-2 pl-2.5 pr-4 text-sm font-semibold text-slate transition-[border-color,background-color,color] duration-200 hover:border-snow/50 hover:text-snow peer-checked:border-cyan peer-checked:bg-cyan/10 peer-checked:text-snow peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan">
-                <span
-                  aria-hidden
-                  className="grid size-5 place-items-center rounded-full border border-snow/35 text-transparent transition-colors group-has-[:checked]:border-cyan group-has-[:checked]:bg-cyan group-has-[:checked]:text-white"
-                >
-                  <svg viewBox="0 0 16 16" className="size-3">
-                    <path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-                {f.interestOptions[id]}
+        <legend className="text-sm font-semibold">
+          {f.service} <span className="font-normal text-slate">({t.contact.form.serviceHint})</span>
+        </legend>
+        <div
+          role="group"
+          aria-label={f.service}
+          aria-describedby={errors.service ? "service-error" : undefined}
+          className="mt-2 grid gap-3 sm:grid-cols-2"
+        >
+          {serviceChoices.map((id) => (
+            <label key={id} className="svc-choice" style={{ "--svc": colors[id] } as React.CSSProperties}>
+              <input
+                type="checkbox"
+                name="service"
+                value={id}
+                checked={services.includes(id)}
+                className="sr-only"
+                onChange={() => {
+                  const next = toggleTopic(services, id);
+                  setServices(next);
+                  if (next.length) setErrors((current) => ({ ...current, service: undefined }));
+                }}
+              />
+              <span aria-hidden className="svc-choice-mark">
+                {id === "unknown" ? "?" : <ServiceMark id={id} />}
               </span>
+              <span>{id === "unknown" ? f.serviceUnknown : t.servicePages[id].name}</span>
             </label>
           ))}
         </div>
+        {errors.service ? (
+          <p id="service-error" className="mt-2 text-sm font-semibold text-pink-light">
+            {f.errors.service}
+          </p>
+        ) : null}
       </fieldset>
 
       <div>
         <label htmlFor="message" className="text-sm font-semibold">
-          {f.message} <span className="font-normal text-slate">({f.optional})</span>
+          {f.message} {optional}
         </label>
         <textarea
           id="message"
           name="message"
-          rows={3}
+          rows={6}
           maxLength={4000}
-          className="mt-2 w-full resize-y rounded-xl border border-line bg-night px-4 py-3 text-snow placeholder:text-slate/60 focus:border-cyan focus:outline-none"
+          className="field mt-2 w-full resize-y px-4 py-3"
         />
       </div>
 
@@ -153,6 +196,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
           <input
             type="checkbox"
             name="privacy"
+            required
             className="mt-0.5 size-5 shrink-0 accent-[#b00080]"
             aria-invalid={errors.privacy || undefined}
             aria-describedby={errors.privacy ? "privacy-error" : undefined}
@@ -172,22 +216,20 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
         ) : null}
       </div>
 
-      {status.kind === "error" ? (
+      {status === "error" ? (
         <p role="alert" className="rounded-xl border border-magenta/50 bg-magenta/10 px-4 py-3 text-sm font-semibold text-pink-light">
           {f.errors.server}
         </p>
       ) : null}
 
-      <button type="submit" className="btn btn-primary w-full sm:w-auto sm:justify-self-start" disabled={sending}>
+      <button type="submit" className="btn btn-primary min-h-[3.4rem] w-full px-10 text-base sm:w-auto sm:justify-self-start" disabled={sending}>
         {sending ? (
           <>
             <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden />
             {f.sending}
           </>
         ) : (
-          <>
-            {f.submit} <span className="arrow" aria-hidden>→</span>
-          </>
+          f.submit
         )}
       </button>
     </form>
@@ -202,6 +244,8 @@ function Field({
   error,
   required,
   autoComplete,
+  inputMode,
+  min,
   onInput,
 }: {
   name: string;
@@ -211,7 +255,9 @@ function Field({
   error?: string;
   required?: boolean;
   autoComplete?: string;
-  onInput: () => void;
+  inputMode?: "numeric";
+  min?: number;
+  onInput?: () => void;
 }) {
   const errorId = `${name}-error`;
   return (
@@ -225,12 +271,12 @@ function Field({
         type={type}
         required={required}
         autoComplete={autoComplete}
+        inputMode={inputMode}
+        min={min}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         onInput={onInput}
-        className={`mt-2 h-12 w-full rounded-xl border bg-night px-4 text-snow transition-colors focus:outline-none ${
-          error ? "border-pink-light" : "border-line focus:border-cyan"
-        }`}
+        className={control}
       />
       {error ? (
         <p id={errorId} className="mt-2 text-sm font-semibold text-pink-light">

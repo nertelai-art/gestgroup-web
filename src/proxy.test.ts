@@ -10,7 +10,7 @@ describe("proxy", () => {
   });
 
   it("sense idioma conegut, porta al castellà", () => {
-    expect(proxy(request("https://gestgroup.test/", { "accept-language": "en" })).headers.get("location")).toBe("https://gestgroup.test/es");
+    expect(proxy(request("https://gestgroup.test/", { "accept-language": "de" })).headers.get("location")).toBe("https://gestgroup.test/es");
   });
 
   it("només passa per l'arrel: les pàgines, el formulari i els fitxers no hi entren", () => {

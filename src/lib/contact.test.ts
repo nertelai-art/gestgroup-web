@@ -4,27 +4,41 @@ import { parseContact, validateContact, type ContactInput } from "./contact";
 const valid: ContactInput = {
   name: "Marta",
   company: "Exemple, S.L.",
+  role: "",
   email: "marta@exemple.cat",
   phone: "+34 972 000 000",
-  interests: ["costs"],
+  lines: "",
+  services: ["gestcost"],
   message: "",
   privacy: true,
 };
 
 describe("validateContact", () => {
-  it("accepta una sol·licitud completa, i el telèfon és opcional", () => {
+  it("accepta una sol·licitud completa; càrrec, línies i missatge són opcionals", () => {
     expect(validateContact(valid)).toEqual({});
-    expect(validateContact({ ...valid, phone: "" })).toEqual({});
+    expect(validateContact({ ...valid, role: "Gerent", lines: "40", message: "Hola" })).toEqual({});
+    expect(validateContact({ ...valid, services: ["unknown"] })).toEqual({});
+    expect(validateContact({ ...valid, services: ["gestcost", "gestmentoring"] })).toEqual({});
   });
 
-  it("marca cada camp que falla", () => {
-    expect(validateContact({ ...valid, name: "  ", company: "", email: "marta@", phone: "abc", privacy: false })).toEqual({
+  it("marca cada camp obligatori que falla", () => {
+    expect(validateContact({ ...valid, name: "  ", company: "", email: "marta@", phone: "abc", lines: "moltes", services: [], privacy: false })).toEqual({
       name: true,
       company: true,
       email: true,
       phone: true,
+      lines: true,
+      service: true,
       privacy: true,
     });
+  });
+
+  it("«No lo sé aún» no pot anar amb un servei", () => {
+    expect(validateContact({ ...valid, services: ["gesthelp", "unknown"] })).toEqual({ service: true });
+  });
+
+  it("el telèfon és obligatori", () => {
+    expect(validateContact({ ...valid, phone: "" })).toEqual({ phone: true });
   });
 
   it("rebutja textos massa llargs", () => {
@@ -38,9 +52,10 @@ describe("parseContact", () => {
     expect(parseContact("hola")).toBeNull();
   });
 
-  it("descarta interessos desconeguts i repetits, i només accepta privacy === true", () => {
-    const parsed = parseContact({ ...valid, interests: ["costs", "costs", "hack"], privacy: "true" });
-    expect(parsed?.interests).toEqual(["costs"]);
+  it("descarta els serveis desconeguts i els repetits, els ordena, i només accepta privacy === true", () => {
+    const parsed = parseContact({ ...valid, services: ["hack", "gesthelp", "gestcost", "gesthelp", 3], privacy: "true" });
+    expect(parsed?.services).toEqual(["gestcost", "gesthelp"]);
+    expect(parseContact({ ...valid, services: "gestcost" })?.services).toEqual([]);
     expect(parsed?.privacy).toBe(false);
   });
 
