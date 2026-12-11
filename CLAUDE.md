@@ -8,6 +8,24 @@ o trucada). Idiomes: castellà (per defecte, com la seva web) i català.
 
 Les regles de casa (`~/.claude/CLAUDE.md`) valen aquí. Això és el que és propi d'aquest repositori.
 
+## Briefing v2.1: el web ha de canviar (pendent d'aplicar)
+
+L'11-12-2026 Gestgroup va passar un briefing nou (`docs/briefing-v2.1.md`, transcripció sencera) que
+**canvia què és l'empresa al web**: només comunicacions d'empresa, amb tres línies (Gestcost, GestHelp,
+GestMentoring), i l'acció principal passa a ser **«Reserva 20 minutos»** (Microsoft Bookings incrustat).
+Encara no s'ha aplicat: la resta d'aquest fitxer descriu el web tal com és ara. Qualsevol feina nova de
+contingut segueix el briefing, no el paràgraf de dalt.
+
+- Els textos del briefing es copien literals i no s'amplien.
+- Prohibit a tot arreu (textos, alt, metadades, URLs, noms de fitxer): «ahorro» i derivades;
+  «gratis», «gratuito», «sin coste», «sin compromiso»; anglicismes visibles (SLA, RFP, CTO, CIO,
+  blog…; excepció: GestMentoring); «telecomunicaciones» i «voz, fijo y móvil» (es diu «conectividad» o
+  «comunicaciones»); i qualsevol servei d'IT general.
+- Ni preus, ni imports, ni durades, ni la facturació.
+- Cap sistema de reserves propi.
+- Abans d'aplicar-lo, mira «Com encaixa amb el web d'ara» i «Pendent de confirmar» d'aquell fitxer:
+  hi ha escenes que no tenen lloc al guió nou i preguntes obertes amb Gestgroup.
+
 ## Ordres
 
 - `pnpm dev` (Next amb `--webpack`: el Control d'aplicacions de Windows bloqueja el SWC natiu).
