@@ -35,6 +35,11 @@ export const site = {
    * la zona de reserva ensenya un avís en lloc del calendari.
    */
   bookingsUrl: process.env.NEXT_PUBLIC_BOOKINGS_URL ?? "",
+  /**
+   * Número amb WhatsApp, només xifres i amb el prefix (34…). No en sabem cap: a la seva web només hi ha
+   * el fix. Mentre sigui buit, el botó de WhatsApp de la pàgina de contacte no surt.
+   */
+  whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP ?? "").replace(/\D/g, ""),
 } as const;
 
 /** Logos de clients que Gestgroup ja ensenya a la seva web, en el mateix ordre. */

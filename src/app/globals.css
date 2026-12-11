@@ -2129,3 +2129,206 @@
     font-size: 0.8125rem;
   }
 }
+
+/*
+ * La reserva amb el nostre disseny (BookingFlow): una targeta amb els quatre passos a dalt. És una
+ * simulació mentre no hi hagi l'accés al Bookings de Gestgroup, i l'etiqueta taronja ho diu.
+ */
+.book-card {
+  position: relative;
+  overflow: hidden;
+  scroll-margin-top: 1rem;
+  border-radius: 1.75rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-night-2);
+  box-shadow: var(--card-shadow);
+  padding: clamp(1.25rem, 3.5vw, 2.75rem);
+}
+.book-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0.35rem;
+  background: var(--brand-gradient);
+}
+.book-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.5rem;
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 1.25rem;
+}
+.book-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+}
+.book-step {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 600;
+  color: var(--color-slate);
+}
+.book-step[data-state="now"] {
+  color: var(--color-snow);
+}
+.book-step-num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  background: var(--color-night-3);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.book-step[data-state="now"] .book-step-num,
+.book-step[data-state="done"] .book-step-num,
+.book-step-num[data-on] {
+  background: var(--brand-gradient);
+  color: #fff;
+}
+.book-demo {
+  border-radius: 999px;
+  border: 1.5px dashed var(--color-amber);
+  padding: 0.3rem 0.9rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.book-body {
+  min-height: 19rem;
+  padding-top: 1.75rem;
+}
+.book-topic,
+.book-day,
+.book-slot {
+  width: 100%;
+  cursor: pointer;
+  border: 1.5px solid var(--color-line);
+  background: var(--color-night);
+  font-weight: 600;
+  transition:
+    border-color 0.2s,
+    transform 0.3s var(--ease-out-expo),
+    box-shadow 0.3s;
+}
+.book-topic {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 4.25rem;
+  border-radius: 1rem;
+  padding: 0.8rem 1.1rem;
+  text-align: left;
+  font-size: 1.0625rem;
+}
+.book-topic:hover,
+.book-topic[aria-pressed="true"] {
+  border-color: var(--svc);
+  box-shadow: 0 14px 26px -18px var(--svc);
+}
+.book-topic[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--svc) 9%, var(--color-night-2));
+}
+.book-hint {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--svc);
+}
+:root[data-theme="dark"] .book-hint {
+  color: color-mix(in srgb, var(--svc) 55%, #fff);
+}
+.book-day {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  border-radius: 1rem;
+  padding: 0.8rem 0.25rem;
+}
+.book-day-name {
+  font-size: 0.8125rem;
+  text-transform: capitalize;
+  color: var(--color-slate);
+}
+.book-slot {
+  border-radius: 999px;
+  padding: 0.65rem 0.5rem;
+  text-align: center;
+}
+.book-day:hover:not(:disabled),
+.book-slot:hover,
+.book-day[aria-pressed="true"],
+.book-slot[aria-pressed="true"] {
+  border-color: #6a52e0;
+  box-shadow: 0 14px 26px -18px rgb(106 82 224 / 0.8);
+}
+.book-day[aria-pressed="true"],
+.book-slot[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--brand-gradient);
+  color: #fff;
+}
+.book-day[aria-pressed="true"] .book-day-name {
+  color: #fff;
+}
+.book-day:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.book-nav {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-line);
+  background: var(--color-night);
+}
+.book-nav:hover:not(:disabled) {
+  border-color: #6a52e0;
+}
+.book-nav:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.book-answers,
+.book-note {
+  border-radius: 1.1rem;
+  background: var(--color-night);
+  padding: 1.1rem 1.25rem;
+}
+.book-note {
+  display: grid;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  border: 1.5px dashed var(--color-amber);
+}
+@media (min-width: 900px) {
+  .book-note {
+    grid-template-columns: 1fr auto;
+  }
+}
+.book-error {
+  min-height: 1.75rem;
+  padding-block: 0.6rem;
+  font-weight: 600;
+  color: var(--color-pink-light);
+}
+@media (max-width: 639px) {
+  .book-step:not([data-state="now"]) .book-step-name {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .book-body {
+    animation: diag-in 0.45s var(--ease-out-expo) both;
+  }
+}

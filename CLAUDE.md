@@ -22,7 +22,8 @@ el 12-11-2026) fins que validin la previsualització.
   «comunicaciones»); i qualsevol servei d'IT general. Hi ha una prova que ho fa complir als diccionaris
   (`dictionaries.test.ts`), també en català («estalvi», «gratuït»…).
 - Ni preus, ni imports, ni durades, ni la facturació.
-- Cap sistema de reserves propi: el calendari és el seu Microsoft Bookings, incrustat.
+- El calendari és el seu Microsoft Bookings. El briefing el vol incrustat; l'usuari va demanar (11-12-2026)
+  ensenyar-los la reserva **amb el nostre disseny** com a simulació (vegeu «Pendent»). No es desa cap cita enlloc.
 - Cap botó apunta a `#`: les adreces internes surten de `src/lib/routes.ts`.
 
 ## Ordres
@@ -147,11 +148,20 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
 
 ## Pendent
 
-- **El calendari de reserves no hi és**: Gestgroup ens ha de passar la seva pàgina de Microsoft Bookings.
-  Va a `NEXT_PUBLIC_BOOKINGS_URL`; mentre no hi sigui, `#reunion` ensenya un avís amb el telèfon i el
-  correu. Quan hi sigui, la política de galetes ha de dir que hi ha un servei de Microsoft incrustat.
-- **El formulari no s'envia enlloc**: `/api/contact` valida i respon `delivered: false`. Ha d'arribar a
-  `gestgroup@gestgroup.es`; l'enviament (Resend) és a la PR #5.
+- **La reserva és una simulació** (`BookingFlow`, `src/lib/booking.ts` amb proves): quatre passos (tema,
+  dia i hora, dades, confirmació) amb hores inventades, i no reserva ni envia res; ho diu l'etiqueta
+  «Demostración» i l'avís del final. És per ensenyar a Gestgroup com quedaria amb el nostre disseny. Per
+  fer-la de debò cal l'accés al seu Microsoft Bookings per API (permís del seu administrador; no s'ha
+  comprovat què permet): llavors `slotsFor` demana la disponibilitat real i el pas final crea la cita.
+  Si prefereixen l'incrustat, la seva pàgina va a `NEXT_PUBLIC_BOOKINGS_URL` i la simulació deixa de sortir.
+- Qui ve del diagnòstic (botó de reserva o «Enviar mis respuestas») porta les respostes a la cita i el
+  tema ja triat (`gg-diagnostico-cita` a sessionStorage).
+- **WhatsApp**: el botó de la pàgina de contacte només surt amb `NEXT_PUBLIC_WHATSAPP` (xifres amb el 34).
+  A la seva web només hi ha el fix: s'ha de demanar a Gestgroup quin número té WhatsApp.
+- Si s'acaba incrustant el Bookings, la política de galetes ha de dir que hi ha un servei de Microsoft.
+- **El formulari no s'envia enlloc**: `/api/contact` valida i respon `delivered: false`. S'ha de preguntar
+  a Gestgroup a quin correu el volen (fins ara es comptava amb `gestgroup@gestgroup.es`); l'enviament
+  (Resend) és a la PR #5.
 - **«Actualidad»** no és al menú ni al peu: aquest web no té notícies. S'ha de decidir amb Gestgroup.
 - La traducció al català, el cas MDM (tret), l'avís legal i la resta de preguntes: «Pendent de
   confirmar» de `docs/briefing-v2.1.md`.

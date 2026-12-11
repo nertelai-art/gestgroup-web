@@ -1,5 +1,5 @@
+import { BookingFlow } from "@/components/sections/BookingFlow";
 import { ContactForm } from "@/components/sections/ContactForm";
-import { DashRing } from "@/components/sections/DashRing";
 import { Words } from "@/components/sections/Words";
 import { site } from "@/data/site";
 import type { Locale } from "@/i18n/config";
@@ -9,7 +9,7 @@ const icons = {
   phone: "M6.6 3h3l1.4 4-2 1.300a11 11 0 0 0 5.7 5.700l1.3-2 4 1.400v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z",
   email: "M3.5 6.500h17v11h-17zM3.5 7l8.5 6.500L20.5 7",
   address: "M12 21s-6.5-5.8-6.5-10.500a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21zM12 8.200a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.600z",
-  calendar: "M4.5 6.500h15v13h-15zM4.5 10.500h15M8.5 4v4M15.5 4v4",
+  whatsapp: "M4 20l1.3-4.200a8 8 0 1 1 3 2.900zM9.300 8.800c0 3 2.900 5.900 5.900 5.900l1-1.300-2-1-0.700 0.800a4 4 0 0 1-2.600-2.600l0.800-0.700-1-2z",
 } as const;
 
 function Icon({ name, className }: { name: keyof typeof icons; className?: string }) {
@@ -25,15 +25,18 @@ function Icon({ name, className }: { name: keyof typeof icons; className?: strin
  * «Reserva 20 minutos»; al costat, el telèfon, el correu i l'adreça, i a sota el formulari. El briefing
  * hi posava un titular de pàgina («Hablemos 20 minutos») damunt del de la reserva: eren tres titulars
  * seguits dient el mateix i l'usuari el va treure (11-12-2026). El calendari és el Microsoft Bookings
- * de Gestgroup, incrustat: aquí no es fa cap sistema de reserves.
+ * de Gestgroup. Mentre no ens en passin l'accés, s'hi ensenya la reserva amb el nostre disseny com a
+ * simulació (`BookingFlow`): l'usuari la va demanar l'11-12-2026 perquè Gestgroup vegi com quedarà.
  */
 export function ContactView({ locale, t }: { locale: Locale; t: Dictionary }) {
   const c = t.contact;
-  const ways = [
+  const ways: { icon: keyof typeof icons; label: string; value: string; href: string; color: string; external: boolean }[] = [
     { icon: "phone", label: c.phoneTitle, value: site.phone, href: site.phoneHref, color: "#1d74b3", external: false },
     { icon: "email", label: c.emailTitle, value: site.email, href: `mailto:${site.email}`, color: "#6a52e0", external: false },
     { icon: "address", label: c.addressTitle, value: `${site.street}, ${site.postalCode} ${site.city}`, href: site.mapsHref, color: "#b00080", external: true },
-  ] as const;
+    // Només surt quan Gestgroup ens digui un número amb WhatsApp (NEXT_PUBLIC_WHATSAPP): no en tenim cap.
+    ...(site.whatsapp ? [{ icon: "whatsapp" as const, label: "WhatsApp", value: `+${site.whatsapp}`, href: `https://wa.me/${site.whatsapp}`, color: "#1d74b3", external: true }] : []),
+  ];
   return (
     <>
       <section id="reunion" aria-labelledby="reunion-title" className="relative overflow-x-clip pb-16 pt-[calc(var(--header-h)+3rem)] md:pb-24 md:pt-[calc(var(--header-h)+4.5rem)]">
@@ -71,7 +74,7 @@ export function ContactView({ locale, t }: { locale: Locale; t: Dictionary }) {
               ))}
             </ul>
           </div>
-          <Booking t={t} />
+          <Booking locale={locale} t={t} />
         </div>
       </section>
 
@@ -91,31 +94,13 @@ export function ContactView({ locale, t }: { locale: Locale; t: Dictionary }) {
 }
 
 /**
- * El calendari de Microsoft Bookings. A l'escriptori, incrustat a amplada completa; al mòbil, un botó
- * que obre la pàgina de Bookings en una pestanya nova (l'iframe hi queda massa estret). Mentre Gestgroup
- * no ens passi la seva pàgina, es diu ben clar que el calendari encara no hi és.
+ * La reserva. Amb la pàgina de Microsoft Bookings de Gestgroup (`NEXT_PUBLIC_BOOKINGS_URL`), el seu
+ * calendari incrustat (al mòbil, un botó que l'obre en una pestanya nova: l'iframe hi queda massa
+ * estret). Sense, la simulació de la reserva amb el nostre disseny, que diu ben clar que no reserva res.
  */
-function Booking({ t }: { t: Dictionary }) {
+function Booking({ locale, t }: { locale: Locale; t: Dictionary }) {
   const b = t.contact.booking;
-  if (!site.bookingsUrl.startsWith("https://")) {
-    return (
-      <div className="booking-pending reveal mt-12">
-        <span aria-hidden className="booking-pending-icon">
-          <DashRing />
-          <Icon name="calendar" className="size-9" />
-        </span>
-        <p className="text-lg text-slate md:text-xl">{b.pending}</p>
-        <p className="flex flex-wrap gap-3">
-          <a href={site.phoneHref} className="btn btn-primary num">
-            {site.phone}
-          </a>
-          <a href={`mailto:${site.email}`} className="btn btn-ghost">
-            {site.email}
-          </a>
-        </p>
-      </div>
-    );
-  }
+  if (!site.bookingsUrl.startsWith("https://")) return <BookingFlow locale={locale} t={t} />;
   return (
     <div className="reveal mt-12">
       <a href={site.bookingsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary md:hidden">

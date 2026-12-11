@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { ServiceMark } from "@/components/layout/ServiceMark";
 import { diagnose, diagnosisStorageKey, reasons, summarize } from "@/lib/diagnosis";
+import { diagnosisBookingKey, packDiagnosis } from "@/lib/booking";
 import { routes } from "@/lib/routes";
 
 const colors = { gestcost: "#1d74b3", gesthelp: "#6a52e0", gestmentoring: "#b00080" } as const;
@@ -13,7 +14,8 @@ const colors = { gestcost: "#1d74b3", gesthelp: "#6a52e0", gestmentoring: "#b000
 /**
  * El diagnòstic: cinc preguntes d'una sola resposta i, al final, per quin servei començaríem. No desa
  * ni envia res: el resultat surt de `diagnose` (src/lib/diagnosis.ts) al navegador. Si l'usuari vol
- * enviar les respostes, es deixen a sessionStorage i el formulari de contacte les posa al missatge.
+ * enviar les respostes o reservar, es deixen a sessionStorage: el formulari de contacte les posa al
+ * missatge i la reserva (`BookingFlow`) les porta a la cita, amb el tema ja triat.
  */
 export function Diagnostic({ locale, t }: { locale: Locale; t: Dictionary }) {
   const d = t.diag;
@@ -49,6 +51,12 @@ export function Diagnostic({ locale, t }: { locale: Locale; t: Dictionary }) {
   function keep() {
     try {
       sessionStorage.setItem(diagnosisStorageKey, summarize(d.result.summary, d.questions, answers));
+      // I per a la reserva: els serveis recomanats (el tema amb què s'hi arriba) i les respostes.
+      const lines = d.questions.flatMap((question, i) => {
+        const option = question.options[answers[i] ?? -1];
+        return option ? [`${question.q} ${option}`] : [];
+      });
+      sessionStorage.setItem(diagnosisBookingKey, packDiagnosis(diagnose(answers), lines));
     } catch {
       // Sense sessionStorage (mode privat estricte) el formulari simplement queda buit.
     }
@@ -136,7 +144,7 @@ export function Diagnostic({ locale, t }: { locale: Locale; t: Dictionary }) {
           <div className="closing-panel diag-cta">
             <p className="display relative max-w-xl text-[clamp(1.35rem,2.6vw,2rem)]">{t.start.title}</p>
             <div className="relative flex flex-wrap items-center gap-3">
-              <Link href={routes.booking(locale)} className="btn btn-light">
+              <Link href={routes.booking(locale)} className="btn btn-light" onClick={keep}>
                 {t.nav.cta}
               </Link>
               <Link href={routes.form(locale)} className="btn btn-ghost" onClick={keep}>
