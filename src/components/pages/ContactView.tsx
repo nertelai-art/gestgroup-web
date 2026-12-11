@@ -39,7 +39,7 @@ export function ContactView({ locale, t }: { locale: Locale; t: Dictionary }) {
       <section id="reunion" aria-labelledby="reunion-title" className="relative overflow-x-clip pb-16 pt-[calc(var(--header-h)+3rem)] md:pb-24 md:pt-[calc(var(--header-h)+4.5rem)]">
         <span aria-hidden className="aurora -right-40 -top-56 size-[42rem] max-md:size-[24rem]" />
         <span aria-hidden className="bubble left-[5%] top-[16%] size-48 max-md:hidden" />
-        <span aria-hidden className="blob -left-28 bottom-[-7rem] size-64 rotate-180 max-md:hidden" />
+        <span aria-hidden className="blob -left-28 bottom-10 size-64 rotate-180 max-md:hidden" />
         <div className="container-x relative">
           <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
             <div>

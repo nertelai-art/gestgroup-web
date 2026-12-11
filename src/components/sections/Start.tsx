@@ -24,7 +24,7 @@ export function Start({ locale, t }: { locale: Locale; t: Dictionary }) {
       <div className="dial-sticky flex items-center overflow-hidden pb-16 pt-[calc(var(--header-h)+1.5rem)] lg:py-28">
         <span aria-hidden className="bubble -left-20 top-[14%] size-64 max-md:hidden" />
         <span aria-hidden className="aurora -right-40 -top-40 size-[34rem] opacity-20" />
-        <span aria-hidden className="blob -right-28 bottom-[-9rem] size-72 max-md:size-44" />
+        <span aria-hidden className="blob -right-28 bottom-10 size-72 max-md:size-44" />
         {/* Mòbil: titular i esfera en una fila, i els passos a sota. Escriptori: l'esfera ocupa la columna dreta. */}
         <div className="container-x relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-7 lg:grid-cols-[1.1fr_0.9fr] lg:gap-x-16 lg:gap-y-10">
           <h2 id="como-empezamos-title" className="display col-start-1 row-start-1 max-w-2xl text-[clamp(1.6rem,4.2vw,3.4rem)] lg:self-end">

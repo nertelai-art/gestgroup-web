@@ -78,6 +78,9 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
 - **No hi ha pàgina de casos d'èxit**: no n'hi ha cap de publicat enlloc i no se n'inventen.
 - Les seccions amb taques retallen només de costat (`overflow-x-clip`): amb `overflow-hidden` les
   rodones quedaven tallades rectes pel caire de la secció.
+- **Cap taca (`.blob`) surt per dalt ni per baix de la seva secció** (res de `-bottom-…`, `-top-…` ni
+  `bottom-[-…]`): la secció veïna, si té fons opac (`band`, xifres, peu), la talla recta. Pels costats sí
+  que poden sortir. Ha passat tres cops; ho vigila `src/components/blobs.test.ts`.
 - El selector d'idioma és `LanguageMenu` (desplegable amb bandera); un idioma nou s'afegeix a
   `locales` i `localeInfo` (`src/i18n/config.ts`), amb el seu diccionari, i les proves el cobreixen sol.
 

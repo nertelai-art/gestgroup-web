@@ -25,7 +25,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
       {/* Les taques i els cercles pàl·lids del fons del model. */}
       <span aria-hidden className="bubble left-[9%] top-[12%] size-56 max-md:hidden" />
       <span aria-hidden className="bubble bottom-[6%] left-[38%] size-36 max-md:hidden" />
-      <span aria-hidden className="blob -bottom-40 -left-32 z-10 size-80 rotate-180 max-md:-bottom-24 max-md:-left-24 max-md:size-44" />
+      <span aria-hidden className="blob bottom-8 -left-32 size-80 rotate-180 max-md:-left-24 max-md:size-44" />
       <span aria-hidden className="absolute -left-6 top-28 h-40 w-12 rounded-full bg-[#4fc3ff] max-md:hidden" />
 
       <div className="container-x relative grid items-center gap-12 pb-20 pt-[calc(var(--header-h)+2.5rem)] lg:min-h-[min(100svh,54rem)] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-8 lg:pb-24">

@@ -32,7 +32,7 @@ export function ServiceView({ id, locale, t }: { id: ServiceId; locale: Locale; 
       <section aria-labelledby="servei-title" className="relative overflow-x-clip">
         <span aria-hidden className="aurora -right-48 -top-56 size-[44rem] max-md:size-[24rem]" />
         <span aria-hidden className="bubble left-[8%] top-[13%] size-52 max-md:hidden" />
-        <span aria-hidden className="blob -bottom-36 -left-28 z-10 size-72 rotate-180 max-md:-bottom-20 max-md:-left-20 max-md:size-40" />
+        <span aria-hidden className="blob bottom-8 -left-28 size-72 rotate-180 max-md:-left-20 max-md:size-40" />
         <div className="container-x relative grid items-center gap-12 pb-20 pt-[calc(var(--header-h)+2.5rem)] lg:min-h-[min(100svh,52rem)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10 lg:pb-24">
           <div className="hero-copy">
             <p className="svc-tag reveal">
@@ -139,7 +139,7 @@ function Section({ id, section, index, anatomy }: { id: ServiceId; section: Serv
   if (section.kind === "list") {
     return (
       <section aria-labelledby={titleId} className="band relative overflow-x-clip py-20 md:py-28">
-        <span aria-hidden className="blob drift -right-24 bottom-10 size-56 max-md:hidden" />
+        <span aria-hidden className="blob drift -right-24 bottom-20 size-56 max-md:hidden" />
         <div className="container-x relative grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div className="relative">
             <span aria-hidden className="gain-mark" />

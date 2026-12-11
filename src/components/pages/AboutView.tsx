@@ -29,7 +29,7 @@ export function AboutView({ locale, t }: { locale: Locale; t: Dictionary }) {
       <section aria-labelledby="qui-title" className="relative overflow-x-clip">
         <span aria-hidden className="aurora -right-48 -top-56 size-[44rem] max-md:size-[24rem]" />
         <span aria-hidden className="bubble left-[7%] top-[14%] size-52 max-md:hidden" />
-        <span aria-hidden className="blob -bottom-36 -left-28 z-10 size-72 rotate-180 max-md:-bottom-20 max-md:-left-20 max-md:size-40" />
+        <span aria-hidden className="blob bottom-8 -left-28 size-72 rotate-180 max-md:-left-20 max-md:size-40" />
         <div className="container-x relative grid items-center gap-12 pb-20 pt-[calc(var(--header-h)+2.5rem)] lg:min-h-[min(100svh,52rem)] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-10 lg:pb-24">
           <div className="hero-copy">
             <p className="eyebrow reveal text-sky-light">{t.nav.about}</p>
@@ -62,7 +62,7 @@ export function AboutView({ locale, t }: { locale: Locale; t: Dictionary }) {
       </section>
 
       <section aria-labelledby="qui-com" className="relative overflow-x-clip py-20 md:py-28">
-        <span aria-hidden className="blob drift -right-24 -top-16 size-56 max-md:size-36" />
+        <span aria-hidden className="blob drift -right-24 top-12 size-56 max-md:size-36" />
         <div className="container-x relative">
           <h2 id="qui-com" className="display plate reveal text-[clamp(1.7rem,3.6vw,2.9rem)]">
             {a.how.title}
