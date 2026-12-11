@@ -5,32 +5,24 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 /**
- * «Contacto» (briefing, apartat 9). La reserva (#reunion) va damunt del formulari i és on porten tots
- * els botons «Reserva 20 minutos». El calendari és el Microsoft Bookings de Gestgroup, incrustat: aquí
+ * «Contacto» (briefing, apartat 9). La reserva (#reunion) obre la pàgina i és on porten tots els botons
+ * «Reserva 20 minutos». El briefing hi posava un titular de pàgina («Hablemos 20 minutos») damunt del
+ * de la reserva: eren tres titulars seguits dient el mateix i l'usuari el va treure (11-12-2026). El calendari és el Microsoft Bookings de Gestgroup, incrustat: aquí
  * no es fa cap sistema de reserves.
  */
 export function ContactView({ locale, t }: { locale: Locale; t: Dictionary }) {
   const c = t.contact;
   return (
     <>
-      <section aria-labelledby="contacte-title" className="relative overflow-hidden pb-10 pt-[calc(var(--header-h)+4rem)] md:pt-[calc(var(--header-h)+6rem)]">
-        <div aria-hidden className="absolute inset-x-0 top-0 h-full bg-[image:radial-gradient(ellipse_at_top,rgba(77,70,192,0.3),transparent_65%)]" />
+      <section id="reunion" aria-labelledby="reunion-title" className="relative overflow-x-clip pb-12 pt-[calc(var(--header-h)+3.5rem)] md:pb-16 md:pt-[calc(var(--header-h)+5rem)]">
+        <span aria-hidden className="aurora -right-40 -top-56 size-[40rem] max-md:size-[24rem]" />
         <div className="container-x relative">
-          <h1 id="contacte-title" className="display reveal-words text-[clamp(2.5rem,7vw,5.75rem)]">
-            <Words text={c.title} />
+          <h1 id="reunion-title" className="display reveal-words text-[clamp(2.4rem,6vw,5rem)]">
+            <Words text={c.booking.title} />
           </h1>
-          <p className="reveal mt-6 max-w-xl text-lg text-slate md:text-xl" style={{ "--i": 3 } as React.CSSProperties}>
-            {c.lead}
+          <p className="reveal mt-6 max-w-3xl text-lg text-slate md:text-xl" style={{ "--i": 3 } as React.CSSProperties}>
+            {c.booking.text}
           </p>
-        </div>
-      </section>
-
-      <section id="reunion" aria-labelledby="reunion-title" className="scroll-mt-[var(--header-h)] py-12 md:py-16">
-        <div className="container-x">
-          <h2 id="reunion-title" className="display reveal text-[clamp(2rem,4.5vw,3.5rem)]">
-            {c.booking.title}
-          </h2>
-          <p className="reveal mt-5 max-w-3xl text-lg text-slate">{c.booking.text}</p>
           <Booking t={t} />
         </div>
       </section>

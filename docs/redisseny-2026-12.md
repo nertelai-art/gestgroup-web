@@ -124,3 +124,51 @@ reserves propi. Van contra el briefing o contra el que expliquen al vídeo.
 12. Si les xifres del vídeo es poden publicar, i si la resposta és en **10 o en 20 minuts**.
 13. Cites de clients amb permís, si volen la prova de clients.
 14. «Actualidad» i el cas MDM: es queden?
+
+## 5. Segona volta (11-12-2026, després de mirar-la en local)
+
+L'usuari la va trobar «neutra», no hi veia moviment i hi va marcar errors. Decisions:
+
+- **Més presència.** Moviment que es veu sense tocar res (les taques respiren, l'anell gira a poc a poc,
+  la foto entra), entrades lligades al scroll més marcades (les targetes arriben en ventall), una barra
+  de progrés sota la capçalera, color de fons difuminat a la primera pantalla i **una escena fosca**
+  (`.scene-dark`) per a «Cómo empezamos», que trenca el ritme clar.
+- **Les rodones ja no es tallen**: les seccions retallen només de costat (`overflow-x-clip`).
+- **Fora el tancament de la portada** («¿Hablamos 20 minutos?», briefing 4.7): repetia la crida de «Cómo
+  empezamos». A «Quiénes somos» es manté.
+- **La pàgina de reunions té un sol titular** («Reserva 20 minutos con nosotros»). «Hablemos 20 minutos»
+  i la seva frase s'han tret dels diccionaris. **S'aparta del briefing (apartat 9)**: s'ha de dir a
+  Gestgroup.
+- **Francès i anglès**, i el selector d'idioma amb bandera. Són traducció nostra, com el català, i
+  Gestgroup les ha de validar. Dubtes de traducció: «Eficiencia económica» és «Efficacité financière» (per
+  esquivar «économ-») i «Cost efficiency»; el titular en anglès és «Managing peace of mind for your
+  communications». Les pàgines legals continuen en castellà en tots els idiomes.
+
+### Què cal per connectar Microsoft Bookings
+
+És el que demana el briefing (apartat 9.1): el calendari del comercial, connectat al seu Outlook. **No
+sabem si ja el tenen muntat**: el briefing el dona per fet però no en porta l'enllaç.
+
+1. Un compte de Microsoft 365 amb Bookings (ve inclòs als plans Business; s'ha de comprovar el seu).
+2. Una **pàgina de reserves compartida** amb un sol servei de 20 minuts per videotrucada (Teams) i el
+   comercial com a personal. La pàgina personal («Bookings with me») no es pot incrustar bé: millor la
+   compartida. *Això ho recordem així; s'ha de confirmar a la documentació de Microsoft en fer-ho.*
+3. Publicar-la i passar-nos l'adreça. Va a `NEXT_PUBLIC_BOOKINGS_URL` (Vercel) i el web ja la incrusta.
+4. Opcional: les preguntes pròpies del formulari de reserva («¿Qué te preocupa…?»).
+5. Nosaltres: actualitzar la política de galetes (servei de Microsoft incrustat).
+
+### Funcions per construir (propostes; cap està feta)
+
+1. **Avís de venciment de contracte.** El briefing diu que negocien «cuando vence tu contrato». Un
+   formulari de tres camps (operador, data de venciment, correu) i Gestgroup rep l'avís uns mesos abans.
+   Capta empreses que avui no tenen cap urgència. Cal: on es desen les dades (base de dades) i text legal.
+2. **Diagnòstic en cinc preguntes.** Un qüestionari curt sobre les comunicacions de l'empresa que acaba
+   en la reserva, amb les respostes ja enviades al comercial. Cal: que Gestgroup escrigui les preguntes.
+3. **Puja la teva factura abans de la reunió.** Qui reserva pot adjuntar una factura perquè el comercial
+   hi arribi amb dades. Cal: emmagatzematge privat i consentiment.
+4. **Agent de veu d'incidències** (el fem nosaltres amb ElevenLabs): atén la trucada a qualsevol hora,
+   obre la incidència i avisa el tècnic. Encaixa amb «soporte 24/7» i és on Nertel hi aporta més.
+5. **Àrea de client**: estat de les incidències i les factures revisades. És la més gran; només si la volen.
+6. **Casos d'èxit**: una pàgina per cas (problema, què es va fer, resultat) amb el logo del client. Cal
+   material seu: no en tenim cap de comunicacions (el d'abans era de gestió de dispositius).
+7. **L'equip a «Quiénes somos»**: fotos i càrrecs dels tres socis. No en tenim cap foto.

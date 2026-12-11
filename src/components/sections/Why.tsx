@@ -9,7 +9,7 @@ export function Why({ t }: { t: Dictionary }) {
   return (
     <section id="por-que" aria-labelledby="por-que-title" className="band relative overflow-hidden py-24 md:py-32">
       <span aria-hidden className="bubble drift right-[6%] top-10 size-60 max-md:hidden" />
-      <span aria-hidden className="blob drift -bottom-28 right-[18%] size-56 max-md:hidden" />
+      <span aria-hidden className="blob drift bottom-16 right-[12%] size-40 max-md:hidden" />
       <div className="container-x relative grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
         <div className="d-photo reveal aspect-[4/5] max-lg:mx-auto max-lg:w-full max-lg:max-w-md">
           <Image src="/images/especialistas.webp" alt={t.why.photoAlt} fill sizes="(min-width: 1024px) 38vw, 90vw" className="object-cover" />

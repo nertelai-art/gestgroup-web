@@ -13,7 +13,7 @@ const colors = ["#1d74b3", "#6a52e0", "#b00080"];
  */
 export function Services({ locale, t }: { locale: Locale; t: Dictionary }) {
   return (
-    <section id="servicios" aria-labelledby="servicios-title" className="relative scroll-mt-[var(--header-h)] overflow-hidden py-24 md:py-32">
+    <section id="servicios" aria-labelledby="servicios-title" className="relative scroll-mt-[var(--header-h)] overflow-x-clip py-24 md:py-32">
       <span aria-hidden className="blob drift -right-24 -top-20 size-64 max-md:size-40" />
       <span aria-hidden className="bubble drift -left-16 bottom-10 size-72 max-md:hidden" />
       <div className="container-x relative">

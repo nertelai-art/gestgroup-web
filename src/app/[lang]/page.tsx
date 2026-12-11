@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { Clients } from "@/components/sections/Clients";
-import { Closing } from "@/components/sections/Closing";
 import { Figures } from "@/components/sections/Figures";
 import { Hero } from "@/components/sections/Hero";
 import { Services } from "@/components/sections/Services";
@@ -9,7 +8,8 @@ import { Why } from "@/components/sections/Why";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
-// Els blocs i l'ordre són els de l'apartat 4 del briefing v2.1.
+// Els blocs i l'ordre són els de l'apartat 4 del briefing v2.1, menys el tancament (4.7): repetia la
+// crida de «Cómo empezamos» i l'usuari el va treure de la portada (11-12-2026).
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
@@ -22,7 +22,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Figures t={t} />
       <Start locale={lang} t={t} />
       <Clients t={t} />
-      <Closing locale={lang} t={t} title={t.closing.title} text={t.closing.text} />
     </>
   );
 }

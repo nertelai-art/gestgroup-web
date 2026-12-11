@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { locales, type Locale } from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { serviceIds } from "@/i18n/types";
 import { routes } from "@/lib/routes";
+import { LanguageList, LanguageMenu } from "./LanguageMenu";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -40,7 +40,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
+      className={`site-header fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
         scrolled || open ? "border-b border-line bg-night/80 backdrop-blur-xl" : "border-b border-transparent"
       }`}
     >
@@ -59,7 +59,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
 
         <div className="flex items-center gap-3">
           <ThemeToggle labels={{ light: t.nav.themeLight, dark: t.nav.themeDark }} />
-          <LanguageSwitch locale={locale} label={t.nav.language} className="hidden sm:flex" />
+          <LanguageMenu locale={locale} label={t.nav.language} className="hidden sm:block" />
           <Link href={routes.booking(locale)} className="btn btn-primary hidden min-h-10 whitespace-nowrap px-5 py-2 text-sm sm:inline-flex">
             {t.nav.cta}
           </Link>
@@ -91,30 +91,9 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
           <Link href={routes.booking(locale)} onClick={() => setOpen(false)} className="btn btn-primary">
             {t.nav.cta}
           </Link>
-          <LanguageSwitch locale={locale} label={t.nav.language} className="flex" />
+          <LanguageList locale={locale} label={t.nav.language} />
         </div>
       </div>
     </header>
-  );
-}
-
-function LanguageSwitch({ locale, label, className }: { locale: Locale; label: string; className?: string }) {
-  // Canvia només l'idioma i es queda a la mateixa pàgina (/es/empresa → /ca/empresa).
-  const rest = usePathname().split("/").slice(2).join("/");
-  return (
-    <nav aria-label={label} className={`items-center gap-1 rounded-full border border-line p-1 text-xs font-bold uppercase ${className ?? ""}`}>
-      {locales.map((code) => (
-        <Link
-          key={code}
-          href={rest ? `/${code}/${rest}` : `/${code}`}
-          hrefLang={code}
-          lang={code}
-          aria-current={code === locale ? "true" : undefined}
-          className={`rounded-full px-2.5 py-1.5 transition-colors ${code === locale ? "bg-snow text-night" : "text-slate hover:text-snow"}`}
-        >
-          {code}
-        </Link>
-      ))}
-    </nav>
   );
 }

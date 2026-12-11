@@ -3,7 +3,8 @@
 Web nova de Gestgroup (gestgroup.es): **especialistes en comunicacions d'empresa**, de Girona. Negocien
 amb els operadors, controlen les factures i donen suport 24/7 amb resposta en 20 minuts. Tres línies de
 servei: **Gestcost**, **GestHelp** i **GestMentoring**. Acció principal: **«Reserva 20 minutos»** (una
-reunió al Microsoft Bookings del comercial). Idiomes: castellà (per defecte, com la seva web) i català.
+reunió al Microsoft Bookings del comercial). Idiomes: castellà (per defecte, com la seva web), català,
+francès i anglès (aquests dos, des de l'11-12-2026). Tot el que no és castellà és traducció nostra.
 
 Les regles de casa (`~/.claude/CLAUDE.md`) valen aquí. Això és el que és propi d'aquest repositori.
 
@@ -39,8 +40,8 @@ el 12-11-2026) fins que validin la previsualització.
 - **Tot el que es diu del client és seu**: surt del briefing v2.1 o, el que ve d'abans, de
   `docs/fonts.md`. El que no quadra o falta és a «Pendent de confirmar» de `docs/briefing-v2.1.md`.
 - Textos a `src/i18n/dictionaries/`. El castellà és la referència de tipus i és **literal del briefing**;
-  el català és traducció nostra (l'han de validar) i ha de tenir les mateixes claus i llistes (hi ha una
-  prova). Dades a `src/data/`.
+  el català, el francès i l'anglès són traducció nostra (els han de validar) i han de tenir les mateixes
+  claus i llistes (hi ha una prova, que també hi aplica les paraules prohibides de cada idioma). Dades a `src/data/`.
 - Les tres pàgines de servei són dades (`servicePages`, amb els tipus de `src/i18n/types.ts`): una llista
   de blocs (`cards`, `list`, `statement`) que pinta `ServiceView`.
 - El que **no** és del briefing i hem posat nosaltres: els textos alternatius de les dues fotos de la
@@ -60,6 +61,15 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
 - **El briefing mana sobre el text i el model sobre l'aspecte.** Els textos del model són de farciment i
   la presentació vella parla d'IT i d'estalvi: no se'n copia res.
 - Les dues fotos de la portada són les del model (banc d'imatges, llicència per confirmar).
+- **Dues coses s'aparten del briefing perquè l'usuari ho va demanar** (11-12-2026): la portada no té el
+  tancament «¿Hablamos 20 minutos?» (4.7), i la pàgina de contacte té un sol titular, el de la reserva
+  (fora «Hablemos 20 minutos»). S'ha de dir a Gestgroup.
+- «Cómo empezamos» és una **escena fosca** (`.scene-dark`): redefineix els tokens del tema fosc dins
+  d'un tram de la pàgina. És l'única excepció al tema clar.
+- Les seccions amb taques retallen només de costat (`overflow-x-clip`): amb `overflow-hidden` les
+  rodones quedaven tallades rectes pel caire de la secció.
+- El selector d'idioma és `LanguageMenu` (desplegable amb bandera); un idioma nou s'afegeix a
+  `locales` i `localeInfo` (`src/i18n/config.ts`), amb el seu diccionari, i les proves el cobreixen sol.
 
 ## Escenes
 

@@ -61,8 +61,12 @@
   --nertel-mark-filter: none;
 }
 
-/* Tema fosc: només quan es tria amb el botó de la capçalera. */
-:root[data-theme="dark"] {
+/*
+ * Tema fosc: quan es tria amb el botó de la capçalera, i sempre dins d'una escena fosca (.scene-dark),
+ * que és un tram de la pàgina que canvia de paper per fer contrast.
+ */
+:root[data-theme="dark"],
+.scene-dark {
   color-scheme: dark;
   --color-night: #0b0f1e;
   --color-night-2: #131a30;
@@ -429,7 +433,7 @@
 .hero-art {
   position: relative;
   aspect-ratio: 1;
-  width: min(100%, 34rem);
+  width: min(100%, 38rem);
   margin-inline: auto;
 }
 .hero-disc {
@@ -718,7 +722,8 @@
   font-weight: 700;
   box-shadow: var(--card-shadow);
 }
-:root[data-theme="dark"] .dial-step-num {
+:root[data-theme="dark"] .dial-step-num,
+.scene-dark .dial-step-num {
   color: var(--color-amber);
 }
 
@@ -825,17 +830,17 @@
 
 @keyframes hero-ring {
   to {
-    transform: rotate(70deg);
+    transform: rotate(150deg);
   }
 }
 @keyframes hero-disc {
   to {
-    transform: translateY(-9%) scale(1.04);
+    transform: translateY(-20%) scale(1.12);
   }
 }
 @keyframes hero-photo {
   to {
-    transform: scale(1.1);
+    transform: scale(1.2);
   }
 }
 @keyframes drift {
@@ -901,5 +906,212 @@
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/*
+ * Més presència (11-12-2026): l'usuari va trobar la portada «neutra» i no hi veia moviment. S'hi afegeix
+ * moviment que es veu sense tocar res (les taques respiren, l'anell gira a poc a poc) i entrades lligades
+ * al scroll més marcades. Tot continua sent CSS, i sense moviment queda la composició fixa.
+ */
+.aurora {
+  position: absolute;
+  border-radius: 999px;
+  background: var(--blob-gradient);
+  filter: blur(90px);
+  opacity: 0.26;
+  pointer-events: none;
+}
+/* L'escena fosca: un tram arrodonit que trenca el ritme clar de la pàgina. */
+.scene-dark {
+  background: var(--color-night);
+  color: var(--color-snow);
+  border-radius: clamp(1.5rem, 3vw, 2.75rem);
+  margin-inline: clamp(0.5rem, 1.5vw, 1.5rem);
+  /* clip i no hidden: amb hidden, la secció fixa de dins deixaria de ser sticky. */
+  overflow: clip;
+}
+.scene-dark .dial-step-num {
+  background: var(--color-night-2);
+}
+/* La barra de progrés de lectura, sota la capçalera: només es pinta on hi ha línies de temps de scroll. */
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -3px 0;
+  height: 3px;
+  background: var(--brand-gradient);
+  transform-origin: left;
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bubble {
+    animation: float 9s ease-in-out infinite alternate;
+  }
+  .hero-disc {
+    animation: blob-morph 13s ease-in-out infinite alternate;
+  }
+  .hero-art .dash-ring {
+    animation: ring-spin 90s linear infinite;
+  }
+  .hero-photo {
+    animation: photo-in 1.5s var(--ease-out-expo) both;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Dues animacions per element: la del scroll (transform) i la que no para (rotate, scale, translate). */
+    .hero-art .dash-ring {
+      animation:
+        hero-ring linear both,
+        ring-spin 90s linear infinite;
+      animation-timeline: scroll(root block), auto;
+      animation-range:
+        0 100svh,
+        normal;
+    }
+    .hero-disc {
+      animation:
+        hero-disc linear both,
+        blob-morph 13s ease-in-out infinite alternate;
+      animation-timeline: scroll(root block), auto;
+      animation-range:
+        0 100svh,
+        normal;
+    }
+    .bubble.drift {
+      animation:
+        drift linear both,
+        float 9s ease-in-out infinite alternate;
+      animation-timeline: view(block 0px), auto;
+    }
+    /* El text de la primera pantalla se'n va cap amunt i es fon mentre arriben els serveis. */
+    .hero-copy {
+      animation: hero-copy linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 12svh 80svh;
+    }
+    /* Les tres targetes de servei arriben obertes en ventall i es redrecen. */
+    .svc-card {
+      animation: svc-in linear both;
+      animation-timeline: view(block 0px);
+      animation-range: entry 0% cover 32%;
+    }
+    .plate {
+      animation: plate-in linear both;
+      animation-timeline: view(block 0px);
+      animation-range: entry 0% cover 22%;
+    }
+    .d-photo {
+      animation: dphoto-in linear both;
+      animation-timeline: view(block 0px);
+      animation-range: entry 0% cover 35%;
+    }
+    .d-photo img {
+      animation: zoom-settle linear both;
+      animation-timeline: view(block 0px);
+      animation-range: entry 0% cover 60%;
+    }
+    .gauge {
+      animation: gauge-in linear both;
+      animation-timeline: view(block 0px);
+      animation-range: entry 0% cover 28%;
+    }
+    .scene-dark {
+      animation: scene-in linear both;
+      animation-timeline: view(block 0px);
+      animation-range: entry 0% entry 60%;
+    }
+    .site-header::after {
+      display: block;
+      animation: read-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes float {
+  from {
+    translate: 0 -0.9rem;
+  }
+  to {
+    translate: 0 0.9rem;
+  }
+}
+@keyframes ring-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes blob-morph {
+  from {
+    border-radius: 50%;
+    scale: 1;
+  }
+  50% {
+    border-radius: 56% 44% 52% 48% / 46% 54% 46% 54%;
+  }
+  to {
+    border-radius: 45% 55% 47% 53% / 55% 46% 54% 45%;
+    scale: 1.05;
+  }
+}
+@keyframes photo-in {
+  from {
+    scale: 0.8;
+    opacity: 0;
+  }
+}
+@keyframes hero-copy {
+  to {
+    opacity: 0;
+    translate: 0 -5rem;
+  }
+}
+@keyframes svc-in {
+  from {
+    opacity: 0;
+    translate: calc((1 - var(--i, 1)) * 3rem) 7rem;
+    rotate: calc((var(--i, 1) - 1) * 7deg);
+    scale: 0.88;
+  }
+}
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    translate: -5rem 0;
+    rotate: -4deg;
+  }
+}
+@keyframes dphoto-in {
+  from {
+    opacity: 0.2;
+    translate: -6rem 0;
+    scale: 0.9;
+  }
+}
+@keyframes zoom-settle {
+  from {
+    scale: 1.3;
+  }
+}
+@keyframes gauge-in {
+  from {
+    opacity: 0;
+    translate: 0 4rem;
+    scale: 0.7;
+  }
+}
+@keyframes scene-in {
+  from {
+    scale: 0.92;
+    border-radius: 4rem;
+  }
+}
+@keyframes read-progress {
+  from {
+    transform: scaleX(0);
   }
 }
