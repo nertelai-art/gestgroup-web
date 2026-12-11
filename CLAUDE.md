@@ -133,6 +133,8 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
 - Les targetes de «Tres formas de ayudarte» són `svc-tile`: clares, amb el dibuix de l'anatomia de cada
   servei a dalt (`ServiceArt`, sense els números), que es munta en entrar i s'obre una mica en passar-hi.
   Les de color pla (`svc-card`) continuen a «Quiénes somos» i al peu de les pàgines de servei.
+  La frase del briefing «Contrata cada servicio por separado o la línea completa» ja no surt a la
+  portada (l'usuari la va treure l'11-12-2026; s'ha de dir a Gestgroup); sí al peu de les pàgines de servei.
 
 ## Pàgines
 

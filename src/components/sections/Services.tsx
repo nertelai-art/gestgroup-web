@@ -22,12 +22,10 @@ export function Services({ locale, t }: { locale: Locale; t: Dictionary }) {
       <span aria-hidden className="blob drift -right-24 bottom-16 size-64 max-md:size-40" />
       <span aria-hidden className="bubble drift -left-16 top-10 size-72 max-md:hidden" />
       <div className="container-x relative">
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-          <h2 id="servicios-title" className="display plate reveal text-[clamp(1.7rem,3.6vw,2.9rem)]">
-            {t.services.title}
-          </h2>
-          <p className="reveal max-w-sm text-lg text-slate lg:text-right">{t.services.note}</p>
-        </div>
+        {/* Sense la frase «Contrata cada servicio por separado…» (briefing 4.2): l'usuari la va treure d'aquí (11-12-2026). */}
+        <h2 id="servicios-title" className="display plate reveal text-[clamp(1.7rem,3.6vw,2.9rem)]">
+          {t.services.title}
+        </h2>
         <ul className="mt-12 grid gap-7 md:mt-16 lg:grid-cols-3 lg:gap-8">
           {serviceIds.map((id, i) => {
             const page = t.servicePages[id];
