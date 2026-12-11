@@ -1,15 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { isServiceChoice, serviceChoices, validateContact, type ContactErrors, type ContactField, type ContactInput } from "@/lib/contact";
+import { ServiceMark } from "@/components/layout/ServiceMark";
+import { diagnosisStorageKey } from "@/lib/diagnosis";
+import { serviceChoices, validateContact, type ContactErrors, type ContactField, type ContactInput, type ServiceChoice } from "@/lib/contact";
+import { toggleTopic } from "@/lib/booking";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 const fieldOrder: ContactField[] = ["name", "company", "email", "phone", "lines", "service", "privacy"];
-const control = "mt-2 h-12 w-full rounded-xl border bg-night px-4 text-snow transition-colors focus:outline-none";
+const control = "field mt-2 h-[3.25rem] w-full px-4";
+const colors = { gestcost: "#1d74b3", gesthelp: "#6a52e0", gestmentoring: "#b00080", unknown: "#5b6472" } as const;
 
 /** Formulari de contacte: els camps, l'ordre i el missatge de confirmació són els del briefing (9.2). */
 export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
@@ -17,11 +21,25 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
+  // «Servicio de interés»: se'n pot marcar més d'un, i «No lo sé aún» va sol (la mateixa regla que a la reserva).
+  const [services, setServices] = useState<ServiceChoice[]>([]);
+
+  // Si es ve del diagnòstic amb «Enviar mis respuestas», el resum entra al missatge (un sol cop).
+  useEffect(() => {
+    try {
+      const summary = sessionStorage.getItem(diagnosisStorageKey);
+      const message = form.current?.querySelector<HTMLTextAreaElement>('[name="message"]');
+      if (!summary || !message || message.value) return;
+      message.value = summary;
+      sessionStorage.removeItem(diagnosisStorageKey);
+    } catch {
+      // Sense sessionStorage no hi ha res a omplir.
+    }
+  }, []);
 
   function read(): ContactInput {
     const data = new FormData(form.current ?? undefined);
     const text = (key: string) => String(data.get(key) ?? "");
-    const service = text("service");
     return {
       name: text("name"),
       company: text("company"),
@@ -29,7 +47,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
       email: text("email"),
       phone: text("phone"),
       lines: text("lines"),
-      service: isServiceChoice(service) ? service : "",
+      services,
       message: text("message"),
       privacy: data.get("privacy") === "on",
     };
@@ -68,7 +86,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
 
   if (status === "sent") {
     return (
-      <div role="status" className="grid min-h-[28rem] place-items-center rounded-[1.75rem] border border-line bg-night-2 p-8 text-center">
+      <div role="status" className="form-card grid min-h-[28rem] place-items-center text-center">
         <div>
           <span className="mx-auto grid size-16 place-items-center rounded-full bg-[image:var(--brand-gradient)]">
             <svg viewBox="0 0 24 24" className="size-8 text-white" aria-hidden>
@@ -82,6 +100,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
             onClick={() => {
               setStatus("idle");
               setErrors({});
+              setServices([]);
             }}
           >
             {f.again}
@@ -95,7 +114,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
   const optional = <span className="font-normal text-slate">({f.optional})</span>;
 
   return (
-    <form ref={form} noValidate onSubmit={submit} className="grid gap-5 rounded-[1.75rem] border border-line bg-night-2/90 p-6 backdrop-blur md:p-9" aria-busy={sending}>
+    <form ref={form} noValidate onSubmit={submit} className="form-card grid gap-6" aria-busy={sending}>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field name="name" label={f.name} autoComplete="name" error={errors.name ? f.errors.name : undefined} onInput={() => revalidate("name")} required />
         <Field
@@ -121,35 +140,43 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
         />
       </div>
 
-      <div>
-        <label htmlFor="service" className="text-sm font-semibold">
-          {f.service}
-        </label>
-        <select
-          id="service"
-          name="service"
-          required
-          defaultValue=""
-          aria-invalid={errors.service || undefined}
+      <fieldset>
+        <legend className="text-sm font-semibold">
+          {f.service} <span className="font-normal text-slate">({t.contact.form.serviceHint})</span>
+        </legend>
+        <div
+          role="group"
+          aria-label={f.service}
           aria-describedby={errors.service ? "service-error" : undefined}
-          onChange={() => revalidate("service")}
-          className={`${control} ${errors.service ? "border-pink-light" : "border-line focus:border-cyan"}`}
+          className="mt-2 grid gap-3 sm:grid-cols-2"
         >
-          <option value="" disabled>
-            {f.serviceChoose}
-          </option>
           {serviceChoices.map((id) => (
-            <option key={id} value={id}>
-              {id === "unknown" ? f.serviceUnknown : t.servicePages[id].name}
-            </option>
+            <label key={id} className="svc-choice" style={{ "--svc": colors[id] } as React.CSSProperties}>
+              <input
+                type="checkbox"
+                name="service"
+                value={id}
+                checked={services.includes(id)}
+                className="sr-only"
+                onChange={() => {
+                  const next = toggleTopic(services, id);
+                  setServices(next);
+                  if (next.length) setErrors((current) => ({ ...current, service: undefined }));
+                }}
+              />
+              <span aria-hidden className="svc-choice-mark">
+                {id === "unknown" ? "?" : <ServiceMark id={id} />}
+              </span>
+              <span>{id === "unknown" ? f.serviceUnknown : t.servicePages[id].name}</span>
+            </label>
           ))}
-        </select>
+        </div>
         {errors.service ? (
           <p id="service-error" className="mt-2 text-sm font-semibold text-pink-light">
             {f.errors.service}
           </p>
         ) : null}
-      </div>
+      </fieldset>
 
       <div>
         <label htmlFor="message" className="text-sm font-semibold">
@@ -158,9 +185,9 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
         <textarea
           id="message"
           name="message"
-          rows={4}
+          rows={6}
           maxLength={4000}
-          className="mt-2 w-full resize-y rounded-xl border border-line bg-night px-4 py-3 text-snow focus:border-cyan focus:outline-none"
+          className="field mt-2 w-full resize-y px-4 py-3"
         />
       </div>
 
@@ -195,7 +222,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
         </p>
       ) : null}
 
-      <button type="submit" className="btn btn-primary w-full sm:w-auto sm:justify-self-start" disabled={sending}>
+      <button type="submit" className="btn btn-primary min-h-[3.4rem] w-full px-10 text-base sm:w-auto sm:justify-self-start" disabled={sending}>
         {sending ? (
           <>
             <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden />
@@ -249,7 +276,7 @@ function Field({
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         onInput={onInput}
-        className={`${control} ${error ? "border-pink-light" : "border-line focus:border-cyan"}`}
+        className={control}
       />
       {error ? (
         <p id={errorId} className="mt-2 text-sm font-semibold text-pink-light">

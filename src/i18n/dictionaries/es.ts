@@ -1,6 +1,6 @@
 // Textos en castellà. Són la referència de tipus: el català ha de tenir les mateixes claus.
 // Surten literals del briefing v2.1 de Gestgroup (docs/briefing-v2.1.md): no s'amplien ni es retoquen.
-// El que no és del briefing (etiquetes d'accessibilitat, errors del formulari, la pila del hero) hi diu.
+// El que no és del briefing (etiquetes d'accessibilitat, textos alternatius, errors del formulari) hi diu.
 
 import type { ServiceId, ServicePage } from "../types";
 
@@ -142,19 +142,8 @@ const es = {
     lead: "Negociamos con tus operadores, controlamos tus facturas y resolvemos tus incidencias. Tú te dedicas a tu negocio.",
     cta: "Reserva 20 minutos",
     secondary: "Conoce nuestros servicios",
-    // La pila de factures no és del briefing: és l'escena del web, amb les etiquetes passades a comunicacions.
-    pileLabel: "Facturas de comunicaciones de una empresa: Gestgroup las revisa, marca los errores y las deja bajo control.",
-    invoice: "FACTURA",
-    total: "TOTAL",
-    stamp: "Bajo control",
-    sheets: [
-      { label: "Líneas", finding: "Sin uso" },
-      { label: "Conectividad", finding: "Tarifa antigua" },
-      { label: "Terminales", finding: "Duplicado" },
-      { label: "Centralita", finding: "Error" },
-      { label: "Datos", finding: "Fuera de contrato" },
-      { label: "Operador", finding: "Sin reclamar" },
-    ],
+    // No és del briefing: descriu la foto del cercle (és una de les del seu model de pàgines).
+    photoAlt: "Dos personas revisan sobre la mesa un informe con gráficos",
   },
   services: {
     title: "Tres formas de ayudarte",
@@ -162,6 +151,8 @@ const es = {
   },
   why: {
     title: "Especialistas, no generalistas",
+    // No és del briefing: descriu la foto (del seu model de pàgines).
+    photoAlt: "Una profesional mira por el ventanal de una oficina",
     items: [
       { title: "Solo comunicaciones.", text: "Preferimos ser los mejores en una cosa." },
       { title: "De tu lado.", text: "Defendemos tus intereses ante los operadores." },
@@ -180,6 +171,8 @@ const es = {
   },
   start: {
     title: "20 minutos para saber qué te podemos aportar",
+    // No és del briefing: descriu l'esfera del rellotge per a qui no la veu.
+    dialLabel: "Esfera de un reloj con los 20 minutos de la reunión marcados",
     steps: [
       "Reserva una reunión de 20 minutos en nuestra agenda.",
       "Respondes a 2 o 3 preguntas: cuántos servicios o usuarios tienes y cuánto pagas, aproximadamente.",
@@ -232,8 +225,6 @@ const es = {
       title: "Contacto · Reserva 20 minutos | Gestgroup",
       description: "Reserva una reunión de 20 minutos o escríbenos. Gestgroup, Girona. 931 156 344.",
     },
-    title: "Hablemos 20 minutos",
-    lead: "Reserva una reunión en nuestra agenda o escríbenos.",
     booking: {
       title: "Reserva 20 minutos con nosotros",
       text: "Elige el día y la hora. En 20 minutos sabrás qué te podemos aportar y con qué precio orientativo. Recibirás la confirmación por email con el enlace a la videollamada.",
@@ -241,6 +232,43 @@ const es = {
       // Només es veu mentre Gestgroup no ens passa la seva pàgina de Microsoft Bookings.
       frameTitle: "Calendario de reservas de Gestgroup",
       pending: "Aquí irá el calendario de Microsoft Bookings de Gestgroup. Mientras tanto, llámanos o escríbenos.",
+      // La reserva amb el nostre disseny (BookingFlow). No és del briefing: és una simulació nostra (11-12-2026).
+      flow: {
+        demo: "Demostración",
+        demoNote: "Así será la reserva cuando conectemos el calendario de Gestgroup. De momento no reserva nada: para quedar ahora, llámanos o escríbenos.",
+        steps: [
+          "Tema",
+          "Día y hora",
+          "Tus datos",
+          "Confirmación",
+        ],
+        topicTitle: "¿De qué quieres hablar?",
+        topicText: "Puedes elegir más de uno. Así llegamos a la reunión con lo tuyo preparado.",
+        fromDiagnosis: "Según tu diagnóstico",
+        dayTitle: "Elige día y hora",
+        dayText: "Hora de Madrid.",
+        pickDay: "Elige un día para ver las horas libres.",
+        prevWeek: "Semana anterior",
+        nextWeek: "Semana siguiente",
+        detailsTitle: "¿A quién esperamos?",
+        detailsText: "Solo lo necesario para enviarte la invitación.",
+        back: "Anterior",
+        next: "Continuar",
+        submit: "Reservar",
+        doneTitle: "Así quedará tu reserva",
+        nextTitle: "Qué pasa después",
+        nextSteps: [
+          "Te llega la invitación por email, con el enlace a la videollamada.",
+          "Se añade a tu calendario; desde el mismo correo puedes cambiarla o anularla.",
+          "Quien te atiende llega con tu tema y tus respuestas ya leídos.",
+        ],
+        again: "Probar otra vez",
+        errors: {
+          topic: "Elige un tema.",
+          slot: "Elige un día y una hora.",
+          details: "Revisa tu nombre, tu empresa y el email.",
+        },
+      },
     },
     // Títols de les dades de contacte: no són del briefing, només etiqueten el telèfon, el correu i l'adreça.
     formTitle: "Escríbenos",
@@ -256,6 +284,7 @@ const es = {
       lines: "Nº aproximado de líneas o usuarios",
       service: "Servicio de interés",
       serviceChoose: "Elige una opción",
+      serviceHint: "puedes marcar más de uno",
       serviceUnknown: "No lo sé aún",
       message: "Mensaje",
       optional: "opcional",
@@ -298,6 +327,71 @@ const es = {
     title: "Esta página no existe",
     text: "Puede que el enlace sea antiguo. Lo que buscabas seguramente está en la página principal.",
     back: "Ir al inicio",
+  },
+  // El que segueix NO és del briefing. La cita és de l'Albert a la seva web actual (quienes-somos.php),
+  // retallada on passa a parlar d'IT i polida de puntuació; els noms i els retrats, del PDF corporatiu; el
+  // segon cognom i els càrrecs, de LinkedIn i de l'entrevista: s'han de confirmar. Les preguntes del
+  // diagnòstic les hem escrit nosaltres a partir dels serveis del briefing: Gestgroup les ha de validar.
+  people: {
+    founderAlt: "Albert Giró, fundador de Gestgroup",
+    quote: "Cuando en el año 2010 empiezo con Gestcost como analista y gestor en las comunicaciones, ni mis más allegados creían en este proyecto; solo yo. Gracias a la constancia, a no renunciar a tus ideales y a escuchar mucho a mis clientes, hemos llegado con toda la humildad donde hoy estamos.",
+    title: "Quién te atiende",
+    items: [
+      { name: "Albert Giró", role: "Fundador", alt: "Retrato de Albert Giró" },
+      { name: "Cristian Borrego", role: "Atención al cliente", alt: "Retrato de Cristian Borrego" },
+    ],
+  },
+  interview: {
+    title: "Gestgroup, contado por su fundador",
+    text: "Albert Giró explica en el pódcast Gana & Sé Feliz cómo nació Gestcost y por qué el servicio va antes que el precio.",
+    play: "Ver la entrevista",
+    note: "El vídeo se carga desde YouTube al pulsar.",
+    frameTitle: "Entrevista a Albert Giró en el pódcast Gana & Sé Feliz",
+  },
+  diag: {
+    meta: {
+      title: "Diagnóstico de tus comunicaciones | Gestgroup",
+      description: "Cinco preguntas para saber por dónde empezar a poner tus comunicaciones bajo control.",
+    },
+    teaser: {
+      title: "¿Cómo están tus comunicaciones?",
+      text: "Cinco preguntas y sabrás por dónde empezaríamos.",
+      cta: "Haz el diagnóstico",
+    },
+    title: "Diagnóstico de tus comunicaciones",
+    lead: "Cinco preguntas. Al acabar te decimos por dónde empezaríamos.",
+    progress: "Pregunta {n} de {total}",
+    back: "Anterior",
+    questions: [
+      {
+        q: "¿Cuántas líneas o usuarios gestiona tu empresa?",
+        options: ["Menos de 10", "Entre 10 y 50", "Entre 50 y 200", "Más de 200"],
+      },
+      {
+        q: "¿Quién revisa las facturas de tus operadores?",
+        options: ["Nadie las revisa a fondo", "Administración, cuando puede", "Una persona dedicada", "Un proveedor externo"],
+      },
+      {
+        q: "¿Cuándo vence el contrato con tu operador?",
+        options: ["En menos de seis meses", "Entre seis meses y un año", "Dentro de más de un año", "No lo sé"],
+      },
+      {
+        q: "Cuando hay una incidencia, ¿cuánto tardan en responderte?",
+        options: ["Minutos", "Horas", "Días", "Depende de con quién hable"],
+      },
+      {
+        q: "¿Quién lleva la tecnología en tu empresa?",
+        options: ["Nadie en concreto", "Un técnico interno", "Un responsable de informática", "Un proveedor externo"],
+      },
+    ],
+    result: {
+      title: "Por aquí empezaríamos",
+      text: "Según tus respuestas, esto es lo que más te puede ayudar. Lo vemos contigo en 20 minutos.",
+      fine: "Lo tienes bien encaminado. Aun así, en 20 minutos lo contrastamos contigo con datos.",
+      send: "Enviar mis respuestas",
+      again: "Repetir el diagnóstico",
+      summary: "Mis respuestas al diagnóstico:",
+    },
   },
 };
 

@@ -143,18 +143,7 @@ const ca: Dictionary = {
     lead: "Negociem amb els teus operadors, controlem les teves factures i resolem les teves incidències. Tu et dediques al teu negoci.",
     cta: "Reserva 20 minuts",
     secondary: "Coneix els nostres serveis",
-    pileLabel: "Factures de comunicacions d'una empresa: Gestgroup les revisa, hi marca els errors i les deixa sota control.",
-    invoice: "FACTURA",
-    total: "TOTAL",
-    stamp: "Sota control",
-    sheets: [
-      { label: "Línies", finding: "Sense ús" },
-      { label: "Connectivitat", finding: "Tarifa antiga" },
-      { label: "Terminals", finding: "Duplicat" },
-      { label: "Centraleta", finding: "Error" },
-      { label: "Dades", finding: "Fora de contracte" },
-      { label: "Operador", finding: "Sense reclamar" },
-    ],
+    photoAlt: "Dues persones revisen sobre la taula un informe amb gràfics",
   },
   services: {
     title: "Tres maneres d'ajudar-te",
@@ -162,6 +151,7 @@ const ca: Dictionary = {
   },
   why: {
     title: "Especialistes, no generalistes",
+    photoAlt: "Una professional mira pel finestral d'una oficina",
     items: [
       { title: "Només comunicacions.", text: "Preferim ser els millors en una cosa." },
       { title: "Al teu costat.", text: "Defensem els teus interessos davant dels operadors." },
@@ -180,6 +170,7 @@ const ca: Dictionary = {
   },
   start: {
     title: "20 minuts per saber què et podem aportar",
+    dialLabel: "Esfera d'un rellotge amb els 20 minuts de la reunió marcats",
     steps: [
       "Reserves una reunió de 20 minuts a la nostra agenda.",
       "Respons 2 o 3 preguntes: quants serveis o usuaris tens i quant pagues, aproximadament.",
@@ -232,14 +223,49 @@ const ca: Dictionary = {
       title: "Contacte · Reserva 20 minuts | Gestgroup",
       description: "Reserva una reunió de 20 minuts o escriu-nos. Gestgroup, Girona. 931 156 344.",
     },
-    title: "Parlem 20 minuts",
-    lead: "Reserva una reunió a la nostra agenda o escriu-nos.",
     booking: {
       title: "Reserva 20 minuts amb nosaltres",
       text: "Tria el dia i l'hora. En 20 minuts sabràs què et podem aportar i amb quin preu orientatiu. Rebràs la confirmació per correu amb l'enllaç a la videotrucada.",
       mobile: "Veure disponibilitat",
       frameTitle: "Calendari de reserves de Gestgroup",
       pending: "Aquí hi anirà el calendari de Microsoft Bookings de Gestgroup. Mentrestant, truca'ns o escriu-nos.",
+      // Traducció de la simulació de la reserva (vegeu es.ts).
+      flow: {
+        demo: "Demostració",
+        demoNote: "Així serà la reserva quan connectem el calendari de Gestgroup. De moment no reserva res: per quedar ara, truca'ns o escriu-nos.",
+        steps: [
+          "Tema",
+          "Dia i hora",
+          "Les teves dades",
+          "Confirmació",
+        ],
+        topicTitle: "De què vols parlar?",
+        topicText: "En pots triar més d'un. Així arribem a la reunió amb el teu cas preparat.",
+        fromDiagnosis: "Segons el teu diagnòstic",
+        dayTitle: "Tria dia i hora",
+        dayText: "Hora de Madrid.",
+        pickDay: "Tria un dia per veure les hores lliures.",
+        prevWeek: "Setmana anterior",
+        nextWeek: "Setmana següent",
+        detailsTitle: "A qui esperem?",
+        detailsText: "Només el que cal per enviar-te la invitació.",
+        back: "Anterior",
+        next: "Continuar",
+        submit: "Reservar",
+        doneTitle: "Així quedarà la teva reserva",
+        nextTitle: "Què passa després",
+        nextSteps: [
+          "T'arriba la invitació per correu, amb l'enllaç a la videotrucada.",
+          "S'afegeix al teu calendari; des del mateix correu la pots canviar o anul·lar.",
+          "Qui t'atén arriba amb el teu tema i les teves respostes ja llegits.",
+        ],
+        again: "Tornar-ho a provar",
+        errors: {
+          topic: "Tria un tema.",
+          slot: "Tria un dia i una hora.",
+          details: "Revisa el teu nom, l'empresa i el correu.",
+        },
+      },
     },
     formTitle: "Escriu-nos",
     phoneTitle: "Telèfon",
@@ -254,6 +280,7 @@ const ca: Dictionary = {
       lines: "Nre. aproximat de línies o usuaris",
       service: "Servei d'interès",
       serviceChoose: "Tria una opció",
+      serviceHint: "en pots marcar més d'un",
       serviceUnknown: "Encara no ho sé",
       message: "Missatge",
       optional: "opcional",
@@ -296,6 +323,71 @@ const ca: Dictionary = {
     title: "Aquesta pàgina no existeix",
     text: "Potser l'enllaç és antic. El que buscaves segurament és a la pàgina principal.",
     back: "Ves a l'inici",
+  },
+  // El que segueix NO és del briefing. La cita és de l'Albert a la seva web actual (quienes-somos.php),
+  // retallada on passa a parlar d'IT i polida de puntuació; els noms i els retrats, del PDF corporatiu; el
+  // segon cognom i els càrrecs, de LinkedIn i de l'entrevista: s'han de confirmar. Les preguntes del
+  // diagnòstic les hem escrit nosaltres a partir dels serveis del briefing: Gestgroup les ha de validar.
+  people: {
+    founderAlt: "Albert Giró, fundador de Gestgroup",
+    quote: "Quan l'any 2010 començo amb Gestcost com a analista i gestor en les comunicacions, ni els més propers creien en aquest projecte; només jo. Gràcies a la constància, a no renunciar als teus ideals i a escoltar molt els meus clients, hem arribat amb tota la humilitat on som avui.",
+    title: "Qui t'atén",
+    items: [
+      { name: "Albert Giró", role: "Fundador", alt: "Retrat d'Albert Giró" },
+      { name: "Cristian Borrego", role: "Atenció al client", alt: "Retrat de Cristian Borrego" },
+    ],
+  },
+  interview: {
+    title: "Gestgroup, explicat pel seu fundador",
+    text: "L'Albert Giró explica al pòdcast Gana & Sé Feliz com va néixer Gestcost i per què el servei va abans que el preu.",
+    play: "Veure l'entrevista",
+    note: "El vídeo es carrega des de YouTube en prémer.",
+    frameTitle: "Entrevista a Albert Giró al pòdcast Gana & Sé Feliz",
+  },
+  diag: {
+    meta: {
+      title: "Diagnòstic de les teves comunicacions | Gestgroup",
+      description: "Cinc preguntes per saber per on començar a posar les teves comunicacions sota control.",
+    },
+    teaser: {
+      title: "Com estan les teves comunicacions?",
+      text: "Cinc preguntes i sabràs per on començaríem.",
+      cta: "Fes el diagnòstic",
+    },
+    title: "Diagnòstic de les teves comunicacions",
+    lead: "Cinc preguntes. En acabar et diem per on començaríem.",
+    progress: "Pregunta {n} de {total}",
+    back: "Anterior",
+    questions: [
+      {
+        q: "Quantes línies o usuaris gestiona la teva empresa?",
+        options: ["Menys de 10", "Entre 10 i 50", "Entre 50 i 200", "Més de 200"],
+      },
+      {
+        q: "Qui revisa les factures dels teus operadors?",
+        options: ["Ningú les revisa a fons", "Administració, quan pot", "Una persona dedicada", "Un proveïdor extern"],
+      },
+      {
+        q: "Quan venç el contracte amb el teu operador?",
+        options: ["En menys de sis mesos", "Entre sis mesos i un any", "D'aquí a més d'un any", "No ho sé"],
+      },
+      {
+        q: "Quan hi ha una incidència, quant triguen a respondre't?",
+        options: ["Minuts", "Hores", "Dies", "Depèn de amb qui parli"],
+      },
+      {
+        q: "Qui porta la tecnologia a la teva empresa?",
+        options: ["Ningú en concret", "Un tècnic intern", "Un responsable d'informàtica", "Un proveïdor extern"],
+      },
+    ],
+    result: {
+      title: "Per aquí començaríem",
+      text: "Segons les teves respostes, això és el que més et pot ajudar. Ho mirem amb tu en 20 minuts.",
+      fine: "Ho tens ben encaminat. Tot i així, en 20 minuts ho contrastem amb tu amb dades.",
+      send: "Enviar les meves respostes",
+      again: "Repetir el diagnòstic",
+      summary: "Les meves respostes al diagnòstic:",
+    },
   },
 };
 

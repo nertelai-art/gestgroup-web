@@ -7,6 +7,8 @@ describe("enllaç de crèdit a Nertel", () => {
   it("porta a nertel.ai en l'idioma de la pàgina", () => {
     expect(new URL(nertelCreditUrl("es")).pathname).toBe("/es");
     expect(new URL(nertelCreditUrl("ca")).pathname).toBe("/ca");
+    expect(new URL(nertelCreditUrl("fr")).pathname).toBe("/es");
+    expect(new URL(nertelCreditUrl("en")).pathname).toBe("/es");
     expect(new URL(nertelCreditUrl("es")).origin).toBe("https://nertel.ai");
   });
 

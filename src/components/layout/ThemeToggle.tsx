@@ -7,47 +7,65 @@ type Theme = "light" | "dark";
 
 /**
  * Script que va al <head>: posa el tema desat abans de pintar, perquè no hi hagi un instant del tema
- * equivocat. Sense res desat, mana el sistema (el CSS ja ho resol amb prefers-color-scheme).
+ * equivocat. Sense res desat, el web és clar (el del model de pàgines de Gestgroup), sigui quin sigui
+ * el tema del sistema.
  */
 export const themeScript = `try{var t=localStorage.getItem("${THEME_KEY}");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 const listeners = new Set<() => void>();
-const media = () => window.matchMedia("(prefers-color-scheme: light)");
 
 function current(): Theme {
-  const chosen = document.documentElement.dataset.theme;
-  if (chosen === "light" || chosen === "dark") return chosen;
-  return media().matches ? "light" : "dark";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 function subscribe(callback: () => void) {
   listeners.add(callback);
-  const query = media();
-  query.addEventListener("change", callback);
   return () => {
     listeners.delete(callback);
-    query.removeEventListener("change", callback);
   };
 }
 
-function choose(theme: Theme) {
+function apply(theme: Theme) {
   document.documentElement.dataset.theme = theme;
+  listeners.forEach((listener) => listener());
+}
+
+/**
+ * Canvia de tema. On el navegador té transicions de vista, el tema nou s'obre en cercle des del botó
+ * (CSS: «::view-transition-new(root)» a globals.css); si no en té, o es demana menys moviment, el canvi
+ * és immediat.
+ */
+function choose(theme: Theme, origin?: HTMLElement) {
+  const root = document.documentElement;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calm && typeof document.startViewTransition === "function") {
+    const box = origin?.getBoundingClientRect();
+    const x = box ? box.left + box.width / 2 : window.innerWidth / 2;
+    const y = box ? box.top + box.height / 2 : 0;
+    root.style.setProperty("--theme-x", `${x}px`);
+    root.style.setProperty("--theme-y", `${y}px`);
+    root.style.setProperty("--theme-r", `${Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))}px`);
+    root.dataset.themeSwitch = "";
+    const transition = document.startViewTransition(() => apply(theme));
+    void transition.finished.finally(() => delete root.dataset.themeSwitch);
+  } else {
+    apply(theme);
+  }
   try {
     localStorage.setItem(THEME_KEY, theme);
   } catch {
     // Sense emmagatzematge (navegació privada): el canvi val fins que es tanqui la pàgina.
   }
-  listeners.forEach((listener) => listener());
 }
 
 export function ThemeToggle({ labels, className }: { labels: { light: string; dark: string }; className?: string }) {
-  // Al servidor no se sap: es pinta com a fosc i s'ajusta en hidratar.
-  const theme = useSyncExternalStore(subscribe, current, () => "dark" as Theme);
+  // Al servidor es pinta el tema per defecte (clar) i s'ajusta en hidratar si n'hi ha un de desat.
+  const theme = useSyncExternalStore(subscribe, current, () => "light" as Theme);
   const next: Theme = theme === "dark" ? "light" : "dark";
   return (
     <button
       type="button"
-      onClick={() => choose(next)}
+      onClick={(event) => choose(next, event.currentTarget)}
       aria-label={labels[next]}
       title={labels[next]}
       className={`grid size-10 place-items-center rounded-full border border-line text-snow transition-colors hover:bg-snow/10 ${className ?? ""}`}
