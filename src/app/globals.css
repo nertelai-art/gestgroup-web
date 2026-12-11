@@ -2311,10 +2311,9 @@
   gap: 1rem 1.5rem;
   border: 1.5px dashed var(--color-amber);
 }
-@media (min-width: 900px) {
-  .book-note {
-    grid-template-columns: 1fr auto;
-  }
+/* El text a sobre i els botons a sota: la targeta és massa estreta per posar-los de costat. */
+.book-note {
+  font-size: 0.9375rem;
 }
 .book-error {
   min-height: 1.75rem;
@@ -2330,5 +2329,19 @@
 @media (prefers-reduced-motion: no-preference) {
   .book-body {
     animation: diag-in 0.45s var(--ease-out-expo) both;
+  }
+}
+
+/* Les dades de contacte al costat de la reserva: més baixes, perquè la columna no passi de la targeta. */
+.contact-way-sm {
+  padding-block: 0.8rem;
+}
+.contact-way-sm .contact-way-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+@media (min-width: 1024px) {
+  .book-body {
+    min-height: 17rem;
   }
 }

@@ -13,6 +13,17 @@ import { serviceIds, type ServiceId } from "@/i18n/types";
 export type BookingTopic = ServiceId | "unknown";
 export const bookingTopics: readonly BookingTopic[] = [...serviceIds, "unknown"];
 
+/**
+ * Marca o desmarca un tema. Se'n poden triar diversos, però «encara no ho sé» va sol: triar-lo treu els
+ * serveis, i triar un servei el treu a ell. El resultat surt sempre en l'ordre de `bookingTopics`.
+ */
+export function toggleTopic(current: readonly BookingTopic[], topic: BookingTopic): BookingTopic[] {
+  if (current.includes(topic)) return current.filter((item) => item !== topic);
+  if (topic === "unknown") return ["unknown"];
+  const next: BookingTopic[] = [...current.filter((item) => item !== "unknown"), topic];
+  return bookingTopics.filter((item) => next.includes(item));
+}
+
 /** On el diagnòstic deixa el que ha de viatjar amb la cita: els serveis recomanats i les respostes. */
 export const diagnosisBookingKey = "gg-diagnostico-cita";
 
@@ -70,10 +81,10 @@ export function packDiagnosis(services: readonly ServiceId[], lines: readonly st
 }
 
 /**
- * El que la reserva en llegeix: el tema amb què s'arriba (el primer servei recomanat) i les respostes,
+ * El que la reserva en llegeix: els temes amb què s'arriba (els serveis recomanats) i les respostes,
  * una per línia. El que hi ha a sessionStorage no és de fiar: si no té la forma esperada, res.
  */
-export function unpackDiagnosis(stored: string | null): { topic: BookingTopic | null; lines: string[] } | null {
+export function unpackDiagnosis(stored: string | null): { topics: ServiceId[]; lines: string[] } | null {
   if (!stored) return null;
   try {
     const data: unknown = JSON.parse(stored);
@@ -82,7 +93,7 @@ export function unpackDiagnosis(stored: string | null): { topic: BookingTopic | 
     if (!Array.isArray(services) || !Array.isArray(lines)) return null;
     const text = lines.filter((line): line is string => typeof line === "string" && line.length > 0 && line.length <= 300).slice(0, 10);
     if (text.length === 0) return null;
-    return { topic: serviceIds.find((id) => id === services[0]) ?? null, lines: text };
+    return { topics: serviceIds.filter((id) => services.includes(id)), lines: text };
   } catch {
     return null;
   }

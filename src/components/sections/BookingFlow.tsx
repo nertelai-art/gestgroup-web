@@ -13,6 +13,7 @@ import {
   isPast,
   isoDate,
   slotsFor,
+  toggleTopic,
   unpackDiagnosis,
   workWeek,
   type BookingDetails,
@@ -32,7 +33,7 @@ function readDiagnosis() {
 }
 
 /**
- * La reserva amb el nostre disseny, en quatre passos: tema, dia i hora, dades i confirmació. **És una
+ * La reserva amb el nostre disseny, en quatre passos: tema (un servei o més), dia i hora, dades i confirmació. **És una
  * simulació** (src/lib/booking.ts): les hores són inventades i en acabar no es reserva ni s'envia res,
  * i ho diu a dalt i al final. Serveix perquè Gestgroup vegi com quedarà quan ens passin l'accés al seu
  * Microsoft Bookings. Qui ve del diagnòstic arriba amb el tema triat i les seves respostes a la cita.
@@ -45,7 +46,8 @@ export function BookingFlow({ locale, t }: { locale: Locale; t: Dictionary }) {
   const diagnosis = unpackDiagnosis(useSyncExternalStore(never, readDiagnosis, () => null));
 
   const [step, setStep] = useState(0);
-  const [picked, setPicked] = useState<BookingTopic | null>(null);
+  // Sense tocar res (null), els temes són els que ha recomanat el diagnòstic.
+  const [picked, setPicked] = useState<BookingTopic[] | null>(null);
   const [week, setWeek] = useState(0);
   const [date, setDate] = useState<string | null>(null);
   const [hour, setHour] = useState<string | null>(null);
@@ -55,7 +57,7 @@ export function BookingFlow({ locale, t }: { locale: Locale; t: Dictionary }) {
   const card = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
 
-  const topic = picked ?? diagnosis?.topic ?? null;
+  const topics: BookingTopic[] = picked ?? diagnosis?.topics ?? [];
   const topicName = (id: BookingTopic) => (id === "unknown" ? form.serviceUnknown : t.servicePages[id].name);
   const days = today ? workWeek(today, week) : [];
   const dayLabel = (value: string, options: Intl.DateTimeFormatOptions) =>
@@ -79,7 +81,7 @@ export function BookingFlow({ locale, t }: { locale: Locale; t: Dictionary }) {
   }
 
   function forward() {
-    if (step === 0 && !topic) return setError(f.errors.topic);
+    if (step === 0 && topics.length === 0) return setError(f.errors.topic);
     if (step === 1 && (!date || !hour)) return setError(f.errors.slot);
     if (step === 2 && detailErrors(details).length) return setError(f.errors.details);
     go(step + 1);
@@ -102,7 +104,7 @@ export function BookingFlow({ locale, t }: { locale: Locale; t: Dictionary }) {
   ] as const;
 
   return (
-    <div ref={card} className="book-card reveal mt-12">
+    <div ref={card} className="book-card reveal">
       <div className="book-top">
         <ol className="book-steps">
           {f.steps.map((name, i) => (
@@ -127,13 +129,13 @@ export function BookingFlow({ locale, t }: { locale: Locale; t: Dictionary }) {
             <ul className="mt-7 grid gap-3 sm:grid-cols-2">
               {bookingTopics.map((id) => (
                 <li key={id}>
-                  <button type="button" className="book-topic" aria-pressed={topic === id} style={{ "--svc": colors[id] } as React.CSSProperties} onClick={() => (setPicked(id), setError(""))}>
+                  <button type="button" className="book-topic" aria-pressed={topics.includes(id)} style={{ "--svc": colors[id] } as React.CSSProperties} onClick={() => (setPicked(toggleTopic(topics, id)), setError(""))}>
                     <span aria-hidden className="svc-choice-mark">
                       {id === "unknown" ? <span className="display text-sm">?</span> : <ServiceMark id={id} />}
                     </span>
                     <span className="min-w-0">
                       <span className="block">{topicName(id)}</span>
-                      {diagnosis?.topic === id ? <span className="book-hint block">{f.fromDiagnosis}</span> : null}
+                      {id !== "unknown" && diagnosis?.topics.includes(id) ? <span className="book-hint block">{f.fromDiagnosis}</span> : null}
                     </span>
                   </button>
                 </li>
@@ -183,7 +185,7 @@ export function BookingFlow({ locale, t }: { locale: Locale; t: Dictionary }) {
               ))}
             </ul>
             {date ? (
-              <ul className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6">
+              <ul className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3">
                 {slotsFor(date).map((value) => (
                   <li key={value}>
                     <button type="button" className="book-slot num" aria-pressed={hour === value} onClick={() => (setHour(value), setError(""))}>
@@ -223,7 +225,7 @@ export function BookingFlow({ locale, t }: { locale: Locale; t: Dictionary }) {
           </>
         ) : null}
 
-        {step === 3 && topic && date && hour ? (
+        {step === 3 && topics.length && date && hour ? (
           <>
             <div className="flex items-start gap-4">
               <span aria-hidden className="check mt-1.5 max-sm:hidden">
@@ -236,17 +238,17 @@ export function BookingFlow({ locale, t }: { locale: Locale; t: Dictionary }) {
                   {f.doneTitle}
                 </h2>
                 <p className="mt-2 text-lg font-semibold">
-                  <span className="inline-block first-letter:uppercase">{dayLabel(date, { weekday: "long", day: "numeric", month: "long" })}</span> · <span className="num">{hour}</span> · {topicName(topic)}
+                  <span className="inline-block first-letter:uppercase">{dayLabel(date, { weekday: "long", day: "numeric", month: "long" })}</span> · <span className="num">{hour}</span> · {topics.map(topicName).join(", ")}
                 </p>
                 <p className="text-slate">
                   {details.name} · {details.company} · {details.email}
                 </p>
               </div>
             </div>
-            <div className="mt-7 grid gap-6 lg:grid-cols-2">
+            <div className="mt-5 grid gap-5">
               <div>
                 <p className="eyebrow text-slate">{f.nextTitle}</p>
-                <ol className="mt-3 grid gap-3">
+                <ol className="mt-3 grid gap-2">
                   {f.nextSteps.map((line, i) => (
                     <li key={line} className="flex items-start gap-3">
                       <span aria-hidden className="book-step-num num mt-0.5" data-on>
@@ -259,7 +261,7 @@ export function BookingFlow({ locale, t }: { locale: Locale; t: Dictionary }) {
               </div>
               {diagnosis ? <Answers title={f.diagTitle} lines={diagnosis.lines} /> : null}
             </div>
-            <div className="book-note mt-7">
+            <div className="book-note mt-5">
               <p>{f.demoNote}</p>
               <p className="flex flex-wrap gap-3">
                 <a href={site.phoneHref} className="btn btn-primary num">

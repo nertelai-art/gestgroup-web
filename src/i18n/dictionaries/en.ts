@@ -240,7 +240,7 @@ const en: Dictionary = {
           "Confirmation",
         ],
         topicTitle: "What would you like to talk about?",
-        topicText: "So we come to the meeting with your case prepared.",
+        topicText: "You can pick more than one. So we come to the meeting with your case prepared.",
         fromDiagnosis: "From your diagnosis",
         dayTitle: "Pick a day and a time",
         dayText: "Madrid time.",

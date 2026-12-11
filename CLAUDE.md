@@ -148,14 +148,17 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
 
 ## Pendent
 
-- **La reserva és una simulació** (`BookingFlow`, `src/lib/booking.ts` amb proves): quatre passos (tema,
+- **La reserva és una simulació** (`BookingFlow`, `src/lib/booking.ts` amb proves): quatre passos (tema, i se'n
+  pot triar més d'un, `toggleTopic`; «No lo sé aún» va sol,
   dia i hora, dades, confirmació) amb hores inventades, i no reserva ni envia res; ho diu l'etiqueta
   «Demostración» i l'avís del final. És per ensenyar a Gestgroup com quedaria amb el nostre disseny. Per
   fer-la de debò cal l'accés al seu Microsoft Bookings per API (permís del seu administrador; no s'ha
   comprovat què permet): llavors `slotsFor` demana la disponibilitat real i el pas final crea la cita.
   Si prefereixen l'incrustat, la seva pàgina va a `NEXT_PUBLIC_BOOKINGS_URL` i la simulació deixa de sortir.
-- Qui ve del diagnòstic (botó de reserva o «Enviar mis respuestas») porta les respostes a la cita i el
-  tema ja triat (`gg-diagnostico-cita` a sessionStorage).
+- A partir de 1024 px la targeta de la reserva va **al costat del titular** (no a sota), perquè es vegi sencera
+  amb el botó «Continuar» sense fer scroll; les dades de contacte, sota el titular. Al mòbil: titular, targeta, dades.
+- Qui ve del diagnòstic (botó de reserva o «Enviar mis respuestas») porta les respostes a la cita i els
+  serveis recomanats ja triats (`gg-diagnostico-cita` a sessionStorage).
 - **WhatsApp**: el botó de la pàgina de contacte només surt amb `NEXT_PUBLIC_WHATSAPP` (xifres amb el 34).
   A la seva web només hi ha el fix: s'ha de demanar a Gestgroup quin número té WhatsApp.
 - Si s'acaba incrustant el Bookings, la política de galetes ha de dir que hi ha un servei de Microsoft.

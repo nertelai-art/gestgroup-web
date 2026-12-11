@@ -243,7 +243,7 @@ const es = {
           "Confirmación",
         ],
         topicTitle: "¿De qué quieres hablar?",
-        topicText: "Así llegamos a la reunión con lo tuyo preparado.",
+        topicText: "Puedes elegir más de uno. Así llegamos a la reunión con lo tuyo preparado.",
         fromDiagnosis: "Según tu diagnóstico",
         dayTitle: "Elige día y hora",
         dayText: "Hora de Madrid.",

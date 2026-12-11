@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detailErrors, isPast, isoDate, packDiagnosis, slotsFor, unpackDiagnosis, workWeek } from "./booking";
+import { detailErrors, isPast, isoDate, packDiagnosis, slotsFor, toggleTopic, unpackDiagnosis, workWeek } from "./booking";
 
 describe("workWeek", () => {
   it("un divendres, la primera setmana és la següent, de dilluns a divendres", () => {
@@ -48,13 +48,13 @@ describe("slotsFor", () => {
 });
 
 describe("unpackDiagnosis", () => {
-  it("torna el primer servei recomanat i les respostes", () => {
+  it("torna tots els serveis recomanats i les respostes", () => {
     const stored = packDiagnosis(["gesthelp", "gestmentoring"], ["Pregunta Resposta", "Una altra"]);
-    expect(unpackDiagnosis(stored)).toEqual({ topic: "gesthelp", lines: ["Pregunta Resposta", "Una altra"] });
+    expect(unpackDiagnosis(stored)).toEqual({ topics: ["gesthelp", "gestmentoring"], lines: ["Pregunta Resposta", "Una altra"] });
   });
 
   it("sense serveis recomanats, les respostes viatgen igualment", () => {
-    expect(unpackDiagnosis(packDiagnosis([], ["Tot va bé"]))).toEqual({ topic: null, lines: ["Tot va bé"] });
+    expect(unpackDiagnosis(packDiagnosis([], ["Tot va bé"]))).toEqual({ topics: [], lines: ["Tot va bé"] });
   });
 
   it("sense res desat, o amb una cosa que no té la forma esperada, no torna res", () => {
@@ -66,7 +66,22 @@ describe("unpackDiagnosis", () => {
 
   it("un servei que no existeix no es tria, i les línies massa llargues es descarten", () => {
     const stored = JSON.stringify({ services: ["altres"], lines: ["bona", "x".repeat(301)] });
-    expect(unpackDiagnosis(stored)).toEqual({ topic: null, lines: ["bona"] });
+    expect(unpackDiagnosis(stored)).toEqual({ topics: [], lines: ["bona"] });
+  });
+});
+
+describe("toggleTopic", () => {
+  it("se'n poden triar diversos, i surten en l'ordre del menú", () => {
+    expect(toggleTopic(["gestmentoring"], "gestcost")).toEqual(["gestcost", "gestmentoring"]);
+  });
+
+  it("tornar a prémer un tema el treu", () => {
+    expect(toggleTopic(["gestcost", "gesthelp"], "gestcost")).toEqual(["gesthelp"]);
+  });
+
+  it("«encara no ho sé» va sol", () => {
+    expect(toggleTopic(["gestcost", "gesthelp"], "unknown")).toEqual(["unknown"]);
+    expect(toggleTopic(["unknown"], "gesthelp")).toEqual(["gesthelp"]);
   });
 });
 

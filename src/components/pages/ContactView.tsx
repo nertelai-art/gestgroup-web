@@ -37,6 +37,8 @@ export function ContactView({ locale, t }: { locale: Locale; t: Dictionary }) {
     // Només surt quan Gestgroup ens digui un número amb WhatsApp (NEXT_PUBLIC_WHATSAPP): no en tenim cap.
     ...(site.whatsapp ? [{ icon: "whatsapp" as const, label: "WhatsApp", value: `+${site.whatsapp}`, href: `https://wa.me/${site.whatsapp}`, color: "#1d74b3", external: true }] : []),
   ];
+  // Sense la pàgina de Bookings de Gestgroup, la reserva és la nostra (la simulació).
+  const own = !site.bookingsUrl.startsWith("https://");
   return (
     <>
       <section id="reunion" aria-labelledby="reunion-title" className="relative overflow-x-clip pb-16 pt-[calc(var(--header-h)+3rem)] md:pb-24 md:pt-[calc(var(--header-h)+4.5rem)]">
@@ -44,21 +46,28 @@ export function ContactView({ locale, t }: { locale: Locale; t: Dictionary }) {
         <span aria-hidden className="bubble left-[5%] top-[16%] size-48 max-md:hidden" />
         <span aria-hidden className="blob -left-28 bottom-10 size-64 rotate-180 max-md:hidden" />
         <div className="container-x relative">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-            <div>
-              <h1 id="reunion-title" className="display reveal-words text-[clamp(2.3rem,5vw,4.4rem)] leading-[1.05]">
+          {/* Amb la reserva nostra, la targeta va al costat del titular perquè es vegi sencera en arribar; al
+              mòbil, entre el text i les dades de contacte. Amb el Bookings incrustat, el calendari va a sota. */}
+          <div className={`grid gap-x-12 gap-y-10 ${own ? "lg:grid-cols-[0.78fr_1.22fr] lg:grid-rows-[auto_1fr] xl:gap-x-16" : "items-center lg:grid-cols-[1.15fr_0.85fr] lg:gap-x-16"}`}>
+            <div className="lg:col-start-1 lg:row-start-1">
+              <h1 id="reunion-title" className={`display reveal-words leading-[1.05] ${own ? "text-[clamp(2.2rem,3.9vw,3.5rem)]" : "text-[clamp(2.3rem,5vw,4.4rem)]"}`}>
                 <Words text={c.booking.title} />
               </h1>
-              <p className="reveal mt-6 max-w-2xl text-lg text-slate md:text-xl" style={{ "--i": 3 } as React.CSSProperties}>
+              <p className="reveal mt-5 max-w-2xl text-lg text-slate" style={{ "--i": 3 } as React.CSSProperties}>
                 {c.booking.text}
               </p>
             </div>
-            <ul className="grid gap-4">
+            {own ? (
+              <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+                <BookingFlow locale={locale} t={t} />
+              </div>
+            ) : null}
+            <ul className={`grid content-start gap-3 ${own ? "lg:col-start-1 lg:row-start-2" : ""}`}>
               {ways.map((way, i) => (
                 <li key={way.icon} className="reveal" style={{ "--i": i + 2 } as React.CSSProperties}>
                   <a
                     href={way.href}
-                    className="contact-way"
+                    className={`contact-way ${own ? "contact-way-sm" : ""}`}
                     style={{ "--svc": way.color } as React.CSSProperties}
                     {...(way.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   >
@@ -74,7 +83,7 @@ export function ContactView({ locale, t }: { locale: Locale; t: Dictionary }) {
               ))}
             </ul>
           </div>
-          <Booking locale={locale} t={t} />
+          {own ? null : <Embedded t={t} />}
         </div>
       </section>
 
@@ -94,13 +103,11 @@ export function ContactView({ locale, t }: { locale: Locale; t: Dictionary }) {
 }
 
 /**
- * La reserva. Amb la pàgina de Microsoft Bookings de Gestgroup (`NEXT_PUBLIC_BOOKINGS_URL`), el seu
- * calendari incrustat (al mòbil, un botó que l'obre en una pestanya nova: l'iframe hi queda massa
- * estret). Sense, la simulació de la reserva amb el nostre disseny, que diu ben clar que no reserva res.
+ * El calendari de Microsoft Bookings de Gestgroup, incrustat. Al mòbil, un botó que l'obre en una pestanya
+ * nova: l'iframe hi queda massa estret.
  */
-function Booking({ locale, t }: { locale: Locale; t: Dictionary }) {
+function Embedded({ t }: { t: Dictionary }) {
   const b = t.contact.booking;
-  if (!site.bookingsUrl.startsWith("https://")) return <BookingFlow locale={locale} t={t} />;
   return (
     <div className="reveal mt-12">
       <a href={site.bookingsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary md:hidden">

@@ -240,7 +240,7 @@ const ca: Dictionary = {
           "Confirmació",
         ],
         topicTitle: "De què vols parlar?",
-        topicText: "Així arribem a la reunió amb el teu cas preparat.",
+        topicText: "En pots triar més d'un. Així arribem a la reunió amb el teu cas preparat.",
         fromDiagnosis: "Segons el teu diagnòstic",
         dayTitle: "Tria dia i hora",
         dayText: "Hora de Madrid.",
