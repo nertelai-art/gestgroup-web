@@ -127,4 +127,9 @@ el 12-11-2026) fins que validin la previsualització.
     (reading '1')») i les de previsualització no: la memòria cau de build de producció era vella.
     `vercel deploy --prod --force` (sense memòria cau) ho va resoldre.
   - Pla Pro: s'hi pot allotjar la web d'un client (ús comercial).
+- **Previsualització del briefing v2.1: `gestgroup-v2.vercel.app`**, lligada a la branca
+  `feat/briefing-v2.1` (11-12-2026), per ensenyar-la a Gestgroup. Perquè s'hi entri sense sessió es va
+  desactivar la «Vercel Authentication» del projecte (ho va demanar l'usuari): **totes les
+  previsualitzacions són públiques** per a qui en tingui l'enllaç. Quan el briefing es fusioni, es treu
+  el domini i es torna a activar. El connector de Vercel no pot escriure al projecte: es fa amb la CLI.
 - El web no s'indexa (`noindex`) mentre no sigui al domini del client (`SITE_INDEXABLE=true` ho obre).
