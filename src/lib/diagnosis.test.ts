@@ -19,19 +19,19 @@ describe("diagnòstic", () => {
   });
 
   it("sense ningú, o amb un tècnic sol, porta a GestMentoring", () => {
-    expect(diagnose([1, 2, 2, 0, 0])).toEqual(["gestmentoring"]);
-    expect(diagnose([1, 2, 2, 0, 1])).toEqual(["gestmentoring"]);
+    expect(diagnose([1, 2, 2, 0, 0])).toEqual(["gestmanager"]);
+    expect(diagnose([1, 2, 2, 0, 1])).toEqual(["gestmanager"]);
   });
 
   it("els serveis surten en l'ordre del menú", () => {
-    expect(diagnose([3, 0, 0, 2, 0])).toEqual(["gestcost", "gesthelp", "gestmentoring"]);
+    expect(diagnose([3, 0, 0, 2, 0])).toEqual(["gestcost", "gesthelp", "gestmanager"]);
   });
 
   it("diu quines respostes han fet sortir cada servei", () => {
     const answers = [0, 0, 3, 2, 2];
     expect(reasons(answers, "gestcost")).toEqual([1, 2]);
     expect(reasons(answers, "gesthelp")).toEqual([3]);
-    expect(reasons(answers, "gestmentoring")).toEqual([]);
+    expect(reasons(answers, "gestmanager")).toEqual([]);
   });
 
   it("la mida de l'empresa sola no recomana res", () => {

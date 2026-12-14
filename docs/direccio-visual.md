@@ -1,3 +1,7 @@
+> **Superat el 14-12-2026.** Gestgroup va dir que aquest model era «el de las plantillas del principio» i va
+> passar la presentació amb el format bo. El que val ara és a `docs/presentacio-2026-12.md` i a l'apartat
+> «Aspecte» del `CLAUDE.md`. Això es queda com a història.
+
 # Direcció visual
 
 Des de l'11-12-2026 l'aspecte surt del **model de pàgines** que ens va passar Gestgroup

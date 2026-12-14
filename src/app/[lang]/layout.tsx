@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { Open_Sans, Source_Sans_3, Work_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -11,14 +11,18 @@ import { defaultLocale, isLocale, localeInfo, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import "../globals.css";
 
-// Poppins és la lletra del «modelo de páginas» que Gestgroup ens va passar (docs/direccio-visual.md).
-const poppins = Poppins({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700"], variable: "--font-poppins", display: "swap" });
+// Les tres lletres de la presentació del 14-12-2026 (les que porta incrustades el PDF): Open Sans al
+// text, Source Sans als titulars de secció i al lema, i Work Sans als rètols gruixuts (GEST COST, anys, xifres).
+const openSans = Open_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-open-sans", display: "swap" });
+const sourceSans = Source_Sans_3({ subsets: ["latin", "latin-ext"], variable: "--font-source-sans", display: "swap" });
+const workSans = Work_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-work-sans", display: "swap" });
+const fonts = `${openSans.variable} ${sourceSans.variable} ${workSans.variable}`;
 
 export const dynamicParams = false;
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
 export const viewport: Viewport = {
   // El tema per defecte és el clar, sigui quin sigui el del sistema: el fosc només es tria amb el botó.
-  themeColor: "#f6f7fa",
+  themeColor: "#ffffff",
   colorScheme: "light dark",
 };
 
@@ -54,7 +58,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const t = getDictionary(lang);
   return (
     // suppressHydrationWarning: l'script del tema posa data-theme a <html> abans que React hidrati.
-    <html lang={lang} className={poppins.variable} suppressHydrationWarning>
+    <html lang={lang} className={fonts} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

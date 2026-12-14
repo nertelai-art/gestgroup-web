@@ -1,134 +1,164 @@
-// Textos en castellà. Són la referència de tipus: el català ha de tenir les mateixes claus.
-// Surten literals del briefing v2.1 de Gestgroup (docs/briefing-v2.1.md): no s'amplien ni es retoquen.
-// El que no és del briefing (etiquetes d'accessibilitat, textos alternatius, errors del formulari) hi diu.
+// Textos en castellà. Són la referència de tipus: els altres idiomes han de tenir les mateixes claus.
+// Surten de la presentació que Gestgroup va passar el 14-12-2026 («Presentación Gestgroup», a
+// docs/presentacio-2026-12.md), que substitueix el briefing v2.1. S'hi han corregit errades evidents
+// («hacía», «a evolucionado», «Outsorcing», «Holalfy») i s'hi ha tret el nom del client per a qui era.
+// El que no és de la presentació (etiquetes d'accessibilitat, textos alternatius, la reserva, el
+// formulari, el diagnòstic) hi diu.
 
 import type { ServiceId, ServicePage } from "../types";
 
 const servicePages: Record<ServiceId, ServicePage> = {
   gestcost: {
     meta: {
-      title: "Gestcost · Eficiencia económica en las comunicaciones | Gestgroup",
-      description: "Negociación con operadores, gestión de facturas y revisión de tarifas para que tu empresa pague lo justo por su conectividad.",
+      title: "Gestcost · Optimización de costes informáticos | Gestgroup",
+      description: "Analizamos tus facturas y optimizamos los costes del área de informática con métodos Lean y Kaizen. 33 % de ahorro medio.",
     },
     name: "Gestcost",
-    tagline: "Eficiencia económica en las comunicaciones",
-    cardText: "Paga lo justo a tus operadores y mantenlo en el tiempo.",
+    word: "Cost",
+    tagline: "Optimización de costes informáticos",
+    intro:
+      "Gestcost, con más de 20 años de experiencia en consultoría de Telecomunicaciones, evoluciona a Gestgroup para ofrecer la posibilidad de analizar, gestionar y optimizar costes del área de informática. Actualmente Gestcost ha evolucionado y tiene gran capacidad de analizar y optimizar el resto de costes de la vertiente de informática.",
     cardLink: "Ver Gestcost",
-    image: "/images/servicio-gestor.webp",
-    imageAlt: "Dos personas revisan datos en un portátil durante una reunión",
-    hero: {
-      title: "Paga lo justo por tu conectividad",
-      subtitle: "Negociamos, revisamos y controlamos lo que pagas a tus operadores.",
-    },
-    sections: [
+    image: "/images/gestcost.webp",
+    // Els textos alternatius no són de la presentació: descriuen les seves fotos.
+    imageAlt: "Una persona consulta el móvil sobre una mesa con informes",
+    points: [
       {
-        kind: "cards",
-        title: "Servicios",
-        items: [
-          { title: "Negociación con operadores", text: "Conseguimos las mejores condiciones cuando vence tu contrato." },
-          { title: "Gestión de facturas", text: "Revisamos tus facturas cada día y cada mes. Ningún error se queda sin reclamar." },
-          { title: "Eficiencia económica", text: "En 2 o 3 meses revisamos tus facturas y detectamos dónde mejorar tus tarifas." },
-        ],
-        note: ["Cada servicio se puede contratar por separado o en conjunto."],
+        mark: "1",
+        title: "Análisis",
+        subtitle: "De las facturas",
+        text: "Analizamos y asesoramos a las facturas de nuestro cliente hacia la óptima toma de decisiones sin perder servicio.",
       },
       {
-        kind: "list",
-        title: "Qué obtienes",
-        items: ["Una factura que entiendes y controlas.", "Contratos ajustados a tu uso real.", "Un único interlocutor ante el operador."],
+        mark: "2",
+        title: "Optimización",
+        subtitle: "De los costes",
+        text: "Optimización de costes de cualquier tipo de facturas con métodos Lean (optimización) y Kaizen (mejora continua).",
       },
-      { kind: "statement", title: "Honorarios vinculados a resultados", text: "Si tu empresa no gana, nosotros tampoco." },
+      {
+        mark: "%",
+        title: "33 %",
+        subtitle: "De ahorro medio",
+        text: "Mejoramos su rendimiento económico en tiempo y dinero. 33 % de ahorro de media de todo el departamento.",
+      },
     ],
-    closing: "¿Cuánto estás pagando de más?",
   },
   gesthelp: {
     meta: {
-      title: "GestHelp · Soporte de comunicaciones 24/7 | Gestgroup",
-      description: "Soporte de líneas, dispositivos y operadores 24/7, con respuesta en un máximo de 20 minutos.",
+      title: "GestHelp · Mucho más que un HelpDesk | Gestgroup",
+      description: "Técnicos de nivel 1 rápidos y eficaces, sin permanencias y disponibles las 24 horas para las incidencias y peticiones de tu empresa.",
     },
     name: "GestHelp",
-    tagline: "Soporte de comunicaciones 24/7",
-    cardText: "Respuesta en 20 minutos, cualquier día, a cualquier hora.",
+    word: "Help",
+    tagline: "Mucho más que un HelpDesk",
+    intro:
+      "Desde Gestgroup queremos que tenga todas las herramientas posibles cubiertas y que cualquier incidente que haya en su compañía podamos asesorarle y solucionárselo lo más rápido posible. Dudas, incidencias, mantenimiento, para mantener la salud de su empresa en el mejor estado posible.",
     cardLink: "Ver GestHelp",
-    image: "/images/servicio-soporte.webp",
-    imageAlt: "Técnica de soporte con auriculares atendiendo una llamada",
-    hero: {
-      title: "Tus comunicaciones, siempre funcionando",
-      subtitle: "Soporte 24/7 con respuesta en un máximo de 20 minutos.",
-    },
-    sections: [
+    image: "/images/gesthelp.webp",
+    imageAlt: "Dos técnicos de soporte con auriculares atienden llamadas",
+    points: [
       {
-        kind: "cards",
-        title: "Servicios",
-        items: [
-          {
-            title: "Soporte 24/7",
-            text: "Resolvemos las incidencias de tus líneas, dispositivos y conectividad, los 365 días del año. Respuesta garantizada en 20 minutos.",
-          },
-          { title: "Gestión con el operador", text: "Altas, bajas, cambios, terminales y reclamaciones: hablamos con el operador por ti." },
-          { title: "Orden en tu soporte", text: "Si la gestión de incidencias es un caos, la ordenamos." },
-        ],
-        note: [],
+        mark: "S",
+        title: "Técnicos",
+        subtitle: "Avanzados",
+        text: "Técnicos de Nivel 1 rápidos y eficaces. Preparados para ayudar a los usuarios en lo que necesiten.",
       },
       {
-        kind: "list",
-        title: "Por qué GestHelp",
-        items: [
-          "Respuesta en 20 minutos, por escrito.",
-          "Sin contratar ni formar personal.",
-          "Adaptado a tu número de usuarios.",
-          "Y, como consecuencia, una factura más eficiente.",
-        ],
+        mark: "O",
+        title: "Económicos",
+        subtitle: "Y sin permanencias",
+        text: "Todo esto queremos ofrecer al precio más competitivo posible por el bien de nuestro cliente.",
+      },
+      {
+        mark: "S",
+        title: "Disponibles",
+        subtitle: "24h del día",
+        text: "Nuestro HelpDesk está a su disposición siempre y cuando lo necesite para incidencias y peticiones.",
       },
     ],
-    closing: "Deja el soporte en buenas manos",
   },
-  gestmentoring: {
+  gestmanager: {
     meta: {
-      title: "GestMentoring · Formamos a tu próximo responsable de IT | Gestgroup",
-      description: "Acompañamos a tu técnico de IT hasta que pueda asumir la responsabilidad de IT de tu empresa.",
+      title: "GestManager · Management de su departamento IT | Gestgroup",
+      description: "Gestionamos el departamento de IT, optimizamos su infraestructura y guiamos la transformación digital de tu empresa.",
     },
-    name: "GestMentoring",
-    tagline: "Tu técnico, tu próximo responsable de IT",
-    cardText: "Preparamos a tu equipo interno para que asuma el control.",
-    cardLink: "Ver GestMentoring",
-    image: "/images/servicio-innova.webp",
-    imageAlt: "Equipo de trabajo reunido alrededor de una mesa con portátiles",
-    hero: {
-      title: "Tu próximo responsable de IT ya trabaja contigo",
-      subtitle: "Acompañamos a tu técnico hasta que pueda asumir el rol.",
-    },
-    sections: [
+    name: "GestManager",
+    word: "Manager",
+    tagline: "Management de su departamento IT",
+    intro:
+      "Durante todos estos años hemos adquirido conocimiento gestionando departamentos de forma interna y externa y queremos ofrecerle toda nuestra experiencia para ayudar a su empresa.",
+    cardLink: "Ver GestManager",
+    image: "/images/gestmanager.webp",
+    imageAlt: "Un directivo habla por teléfono delante de su portátil",
+    points: [
       {
-        kind: "list",
-        title: "Para quién es",
-        items: ["Empresas con un técnico de IT con potencial.", "Empresas que prefieren formar talento interno antes que contratar fuera."],
+        mark: "C",
+        title: "Gestión",
+        subtitle: "Del departamento IT",
+        text: "Analizamos y asesoramos a nuestro cliente hacia la óptima toma de decisiones siempre pensando en el negocio.",
       },
       {
-        kind: "list",
-        title: "Qué aporta",
-        items: [
-          "Tu técnico aprende a gestionar proveedores, presupuestos y prioridades.",
-          "Habla el idioma de la dirección.",
-          "Tu empresa gana un responsable que ya conoce el negocio.",
-        ],
+        mark: "I",
+        title: "Optimización",
+        subtitle: "De la infraestructura",
+        text: "Optimizamos todos los procesos internos con estrategias de Lean aplicadas en IT y creamos nuevas estrategias.",
       },
-      { kind: "statement", title: "Cómo funciona", text: "Programa individual, sesiones semanales, principalmente en línea." },
+      {
+        mark: "O",
+        title: "Transformación",
+        subtitle: "Del negocio",
+        text: "Le guiamos hacia la transformación digital de su empresa mucho más moderna, rentable y competitiva.",
+      },
     ],
-    closing: "Invierte en quien ya conoce tu negocio",
+  },
+  gestworld: {
+    meta: {
+      title: "GestWorld · Internacionales y con la misma fiabilidad | Gestgroup",
+      description: "Gestión de facturas en cada país y soporte internacional en diferentes idiomas, 24 horas, los 365 días del año.",
+    },
+    name: "GestWorld",
+    word: "World",
+    tagline: "Internacionales y con la misma fiabilidad de siempre",
+    intro:
+      "Dar la misma calidad de España fuera de nuestras fronteras, se puede. Eso es lo que queremos ofrecer y demostrar a nuestros clientes mostrándoles que sus usuarios a nivel mundial serán atendidos de la misma manera y con la misma fiabilidad que en territorio nacional. Uno de los grandes retos de las compañías.",
+    cardLink: "Ver GestWorld",
+    image: "/images/gestworld.webp",
+    imageAlt: "Mapa del mundo dibujado con puntos de luz",
+    points: [
+      {
+        mark: "1",
+        title: "Gestión",
+        subtitle: "Mundial",
+        text: "Analizaremos y gestionaremos sus facturas de cada país, indistintamente el operador que haya en cada región.",
+      },
+      {
+        mark: "2",
+        title: "Únicos",
+        subtitle: "Y sin permanencias",
+        text: "No nos importa el lugar, nos importan las personas y atenderle de una forma única. Somos parte de la compañía.",
+      },
+      {
+        mark: "3",
+        title: "Soporte",
+        subtitle: "Internacional",
+        text: "Diferentes idiomas, respuesta en 30 min y 24 horas disponibles los 365 días del año. Atención personalizada.",
+      },
+    ],
   },
 };
 
 const es = {
   meta: {
-    title: "Gestgroup · Especialistas en comunicaciones de empresa",
-    description: "Negociamos con tus operadores, controlamos tus facturas y damos soporte 24/7 con respuesta en 20 minutos. Reserva 20 minutos con nosotros.",
+    title: "Gestgroup · Tu consultoría que piensa en el ahorro",
+    description: "Optimizamos los costes y los recursos del departamento de informática: negociación, ahorro, reporting, proyectos y soporte las 24 horas, los 365 días del año.",
   },
   skip: "Saltar al contenido",
   nav: {
     label: "Navegación principal",
     about: "Quiénes somos",
     contact: "Contacto",
-    cta: "Reserva 20 minutos",
+    // No és de la presentació: resumeix el seu «Contacta con nuestros asesores».
+    cta: "Habla con un asesor",
     language: "Idioma",
     menu: "Menú",
     close: "Cerrar menú",
@@ -136,103 +166,143 @@ const es = {
     themeDark: "Cambiar a tema oscuro",
   },
   hero: {
-    titleStart: "Gestores de",
-    titleHighlight: "tranquilidad",
-    titleEnd: "para tus comunicaciones",
-    lead: "Negociamos con tus operadores, controlamos tus facturas y resolvemos tus incidencias. Tú te dedicas a tu negocio.",
-    cta: "Reserva 20 minutos",
+    title: "Tu consultoría que piensa en el ahorro",
+    keywords: ["Negociación", "Ahorro", "Reporting", "Soporte"],
     secondary: "Conoce nuestros servicios",
-    // No és del briefing: descriu la foto del cercle (és una de les del seu model de pàgines).
-    photoAlt: "Dos personas revisan sobre la mesa un informe con gráficos",
+    // No és de la presentació: descriu la foto de la seva portada.
+    photoAlt: "Perfil de un hombre fundido con el perfil de una ciudad",
   },
-  services: {
-    title: "Tres formas de ayudarte",
-    note: "Contrata cada servicio por separado o la línea completa.",
-  },
-  why: {
-    title: "Especialistas, no generalistas",
-    // No és del briefing: descriu la foto (del seu model de pàgines).
-    photoAlt: "Una profesional mira por el ventanal de una oficina",
+  help: {
+    title: "Servicios",
+    headingStart: "¿Qué podemos hacer nosotros para",
+    headingHighlight: "ayudar",
+    headingEnd: "a tu empresa?",
+    text: "Gestgroup, empresa especializada en ahorro de costes, actualmente está diseñada para ofrecer servicios de optimización disminuyendo el gasto, optimizando los servicios y mejorando los procesos internos. Logrando así que los departamentos de informática sean mucho más rentables y productivos.",
     items: [
-      { title: "Solo comunicaciones.", text: "Preferimos ser los mejores en una cosa." },
-      { title: "De tu lado.", text: "Defendemos tus intereses ante los operadores." },
-      { title: "Siempre disponibles.", text: "24/7, los 365 días del año, respuesta en 20 minutos." },
-      { title: "A tu medida.", text: "Contratas solo lo que necesitas." },
+      { title: "Negociación,", text: "de todos los costes del departamento de informática." },
+      { title: "Ahorro,", text: "de sus facturas del departamento de informática." },
+      { title: "Reporting,", text: "mantenimiento de los costes y mejora continua." },
+      { title: "Proyectos,", text: "para decidir y ejecutar la mejor decisión para el negocio." },
+      { title: "Soporte,", text: "con técnicos especializados, 24 horas y los 365 días del año." },
     ],
+  },
+  // El títol d'aquest bloc és nostre: la presentació dedica una diapositiva a cada línia, sense portadella.
+  lines: {
+    title: "Nuestras líneas",
   },
   figures: {
-    title: "Cifras clave",
+    title: "Gestgroup en números",
     items: [
-      { value: 25, prefix: "+", suffix: "", label: "años en comunicaciones de empresa" },
-      { value: 100, prefix: "+", suffix: "", label: "clientes" },
-      { value: 33, prefix: "", suffix: " %", label: "reducción media del gasto en comunicaciones" },
-      { value: 20, prefix: "", suffix: " min", label: "tiempo máximo de respuesta, 24/7" },
+      { value: 26, prefix: "", suffix: "", label: "Empleados" },
+      { value: 33, prefix: "", suffix: " %", label: "Ahorro medio" },
+      { value: 25, prefix: "", suffix: "", label: "Años de experiencia" },
+      { value: 100, prefix: "+", suffix: "", label: "Clientes fijos" },
     ],
+    heading: "Presentes para ayudarle",
+    text: "Tenemos la filosofía de estar constantemente pendientes de las necesidades de nuestro cliente ofreciendo transparencia y trato exclusivo para todos ellos. Un ADN que queremos transmitir a nuestros empleados y a quienes nos rodean. Gestgroup dispone de un equipo de especialistas con 25 años de experiencia a sus espaldas.",
   },
-  start: {
-    title: "20 minutos para saber qué te podemos aportar",
-    // No és del briefing: descriu l'esfera del rellotge per a qui no la veu.
-    dialLabel: "Esfera de un reloj con los 20 minutos de la reunión marcados",
-    steps: [
-      "Reserva una reunión de 20 minutos en nuestra agenda.",
-      "Respondes a 2 o 3 preguntas: cuántos servicios o usuarios tienes y cuánto pagas, aproximadamente.",
-      "Sales con un precio orientativo en la misma reunión.",
+  support: {
+    title: "Servicio soporte",
+    // De més gran a més petit, com els sectors del seu gràfic.
+    chart: [
+      { value: "15.800", label: "usuarios" },
+      { value: "6", label: "Operadores" },
+      { value: "3", label: "SO" },
+      { value: "30", label: "min" },
+    ],
+    chartLabel: "Gráfico del servicio de soporte: 15.800 usuarios, 6 operadores, 3 sistemas operativos y 30 minutos de resolución",
+    items: [
+      { title: "Usuarios", text: "Damos servicio a más de 15.000 usuarios en todo el mundo." },
+      { title: "Multipartners", text: "Habituados a trabajar con diferentes partners: Telefónica, Microsoft, Samsung, Holafly, SAP…" },
+      { title: "Sistemas Operativos", text: "Damos Soporte a distintos SO como Android, iOS y Windows." },
+      { title: "Tiempo de Resolución", text: "Tiempos de resolución medio en los clientes 30 minutos." },
     ],
   },
   clients: {
-    title: "Empresas que ya confían en nosotros",
+    title: "Algunos de nuestros clientes",
   },
-  closing: {
-    title: "¿Hablamos 20 minutos?",
-    text: "Te decimos, con datos, qué podemos mejorar en tus comunicaciones.",
+  value: {
+    title: "Valor añadido",
+    heading: "Toda nuestra experiencia, en sus manos",
+    text: "Los beneficios que obtiene con Gestgroup superan con creces la inversión.",
+    items: ["Management", "Optimización", "Mentoring", "Help"],
+    cta: "Contacta con nuestros asesores para más información.",
+    // No és de la presentació: descriu la seva foto.
+    photoAlt: "Apretón de manos sobre un fondo de gráficos y edificios",
   },
   servicePages,
   about: {
     meta: {
       title: "Quiénes somos | Gestgroup",
-      description: "Especialistas en comunicaciones de empresa desde 2010. Más de 100 clientes. Gestcost, GestHelp y GestMentoring.",
+      description: "Empresa especializada en optimización de costes y recursos de los departamentos de tecnología de la información. Más de 25 años de experiencia.",
     },
-    title: "Especialistas en comunicaciones de empresa",
+    title: "Quiénes somos",
+    label: "Compañía",
+    side: "Optimización",
+    // No és de la presentació: descriu la seva foto.
+    photoAlt: "Vista aérea de un edificio con una rampa en espiral",
     paragraphs: [
-      "Desde 2010 ayudamos a las empresas a pagar lo justo por sus comunicaciones y a que siempre funcionen.",
-      "Nacimos como Gestcost y crecimos con nuestros clientes, de la pequeña empresa a la multinacional. Hoy somos Gestgroup: gestores de tranquilidad para tus comunicaciones.",
+      "Gestgroup, empresa especializada en optimización de costes y recursos de los departamentos de tecnología de la información, nace de la actual división Gestcost, especialistas en optimización y gestión en comunicaciones.",
+      "En nuestros clientes detectamos la importancia de optimizar costes en diversas áreas de los departamentos de informática. Es por eso que decidimos ampliar nuestros servicios con el fin de mejorar el gasto del departamento de IT y automatización de procesos internos que ayuden a mejorar la eficiencia de la compañía.",
+      "Gestgroup presta servicios de auditoría, consultoría, asesoramiento, soporte al usuario y desarrollo en el sector IT, principalmente para empresas y multinacionales, nacionales e internacionales.",
+      "Con más de 25 años de experiencia en el sector, nuestra compañía tiene como misión mejorar la eficiencia en la productividad y reducir costes, aumentando de forma continuada el valor de los departamentos de sistemas.",
     ],
-    how: {
-      title: "Cómo trabajamos",
-      items: [
-        { title: "Transparencia.", text: "Datos claros y sin letra pequeña." },
-        { title: "Un interlocutor.", text: "Alguien que conoce tu empresa." },
-        { title: "Compromiso con el resultado.", text: "Si tu empresa gana, nosotros también." },
-      ],
-    },
     history: {
-      title: "Trayectoria",
+      title: "Historia de la compañía",
       items: [
-        { when: "2010", text: "Nace Gestcost." },
-        { when: "2012", text: "Empezamos a gestionar el soporte de comunicaciones." },
-        { when: "2015", text: "Grandes clientes y proyectos internacionales." },
-        { when: "2022", text: "Nace Gestgroup." },
-        { when: "2026", text: "Nos centramos solo en comunicaciones." },
+        {
+          when: "2000",
+          label: "Nace Gestcost",
+          text: "Fundada en 2000, Gestcost fue fundada para asesorar y optimizar los costes telefónicos de las empresas, consiguiendo así nuestros primeros éxitos en gestión y ahorro telefónico.",
+        },
+        {
+          when: "2012",
+          label: "Crecimiento",
+          text: "Fuimos creciendo y nosotros mejorando en nuestra gestión y en la calidad del servicio. Gestión, ahorro y Soporte al usuario.",
+        },
+        {
+          when: "2013",
+          label: "Gestión medianas empresas",
+          text: "Poco a poco fue creciendo nuestra cartera y nuestros servicios con la ayuda de nuestros conocimientos y la confianza de nuestros clientes.",
+        },
+        {
+          when: "2015",
+          label: "Gestión grandes empresas",
+          text: "Con el tiempo empiezan a venir nuevos retos, nuevas empresas y nuevos proyectos, aumentando así nuestro valor y nuestro equipo.",
+        },
+        {
+          when: "2020",
+          label: "Covid",
+          text: "Expansión de nuestro departamento de atención al usuario a nivel mundial atendiendo a más de 15.000 usuarios.",
+        },
+        {
+          when: "2026",
+          label: "Evolución",
+          text: "Ampliación de los servicios de Gestión de todo el departamento de IT, Outsourcing y mentoría. Ofreciendo así servicios de valor a nuestros clientes.",
+        },
       ],
     },
-    figures: {
-      title: "Cifras",
-      items: ["+25 años", "+100 clientes", "España, Andorra y Portugal"],
+    advisors: {
+      label: "¿Necesita más información?",
+      title: "Asesores especializados",
+      text: "Disponemos de asesores especializados que le asesorarán en todo lo que necesite en cualquier punto del mundo.",
+      note: "Siempre atentos para ayudarte",
     },
   },
   contact: {
     meta: {
-      title: "Contacto · Reserva 20 minutos | Gestgroup",
-      description: "Reserva una reunión de 20 minutos o escríbenos. Gestgroup, Girona. 931 156 344.",
+      title: "Contacto | Gestgroup",
+      description: "Habla con nuestros asesores especializados: reserva una reunión o escríbenos. Gestgroup, Girona. 931 156 344.",
     },
     booking: {
-      title: "Reserva 20 minutos con nosotros",
-      text: "Elige el día y la hora. En 20 minutos sabrás qué te podemos aportar y con qué precio orientativo. Recibirás la confirmación por email con el enlace a la videollamada.",
+      // La reserva no és de la presentació: és l'eina que ja teníem, amb el titular adaptat.
+      title: "Reserva una reunión con nuestros asesores",
+      text: "Elige el día y la hora. Recibirás la confirmación por email con el enlace a la videollamada.",
       mobile: "Ver disponibilidad",
       // Només es veu mentre Gestgroup no ens passa la seva pàgina de Microsoft Bookings.
       frameTitle: "Calendario de reservas de Gestgroup",
       pending: "Aquí irá el calendario de Microsoft Bookings de Gestgroup. Mientras tanto, llámanos o escríbenos.",
-      // La reserva amb el nostre disseny (BookingFlow). No és del briefing: és una simulació nostra (11-12-2026).
+      // La reserva amb el nostre disseny (BookingFlow). No és de la presentació: és una simulació nostra (11-12-2026).
       flow: {
         demo: "Demostración",
         demoNote: "Así será la reserva cuando conectemos el calendario de Gestgroup. De momento no reserva nada: para quedar ahora, llámanos o escríbenos.",
@@ -270,7 +340,7 @@ const es = {
         },
       },
     },
-    // Títols de les dades de contacte: no són del briefing, només etiqueten el telèfon, el correu i l'adreça.
+    // Títols de les dades de contacte: no són de la presentació, només etiqueten el telèfon, el correu i l'adreça.
     formTitle: "Escríbenos",
     phoneTitle: "Teléfono",
     emailTitle: "Email",
@@ -307,7 +377,7 @@ const es = {
     },
   },
   footer: {
-    tagline: "Especialistas en comunicaciones de empresa",
+    tagline: "Tu consultoría que piensa en el ahorro",
     services: "Servicios",
     company: "Empresa",
     contact: "Contacto",
@@ -328,14 +398,11 @@ const es = {
     text: "Puede que el enlace sea antiguo. Lo que buscabas seguramente está en la página principal.",
     back: "Ir al inicio",
   },
-  // El que segueix NO és del briefing. La cita és de l'Albert a la seva web actual (quienes-somos.php),
-  // retallada on passa a parlar d'IT i polida de puntuació; els noms i els retrats, del PDF corporatiu; el
-  // segon cognom i els càrrecs, de LinkedIn i de l'entrevista: s'han de confirmar. Les preguntes del
-  // diagnòstic les hem escrit nosaltres a partir dels serveis del briefing: Gestgroup les ha de validar.
+  // El que segueix NO és de la presentació. Els noms i els retrats són els de la seva diapositiva de
+  // contacte (els mòbils i els correus personals no es publiquen); els càrrecs, de LinkedIn i de
+  // l'entrevista: s'han de confirmar. Les preguntes del diagnòstic les hem escrit nosaltres: Gestgroup
+  // les ha de validar.
   people: {
-    founderAlt: "Albert Giró, fundador de Gestgroup",
-    quote: "Cuando en el año 2010 empiezo con Gestcost como analista y gestor en las comunicaciones, ni mis más allegados creían en este proyecto; solo yo. Gracias a la constancia, a no renunciar a tus ideales y a escuchar mucho a mis clientes, hemos llegado con toda la humildad donde hoy estamos.",
-    title: "Quién te atiende",
     items: [
       { name: "Albert Giró", role: "Fundador", alt: "Retrato de Albert Giró" },
       { name: "Cristian Borrego", role: "Atención al cliente", alt: "Retrato de Cristian Borrego" },
@@ -350,15 +417,15 @@ const es = {
   },
   diag: {
     meta: {
-      title: "Diagnóstico de tus comunicaciones | Gestgroup",
-      description: "Cinco preguntas para saber por dónde empezar a poner tus comunicaciones bajo control.",
+      title: "Diagnóstico en cinco preguntas | Gestgroup",
+      description: "Cinco preguntas para saber por dónde empezar a optimizar los costes y el soporte de tu empresa.",
     },
     teaser: {
-      title: "¿Cómo están tus comunicaciones?",
+      title: "¿Por dónde puede mejorar tu empresa?",
       text: "Cinco preguntas y sabrás por dónde empezaríamos.",
       cta: "Haz el diagnóstico",
     },
-    title: "Diagnóstico de tus comunicaciones",
+    title: "Diagnóstico en cinco preguntas",
     lead: "Cinco preguntas. Al acabar te decimos por dónde empezaríamos.",
     progress: "Pregunta {n} de {total}",
     back: "Anterior",
@@ -386,8 +453,8 @@ const es = {
     ],
     result: {
       title: "Por aquí empezaríamos",
-      text: "Según tus respuestas, esto es lo que más te puede ayudar. Lo vemos contigo en 20 minutos.",
-      fine: "Lo tienes bien encaminado. Aun así, en 20 minutos lo contrastamos contigo con datos.",
+      text: "Según tus respuestas, esto es lo que más te puede ayudar. Lo vemos contigo en una reunión.",
+      fine: "Lo tienes bien encaminado. Aun así, lo contrastamos contigo con datos en una reunión.",
       send: "Enviar mis respuestas",
       again: "Repetir el diagnóstico",
       summary: "Mis respuestas al diagnóstico:",

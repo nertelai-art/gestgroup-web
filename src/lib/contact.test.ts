@@ -18,7 +18,7 @@ describe("validateContact", () => {
     expect(validateContact(valid)).toEqual({});
     expect(validateContact({ ...valid, role: "Gerent", lines: "40", message: "Hola" })).toEqual({});
     expect(validateContact({ ...valid, services: ["unknown"] })).toEqual({});
-    expect(validateContact({ ...valid, services: ["gestcost", "gestmentoring"] })).toEqual({});
+    expect(validateContact({ ...valid, services: ["gestcost", "gestmanager"] })).toEqual({});
   });
 
   it("marca cada camp obligatori que falla", () => {

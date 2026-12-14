@@ -1,151 +1,99 @@
 # Gestgroup — web
 
-Web nova de Gestgroup (gestgroup.es): **especialistes en comunicacions d'empresa**, de Girona. Negocien
-amb els operadors, controlen les factures i donen suport 24/7 amb resposta en 20 minuts. Tres línies de
-servei: **Gestcost**, **GestHelp** i **GestMentoring**. Acció principal: **«Reserva 20 minutos»** (una
-reunió al Microsoft Bookings del comercial). Idiomes: castellà (per defecte, com la seva web), català,
-francès i anglès (aquests dos, des de l'11-12-2026). Tot el que no és castellà és traducció nostra.
+Web nova de Gestgroup (gestgroup.es): **consultoria d'optimització de costos i recursos d'IT**, de
+Girona («Tu consultoría que piensa en el ahorro»). Quatre línies de servei: **Gestcost**, **GestHelp**,
+**GestManager** i **GestWorld**. Acció principal: **«Habla con un asesor»** (porta a la reserva de la
+pàgina de contacte). Idiomes: castellà (per defecte), català, francès i anglès; tot el que no és
+castellà és traducció nostra.
 
 Les regles de casa (`~/.claude/CLAUDE.md`) valen aquí. Això és el que és propi d'aquest repositori.
 
-## Briefing v2.1: el guió del web
+## La presentació del 14-12-2026 mana
 
-L'11-12-2026 Gestgroup va passar un briefing (`docs/briefing-v2.1.md`, transcripció sencera) que canvia
-què és l'empresa al web: deixa de ser consultoria d'IT i passa a ser només comunicacions. La branca
-`feat/briefing-v2.1` l'aplica; **producció encara ensenya el web d'abans** (el que Gestgroup va acceptar
-el 12-11-2026) fins que validin la previsualització.
+El 14-12-2026 Gestgroup va dir que el model de pàgines amb què havíem fet el redisseny era «el formato de
+las plantillas del principio» i va passar «el formato adecuado»: una presentació comercial de 14
+diapositives i la plantilla PowerPoint. **L'usuari va decidir el mateix dia que el web n'agafa el format i
+el contingut**, i això passa per davant del briefing v2.1. Tot és a `docs/presentacio-2026-12.md`: d'on
+surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
 
-- Els textos del briefing es copien literals i no s'amplien.
-- Prohibit a tot arreu (textos, alt, metadades, URLs, noms de fitxer): «ahorro» i derivades;
-  «gratis», «gratuito», «sin coste», «sin compromiso»; anglicismes visibles (SLA, RFP, CTO, CIO,
-  blog…; excepció: GestMentoring); «telecomunicaciones» i «voz, fijo y móvil» (es diu «conectividad» o
-  «comunicaciones»); i qualsevol servei d'IT general. Hi ha una prova que ho fa complir als diccionaris
-  (`dictionaries.test.ts`), també en català («estalvi», «gratuït»…).
-- Ni preus, ni imports, ni durades, ni la facturació.
-- El calendari és el seu Microsoft Bookings. El briefing el vol incrustat; l'usuari va demanar (11-12-2026)
-  ensenyar-los la reserva **amb el nostre disseny** com a simulació (vegeu «Pendent»). No es desa cap cita enlloc.
-- Cap botó apunta a `#`: les adreces internes surten de `src/lib/routes.ts`.
+- **Les paraules prohibides del briefing v2.1 ja no valen** («ahorro», «telecomunicaciones», IT general,
+  anglicismes): la presentació les fa servir. Per què: l'usuari va triar «format i contingut del PDF».
+  `docs/briefing-v2.1.md` es queda com a història; no se n'aplica res que la presentació contradigui.
+- Els textos de la presentació es copien i no s'amplien; només s'hi corregeixen errades evidents.
+- **Mai el nom del client per a qui era la presentació** (hi ha una prova), ni els mòbils ni els correus
+  personals de la diapositiva de contacte: el repositori és públic.
+- Ni preus ni imports (hi ha una prova). Cap botó apunta a `#`: les adreces surten de `src/lib/routes.ts`.
+- La branca `feat/presentation-format` ho aplica; **producció encara ensenya el web del briefing v2.1**
+  (desplegat el 14-12-2026 al matí) fins que l'usuari digui de desplegar.
 
 ## Ordres
 
 - `pnpm dev` (Next amb `--webpack`: el Control d'aplicacions de Windows bloqueja el SWC natiu).
   Previsualització: `.claude/launch.json` (`gestgroup-dev`, `gestgroup-prod`).
-- `pnpm build:local` per provar la build en local; `pnpm start` per mirar-la. Les animacions es jutgen
-  amb la build de producció.
+- `pnpm build:local` per provar la build en local; `pnpm start` per mirar-la.
 - `pnpm check` = typecheck + lint + tests. És el hook de pre-push (`.githooks/pre-push`, amb gitleaks).
 - `pnpm logos` prepara els logos de clients de `_source/logos` a `public/clients` (fons blanc fora).
 - **Node 24** (`engines`). `@types/node` va amb el 24.
+- Si `pnpm typecheck` es queixa d'una pàgina que ja no existeix, és `.next/types` vell: esborra'n la carpeta.
 
 ## Contingut
 
-- **Tot el que es diu del client és seu**: surt del briefing v2.1 o, el que ve d'abans, de
-  `docs/fonts.md`. El que no quadra o falta és a «Pendent de confirmar» de `docs/briefing-v2.1.md`.
-- Textos a `src/i18n/dictionaries/`. El castellà és la referència de tipus i és **literal del briefing**;
-  el català, el francès i l'anglès són traducció nostra (els han de validar) i han de tenir les mateixes
-  claus i llistes (hi ha una prova, que també hi aplica les paraules prohibides de cada idioma). Dades a `src/data/`.
-- Les tres pàgines de servei són dades (`servicePages`, amb els tipus de `src/i18n/types.ts`): una llista
-  de blocs (`cards`, `list`, `statement`) que pinta `ServiceView`.
-- El que **no** és del briefing i hem posat nosaltres: els textos alternatius de les dues fotos de la
-  portada, l'etiqueta de l'esfera dels 20 minuts (`start.dialLabel`), els títols de les dades de contacte, «Escríbenos», els errors del formulari i el tancament de
-  «Quiénes somos» (reaprofita el de la portada).
+- Textos a `src/i18n/dictionaries/`. El castellà és la referència de tipus i surt de la presentació; el
+  català, el francès i l'anglès són traducció nostra (els han de validar) i han de tenir les mateixes
+  claus, llistes, xifres, noms de servei i fotos (hi ha proves).
+- Les quatre pàgines de servei són dades (`servicePages`, amb `ServicePage` de `src/i18n/types.ts`):
+  nom, la paraula de color, lema, text i tres punts (lletra del cercle, títol, subtítol i text).
+- El color de cada línia és a `src/lib/service-colors.ts` (un sol lloc): COST magenta, HELP blau,
+  MANAGER verd blavós, WORLD violeta.
+- El que **no** és de la presentació i hem posat nosaltres: els textos alternatius de les fotos, «Habla
+  con un asesor», el títol «Nuestras líneas», la reserva, el formulari, el diagnòstic i l'entrevista.
 
-## Redisseny de desembre de 2026
+## Aspecte
 
-L'11-12-2026 Gestgroup va demanar un canvi de disseny i va passar un **model de pàgines** (maquetes en
-PowerPoint), la plantilla corporativa, la presentació vella i una entrevista en vídeo. El context, la
-guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12.md`; l'aspecte, a
-`docs/direccio-visual.md`. Els originals, a `_source/2026-12-redisseny/` (fora del repositori).
+`docs/direccio-visual.md` descriu el model d'abans; el que val ara és el de la presentació:
 
-- La branca `feat/redesign-model-pages` (surt de `feat/briefing-v2.1`) refà amb el llenguatge del model
-  la **portada**, «Quiénes somos» i les **tres pàgines de servei** (`ServiceView`). Contacte i les legals
-  hereten colors i lletra, però tenen la maqueta d'abans.
-- **El briefing mana sobre el text i el model sobre l'aspecte.** Els textos del model són de farciment i
-  la presentació vella parla d'IT i d'estalvi: no se'n copia res.
-- Les dues fotos de la portada són les del model (banc d'imatges, llicència per confirmar).
-- **Dues coses s'aparten del briefing perquè l'usuari ho va demanar** (11-12-2026): la portada no té el
-  tancament «¿Hablamos 20 minutos?» (4.7), i la pàgina de contacte té un sol titular, el de la reserva
-  (fora «Hablemos 20 minutos»). S'ha de dir a Gestgroup.
-- «Cómo empezamos» va ser una escena fosca unes hores (11-12-2026) i l'usuari la va voler en clar com
-  la resta: no hi ha cap tram fosc dins del tema clar, i no s'hi torna.
-- **El que hem afegit nosaltres i no és al briefing** (11-12-2026, apartat 6 de
-  `docs/redisseny-2026-12.md`): el diagnòstic de cinc preguntes (`/[lang]/diagnostico`,
-  `src/lib/diagnosis.ts` amb proves, i la crida de la portada), i a «Quiénes somos» el retrat i la cita
-  del fundador, «Quién te atiende» i l'entrevista del pòdcast (`Interview`, que no carrega res de YouTube
-  fins que es prem). Noms, càrrecs, cita, permís del vídeo i preguntes: pendents que Gestgroup ho confirmi.
-- `ServiceMark` és l'anell del logotip tenyit del color de cada servei (etiqueta de la pàgina de servei,
-  resultat del diagnòstic, formulari). **Proposta nostra, no un logotip oficial**: Gestgroup l'ha de
-  validar, i no se li dona més pes (capçalera, peu, favicon) sense que ho diguin.
-- Al formulari, «Servicio de interés» són quatre opcions a la vista (caselles, en 2 × 2), no un desplegable, i
-  se'n pot marcar més d'una (`services` a `ContactInput`; «No lo sé aún» va sol), com a la reserva.
-- El resultat del diagnòstic, a partir de 1024 px, va en dues columnes (titular i reserva a l'esquerra,
-  els serveis a la dreta) perquè càpiga en una pantalla, i la targeta es porta a dalt en acabar. Compte:
-  `scroll-margin-top` **se suma** al `scroll-padding-top` de la pàgina, que ja és l'alçada de la capçalera.
-- **No hi ha pàgina de casos d'èxit**: no n'hi ha cap de publicat enlloc i no se n'inventen.
-- Les seccions amb taques retallen només de costat (`overflow-x-clip`): amb `overflow-hidden` les
-  rodones quedaven tallades rectes pel caire de la secció.
-- **Cap taca (`.blob`) surt per dalt ni per baix de la seva secció** (res de `-bottom-…`, `-top-…` ni
-  `bottom-[-…]`): la secció veïna, si té fons opac (`band`, xifres, peu), la talla recta. Pels costats sí
-  que poden sortir. Ha passat tres cops; ho vigila `src/components/blobs.test.ts`.
-- El selector d'idioma és `LanguageMenu` (desplegable amb bandera); un idioma nou s'afegeix a
-  `locales` i `localeInfo` (`src/i18n/config.ts`), amb el seu diccionari, i les proves el cobreixen sol.
-
-## Escenes
-
-- Tot el moviment és **CSS lligat al scroll** (`animation-timeline`), sense JavaScript, dins de
-  `@supports (animation-timeline: view())` i `prefers-reduced-motion: no-preference`. Fora d'aquests
-  blocs, l'HTML i el CSS són la composició final.
-- A les pàgines de servei hi ha **l'anatomia** (`Anatomy.tsx`, estils `.ana-`): un dibuix en SVG fet
-  de tres peces (la factura a Gestcost, el mòbil a GestHelp, els graons a GestMentoring), una per punt
-  del bloc. A partir de 1024 × 680 la secció queda fixa (300svh) i el scroll encaixa cada peça i encén
-  el seu punt; més petit, el dibuix es munta en entrar. Els dibuixos no porten ni xifres ni imports.
-  Quin bloc es pinta així ho diu `anatomyAt` a `ServiceView`.
-- Compte amb la drecera `animation`: torna `animation-timeline` a `auto`. La línia de temps amb nom
-  es declara **després** de les dreceres (va passar amb els números de l'anatomia).
-- Dues escenes a la portada: el hero (anell, disc i foto a ritmes diferents) i **l'esfera dels 20 minuts** de «Cómo
-  empezamos» (`Start.tsx`): secció fixa on el scroll fa avançar l'agulla fins a 20 i encén els tres
-  passos. Al mòbil l'esfera va petita al costat del titular perquè tot càpiga en una pantalla.
-- Les línies de temps amb nom porten `view-timeline-inset: 0px` (la pàgina té `scroll-padding-top`).
-- L'anell de les xifres clau s'omple segons `gaugeFill` (`gauge.ts`, amb proves).
-- La pila de factures del hero, `hero-phases.ts` i `useScrollProgress` es van treure amb el redisseny;
-  Gestor Global, la factura de l'estalvi, el dial LeanIT i el tiquet, amb el briefing v2.1. Tot és a
-  l'historial de git.
+- Pàgines blanques; titular de secció en majúscules centrades amb l'ona blava a sota (`SectionTitle`).
+- Degradat cian → violeta (`--brand-gradient`, `--tile-gradient`), enfosquit perquè el blanc s'hi llegeixi.
+- Lletres: Open Sans (text), Source Sans 3 (titulars de secció i lema) i Work Sans (rètols gruixuts:
+  «GEST COST», anys, xifres). Són les que porta incrustades el PDF.
+- El rètol d'una línia és «GEST» en negre i la segona paraula del color de la línia (`.svc-name`), amb la
+  barra inclinada de degradat (`.svc-bar`).
+- **«Gestgroup en números» és l'únic tram de color ple** (blanc sobre la foto tenyida, com a la
+  diapositiva). La resta és clara: l'11-12-2026 l'usuari no va voler trams foscos dins del tema clar.
 - Res de xips de xifres flotants ni del logotip girant: l'usuari els va trobar «molt d'IA» (23-10-2026).
-- La resta de blocs entren amb `.reveal` (`RevealObserver`) i respecten `prefers-reduced-motion`.
-- El logotip és el fitxer original (`public/images/gestgroup-logo.webp`); `icon.svg` encara és el
-  redibuixat, provisional.
+- Les animacions són entrades discretes (`.reveal`, `RevealObserver`) i el ventall del suport, que s'obre
+  en entrar; totes respecten `prefers-reduced-motion`. Les escenes fixes d'abans (anatomia, esfera dels
+  20 minuts) es van treure amb aquest canvi i són a l'historial de git. **A `globals.css` encara hi ha
+  estils seus sense fer servir** (`.ana-`, `.dial`, `.hero-art`, `.svc-tile`…): es poden netejar.
+- Compte amb la drecera `animation`: torna `animation-timeline` a `auto`.
+- Cap taca (`.blob`) surt per dalt ni per baix de la seva secció; ho vigila `src/components/blobs.test.ts`.
+- El logotip és el fitxer original (`public/images/gestgroup-logo.webp`); `gestgroup-anillo.webp` n'és
+  l'anell retallat. `icon.svg` encara és el redibuixat, provisional.
+- La memòria cau d'imatges de `next dev` no nota que un fitxer ha canviat si conserva el nom: canvia-li el nom.
 
 ## Temes
 
-- Clar i fosc. **Per defecte, el clar** (és el del model de pàgines), sigui quin sigui el del sistema;
-  el botó de la capçalera (`ThemeToggle`) passa al fosc i ho desa a `localStorage` (`gg-theme`), i un
-  script al `<head>` el posa abans de pintar.
-- El canvi de tema s'anima: el tema nou s'obre en cercle des del botó (View Transitions,
-  `data-theme-switch` i `theme-open` a `globals.css`). Sense suport o amb menys moviment, canvia de cop.
+- Clar i fosc. **Per defecte, el clar**, sigui quin sigui el del sistema; el botó de la capçalera
+  (`ThemeToggle`) passa al fosc i ho desa a `localStorage` (`gg-theme`), i un script al `<head>` el posa
+  abans de pintar. El canvi s'anima amb View Transitions (`theme-open` a `globals.css`).
 - Els tokens de `globals.css` són **papers, no colors**: `night` = fons, `night-2` = targetes, `snow` =
-  text, `slate` = text secundari. En clar canvien de valor; les classes (`bg-night`, `text-snow`…) no.
-  Res de `dark:` ni de blancs fixos: si un color ha de canviar amb el tema, ha de ser un token.
-- Text petit de color: `text-sky-light` i `text-pink-light` (més clars en fosc, més foscos en clar).
-
-## Portada
-
-- L'ordre és el de l'apartat 4 del briefing, amb dos blocs nostres pel mig: hero → «Tres formas de
-  ayudarte» (`#servicios`, una targeta per servei) → crida al diagnòstic → «Especialistas, no
-  generalistas» → xifres → «Cómo empezamos» → clients → entrevista. Sense el tancament (4.7).
-
-- Les targetes de «Tres formas de ayudarte» són `svc-tile`: clares, amb el dibuix de l'anatomia de cada
-  servei a dalt (`ServiceArt`, sense els números), que es munta en entrar i s'obre una mica en passar-hi.
-  Les de color pla (`svc-card`) continuen a «Quiénes somos» i al peu de les pàgines de servei.
-  La frase del briefing «Contrata cada servicio por separado o la línea completa» ja no surt a la
-  portada (l'usuari la va treure l'11-12-2026; s'ha de dir a Gestgroup); sí al peu de les pàgines de servei.
+  text, `slate` = text secundari. Res de `dark:` ni de blancs fixos fora dels trams de degradat.
+- La foto de la portada té el fons blanc: en fosc va dins d'una targeta blanca arrodonida (`.hero-shot`).
 
 ## Pàgines
 
-- `/[lang]` portada, `/[lang]/gestcost`, `/[lang]/gesthelp`, `/[lang]/gestmentoring`,
-  `/[lang]/quienes-somos`, `/[lang]/diagnostico`, `/[lang]/contacto` (amb `#reunion`, on porten tots els botons «Reserva 20
-  minutos»), `/[lang]/aviso-legal`, `/[lang]/privacidad` i `/[lang]/cookies`. Les legals són en castellà
-  en tots dos idiomes (`lang="es"`), com a la seva web.
-- `/[lang]/empresa` i `/[lang]/casos/…` (el web d'abans) redirigeixen des de `next.config.ts`.
-- `src/proxy.ts` només fa la redirecció de l'arrel a l'idioma del navegador.
+- `/[lang]` portada: lema → «Servicios» (`Help`, l'escaquer de cinc rajoles) → «Nuestras líneas»
+  (`Lines`) → «Gestgroup en números» (`Numbers`) → «Servicio soporte» (`Support`, el ventall en SVG) →
+  crida al diagnòstic → clients → entrevista → «Valor añadido» (`Value`).
+- `/[lang]/gestcost`, `/gesthelp`, `/gestmanager`, `/gestworld` (`ServiceView`: rètol i text, foto amb la
+  «G», tres punts), `/[lang]/quienes-somos` (`AboutView`: companyia, història, xifres, assessors),
+  `/[lang]/diagnostico`, `/[lang]/contacto` (amb `#reunion`), i les tres legals, en castellà en tots els idiomes.
+- `/[lang]/gestmentoring`, `/[lang]/empresa` i `/[lang]/casos/…` redirigeixen des de `next.config.ts`.
+- **No hi ha pàgina de casos d'èxit**: no n'hi ha cap de publicat i no se n'inventen.
+- `ServiceMark` (l'anell tenyit del color de cada servei, al diagnòstic, la reserva i el formulari) és
+  proposta nostra, no un logotip oficial.
+- El diagnòstic recomana Gestcost, GestHelp i GestManager; GestWorld no surt de cap pregunta.
+- El selector d'idioma és `LanguageMenu`; un idioma nou s'afegeix a `locales` i `localeInfo`.
 
 ## Pendent
 
@@ -168,8 +116,8 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
   a Gestgroup a quin correu el volen (fins ara es comptava amb `gestgroup@gestgroup.es`); l'enviament
   (Resend) és a la PR #5.
 - **«Actualidad»** no és al menú ni al peu: aquest web no té notícies. S'ha de decidir amb Gestgroup.
-- La traducció al català, el cas MDM (tret), l'avís legal i la resta de preguntes: «Pendent de
-  confirmar» de `docs/briefing-v2.1.md`.
+- Tot el que s'ha de confirmar amb Gestgroup sobre la presentació: «Pendent de confirmar» de
+  `docs/presentacio-2026-12.md`. L'avís legal l'han de revisar ells.
 - `og:image` pròpia.
 
 ## Ja no és una demo

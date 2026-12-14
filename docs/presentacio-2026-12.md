@@ -1,0 +1,65 @@
+# Presentació del 14-12-2026: el guió i el format del web
+
+El 14-12-2026, després de veure el web fet amb el briefing v2.1, en Cristian Borrego (Gestgroup) va
+respondre que el model de pàgines que ens havien passat era «el formato de las plantillas del principio»
+i va enviar «el formato adecuado»: una presentació comercial de 14 diapositives (PDF) i la plantilla
+PowerPoint original. L'usuari va decidir el mateix dia que el web n'agafa **el format i el contingut**.
+
+Els originals són a `_source/2026-12-14-format/` (fora del repositori; la presentació anava adreçada a un
+client concret i porta mòbils i correus personals).
+
+## Què canvia respecte del briefing v2.1
+
+- Gestgroup torna a ser una **consultoria d'optimització de costos i recursos d'IT**, no només
+  comunicacions. Lema: «Tu consultoría que piensa en el ahorro».
+- Quatre línies: **Gestcost, GestHelp, GestManager i GestWorld**. GestMentoring desapareix com a línia
+  (`/gestmentoring` redirigeix a `/gestmanager`; «Mentoring» surt a la llista de «Valor añadido»).
+- Les paraules que el briefing prohibia («ahorro», «telecomunicaciones», IT general, anglicismes) **ara
+  hi són**, perquè són les de la presentació. La prova dels diccionaris ja no les vigila.
+- Xifres: 26 empleats, 33 % d'estalvi mitjà, 25 anys, +100 clients fixos; suport a 15.800 usuaris, 6
+  operadors, 3 sistemes operatius, 30 minuts de resolució (el briefing deia 20 minuts de resposta).
+- Història: Gestcost neix el **2000** (el briefing i la seva web deien 2010).
+
+## D'on surt cada pàgina
+
+| Web | Diapositiva |
+| --- | --- |
+| Portada: lema i quatre paraules | 1 |
+| Portada: «Servicios» (cinc rajoles) | 3 |
+| Portada: «Gestgroup en números» | 5 |
+| Portada: «Servicio soporte» (ventall) | 6 |
+| Portada: clients | 7 |
+| Portada: «Valor añadido» | 12 |
+| `/gestcost`, `/gesthelp`, `/gestmanager`, `/gestworld` | 8 a 11 |
+| «Quiénes somos»: companyia, història, assessors | 2, 4 i 13 |
+
+La diapositiva 14 (el «gràcies» en cinc idiomes) no té pàgina.
+
+## El que hem fet diferent de la presentació
+
+- **Fora el client per a qui era**: el logotip i el nom («¿…para ayudar a Tavil?» passa a «…a tu
+  empresa?»), i l'etiqueta «Gratuito» de la diapositiva de Gestcost, que era una oferta per a ell.
+- **Fora els mòbils i els correus personals** de la diapositiva de contacte: el repositori és públic. Es
+  queden els noms i els retrats; el contacte és el telèfon i el correu generals.
+- **Errades corregides**: «hacía» → «hacia», «a evolucionado» → «ha evolucionado», «Outsorcing» →
+  «Outsourcing», «Holalfy» → «Holafly», «quienes nos rodea» → «rodean», «24 disponibles» → «24 horas
+  disponibles».
+- **Les lletres dels cercles** de les pàgines de servei: S·O·S (GestHelp) i C·I·O (GestManager) són les
+  seves; a Gestcost (3·3·% a la diapositiva) hi hem posat 1·2·%, i a GestWorld (cinc cercles W·O·R·L·D
+  per a tres punts) 1·2·3.
+- **Colors enfosquits** just perquè el blanc s'hi llegeixi a sobre (les rajoles i el ventall de la
+  presentació no arriben al contrast mínim).
+- **Hi hem deixat, i no és de la presentació**: el diagnòstic de cinc preguntes, la reserva simulada, el
+  formulari, l'entrevista del pòdcast i el bloc «Nuestras líneas» de la portada. La cita del fundador s'ha
+  tret: deia que Gestcost va començar el 2010 i la presentació diu 2000.
+
+## Pendent de confirmar amb Gestgroup
+
+1. Que el contingut de la presentació **substitueix** el briefing v2.1 (ells només van parlar de «formato»).
+2. 2000 o 2010 com a any de naixement de Gestcost; 20 o 30 minuts.
+3. Si «Gratuito» és una oferta general que hagi de sortir al web.
+4. Què passa amb GestMentoring.
+5. La llicència de les fotos de la presentació (banc d'imatges).
+6. Logos que surten a la presentació i no tenim: Andbank, Bluespace i S&B.
+7. Les traduccions (català, francès i anglès són nostres) i les preguntes del diagnòstic.
+8. Els càrrecs de l'Albert i en Cristian.

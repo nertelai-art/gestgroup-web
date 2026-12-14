@@ -1,31 +1,32 @@
 @import "tailwindcss";
 
 /*
- * Direcció visual: docs/direccio-visual.md. Surt del «modelo de páginas» que Gestgroup ens va passar
- * (11-12-2026): fons clar, taques i cercles amb el degradat del logotip, anells discontinus taronja,
- * targetes de color amb número i Poppins.
- * cel (#3593CB) = «Gest» · magenta (#B00080) = «group» · lila (#7B65E8) i taronja (#FFAD20) = els dos
- * accents del seu model · tinta (#2C3138) = el gris fosc dels seus textos.
+ * Direcció visual: docs/direccio-visual.md. Surt de la presentació que Gestgroup va passar el
+ * 14-12-2026 («el formato adecuado»): pàgines blanques, titulars en majúscules amb l'ona blava, el
+ * degradat cian → violeta de les rajoles i dels plafons, rètols gruixuts en negre amb la segona paraula
+ * de color, i Open Sans, Source Sans i Work Sans.
+ * cian (#4DC3FF) i violeta (#7030A0) = el degradat de la seva plantilla · magenta (#B00080) = «group»
+ * i GestCost · tinta (#262626) = el negre dels seus rètols.
  *
  * Dos temes: clar (per defecte, el del model) i fosc (el tria el botó de la capçalera). Els noms són
  * PAPERS, no colors: «night» és el fons de la pàgina, «night-2» el de les targetes, «snow» el text
  * principal i «slate» el secundari. Així cada classe (bg-night, text-snow…) segueix el tema.
  */
 @theme {
-  --color-night: #f6f7fa;
+  --color-night: #ffffff;
   --color-night-2: #ffffff;
-  --color-night-3: #eceef4;
+  --color-night-3: #eef1f7;
   --color-line: rgb(44 49 56 / 0.12);
-  --color-snow: #2c3138;
-  --color-slate: #5f6672;
-  --color-ink: #2c3138;
+  --color-snow: #262626;
+  --color-slate: #5a6070;
+  --color-ink: #262626;
 
   --color-cyan: #0083b0;
-  --color-sky: #3593cb;
+  --color-sky: #2b9fe0;
   --color-ocean: #006fad;
   --color-indigo: #4d46c0;
-  --color-lilac: #7b65e8;
-  --color-violet: #9c25b6;
+  --color-lilac: #8a6cf5;
+  --color-violet: #7030a0;
   --color-magenta: #b00080;
   --color-wine: #9f005c;
   --color-amber: #ffad20;
@@ -33,8 +34,9 @@
   --color-sky-light: #0a679c;
   --color-pink-light: #a3006f;
 
-  --font-display: var(--font-poppins), "Poppins", system-ui, sans-serif;
-  --font-sans: var(--font-poppins), "Poppins", system-ui, sans-serif;
+  --font-display: var(--font-work-sans), "Work Sans", system-ui, sans-serif;
+  --font-title: var(--font-source-sans), "Source Sans 3", system-ui, sans-serif;
+  --font-sans: var(--font-open-sans), "Open Sans", system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
@@ -43,12 +45,13 @@
 :root {
   color-scheme: light;
   --header-h: 4.5rem;
-  --brand-gradient: linear-gradient(100deg, #1479c4 0%, #5560dc 45%, #9c25b6 78%, #b00080 100%);
-  /* El degradat de les taques del model: cel → lila → magenta. */
-  --blob-gradient: linear-gradient(150deg, #3593cb 0%, #7b65e8 48%, #c2188f 100%);
+  /* El degradat de la plantilla, cian → violeta, enfosquit just perquè el blanc s'hi llegeixi a sobre. */
+  --brand-gradient: linear-gradient(100deg, #1c86cc 0%, #5a63d8 52%, #7030a0 100%);
+  --tile-gradient: linear-gradient(165deg, #1c86cc 0%, #5a63d8 50%, #6b2fa5 100%);
+  --blob-gradient: linear-gradient(150deg, #4dc3ff 0%, #8a6cf5 52%, #7030a0 100%);
   /* Franges: una superfície que es distingeix del fons de la pàgina, en cada tema. */
-  --band: #ffffff;
-  --band-2: var(--color-night);
+  --band: #f4f6fb;
+  --band-2: #ffffff;
   --band-ink: var(--color-snow);
   --band-ink-soft: var(--color-slate);
   --band-line: var(--color-line);
@@ -727,7 +730,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 2rem;
-  background: linear-gradient(110deg, #1479c4 0%, #6a52e0 52%, #b00080 100%);
+  background: var(--tile-gradient);
   color: #fff;
   box-shadow: 0 40px 70px -36px rgb(106 82 224 / 0.75);
 }
@@ -2343,4 +2346,579 @@
   .book-body {
     min-height: 17rem;
   }
+}
+
+/* ==========================================================================
+ * El format de la presentació del 14-12-2026 (docs/direccio-visual.md).
+ * ========================================================================== */
+
+/* Titular de secció: majúscules centrades i l'ona blava a sota. */
+.sec-head {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+.sec-title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.sec-wave {
+  width: 2.6rem;
+  stroke: var(--color-sky);
+}
+.sec-head-light {
+  color: #fff;
+}
+.sec-head-light .sec-wave {
+  stroke: #fff;
+}
+
+/* Portada: el lema en degradat i les quatre paraules separades per un punt. */
+.hero-title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6.2vw, 5.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  padding-bottom: 0.08em;
+}
+.hero-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0;
+  margin-top: 1.75rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+}
+.hero-keys li + li::before {
+  content: "";
+  display: inline-block;
+  width: 0.35rem;
+  height: 0.35rem;
+  margin: 0 0.85rem 0.18em;
+  border-radius: 50%;
+  background: var(--color-sky);
+}
+/* La foto de la portada té el fons blanc: en fosc va dins d'una targeta clara perquè no quedi un retall. */
+.hero-shot img {
+  width: 100%;
+  height: auto;
+}
+:root[data-theme="dark"] .hero-shot {
+  overflow: hidden;
+  border-radius: 2rem;
+  background: #fff;
+}
+
+/* «Servicios»: la pregunta i l'escaquer de rajoles. */
+.help-ask {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 12.5rem;
+  padding: 1.6rem 1.5rem;
+}
+.tile h3 {
+  margin-top: 1rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.tile p {
+  margin-top: 0.35rem;
+  color: var(--color-slate);
+}
+.tile-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: #5a63d8;
+}
+.tile-fill {
+  background: var(--tile-gradient);
+  color: #fff;
+  box-shadow: 0 24px 40px -24px rgb(90 99 216 / 0.7);
+}
+.tile-fill p,
+.tile-fill .tile-icon {
+  color: #fff;
+}
+.tile-logo {
+  display: none;
+  align-items: center;
+}
+.tile-logo img {
+  width: 6.5rem;
+  height: auto;
+}
+@media (max-width: 639px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tile {
+    min-height: 0;
+  }
+}
+@media (min-width: 768px) {
+  /* L'escaquer de la diapositiva: tres columnes, amb el símbol al forat de dalt a la dreta. */
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tile:nth-child(1) {
+    order: 1;
+  }
+  .tile:nth-child(2) {
+    order: 2;
+  }
+  .tile-logo {
+    display: flex;
+    order: 3;
+  }
+  .tile:nth-child(3) {
+    order: 4;
+  }
+  .tile:nth-child(4) {
+    order: 5;
+  }
+  .tile:nth-child(5) {
+    order: 6;
+  }
+}
+
+/* El rètol d'una línia: «GEST» en negre i la paraula de color, i la barra inclinada de degradat. */
+.svc-name {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.svc-word {
+  color: var(--svc, var(--color-violet));
+}
+.svc-name-xl {
+  font-size: clamp(2.8rem, 5.4vw, 4.4rem);
+}
+.svc-bar {
+  display: block;
+  width: 7rem;
+  height: 0.7rem;
+  transform: skewX(-24deg);
+  background: linear-gradient(90deg, #4d7cf0, var(--svc, var(--color-violet)));
+}
+.svc-bar-xl {
+  width: 11rem;
+  height: 1rem;
+  margin-top: 1.5rem;
+}
+:root[data-theme="dark"] .svc-word {
+  color: color-mix(in srgb, var(--svc, var(--color-violet)) 55%, #fff);
+}
+
+.line-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  height: 100%;
+  padding: 2rem 1.75rem;
+  border-radius: 0.5rem;
+  background: var(--band-2);
+  box-shadow: var(--card-shadow);
+  border-bottom: 4px solid var(--svc);
+  transition:
+    transform 0.4s var(--ease-out-expo),
+    box-shadow 0.4s var(--ease-out-expo);
+}
+.line-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 50px -28px color-mix(in srgb, var(--svc) 70%, transparent);
+}
+.line-tagline {
+  flex: 1;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+.line-link {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--svc);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+:root[data-theme="dark"] .line-link {
+  color: color-mix(in srgb, var(--svc) 50%, #fff);
+}
+
+/* «Gestgroup en números»: blanc sobre la foto tenyida de blau i violeta. */
+.numbers {
+  color: #fff;
+  background: #3f4fb8;
+}
+.numbers > img {
+  opacity: 0.35;
+  mix-blend-mode: luminosity;
+}
+.numbers::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgb(28 134 204 / 0.78), rgb(90 99 216 / 0.8) 50%, rgb(112 48 160 / 0.86));
+}
+.numbers > .container-x {
+  z-index: 1;
+}
+.number-value {
+  margin-top: 0.8rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  line-height: 1;
+}
+.number-label {
+  margin-top: 0.5rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* «Servicio soporte»: el ventall i les notes amb el punt del seu color. */
+.fan {
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  overflow: visible;
+}
+.fan text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  dominant-baseline: middle;
+}
+.fan .fan-unit {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+.fan-note {
+  position: relative;
+}
+.fan-note h3 {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.fan-note p {
+  margin-top: 0.3rem;
+  color: var(--color-slate);
+}
+.fan-note::before {
+  content: "";
+  display: block;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-bottom: 0.8rem;
+  border-radius: 50%;
+  background: var(--dot);
+}
+@media (min-width: 1024px) {
+  .fan-note-left {
+    padding-right: 2.6rem;
+    text-align: right;
+  }
+  .fan-note-right {
+    padding-left: 2.6rem;
+  }
+  .fan-note::before {
+    position: absolute;
+    top: 0;
+    margin: 0;
+  }
+  .fan-note-left::before {
+    right: 0;
+  }
+  .fan-note-right::before {
+    left: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-live] .fan .fan-wedge {
+    transform-origin: 310px 330px;
+    transform: scale(0.2);
+    opacity: 0;
+    transition:
+      transform 0.9s var(--ease-out-expo),
+      opacity 0.5s;
+    transition-delay: calc(var(--i) * 0.12s);
+  }
+  [data-live] .fan[data-shown] .fan-wedge {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* «Valor añadido»: la foto i el plafó de degradat. */
+.value {
+  display: grid;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  box-shadow: var(--card-shadow);
+}
+.value-photo {
+  position: relative;
+  min-height: 14rem;
+}
+.value-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 2.5rem 1.75rem;
+  color: #fff;
+  background: var(--tile-gradient);
+}
+.value-g {
+  position: absolute;
+  right: -2.5rem;
+  bottom: -3rem;
+  width: 14rem;
+  opacity: 0.18;
+  pointer-events: none;
+}
+.value-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #5a63d8;
+}
+@media (min-width: 1024px) {
+  .value {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+  .value-panel {
+    padding: 3.5rem 3rem;
+  }
+}
+
+/* Pàgina de servei: rètol i text · foto amb la «G» · els tres punts amb el cercle de la lletra. */
+.svc-stage {
+  position: relative;
+  display: grid;
+  padding-top: var(--header-h);
+}
+.svc-intro {
+  padding: 2.5rem max(1rem, 4vw) 3rem;
+}
+.svc-tagline {
+  margin-top: 1.5rem;
+  font-weight: 700;
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  line-height: 1.3;
+}
+.svc-photo {
+  position: relative;
+  min-height: 20rem;
+  overflow: hidden;
+  background: var(--svc);
+}
+.svc-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgb(77 124 240 / 0.5), color-mix(in srgb, var(--svc) 62%, transparent));
+}
+.svc-g {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: min(30rem, 78vw);
+  line-height: 0.8;
+  color: transparent;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--svc) 88%, #fff), var(--svc) 55%, color-mix(in srgb, var(--svc) 70%, #4d7cf0));
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0.88;
+  user-select: none;
+}
+.svc-points {
+  display: grid;
+  gap: 2.5rem;
+  padding: 3rem max(1rem, 4vw);
+}
+.svc-point {
+  position: relative;
+  padding-left: 5rem;
+}
+.svc-chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 50%;
+  background: var(--color-night-2);
+  color: var(--svc);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  box-shadow:
+    0 0 0 0.5rem color-mix(in srgb, var(--color-night-2) 55%, transparent),
+    0 10px 24px -10px rgb(38 38 38 / 0.45);
+}
+:root[data-theme="dark"] .svc-chip {
+  color: color-mix(in srgb, var(--svc) 50%, #fff);
+}
+.svc-point h2 {
+  display: grid;
+  gap: 0.2rem;
+}
+.svc-point-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.svc-point-sub {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.svc-point p {
+  margin-top: 0.6rem;
+  color: var(--color-slate);
+}
+@media (min-width: 1024px) {
+  .svc-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr);
+    min-height: min(100svh, 56rem);
+    padding-top: 0;
+  }
+  .svc-intro {
+    align-self: center;
+    padding: calc(var(--header-h) + 2rem) 2.5rem 3rem max(1rem, 4vw);
+    text-align: right;
+  }
+  .svc-intro > img,
+  .svc-intro .svc-bar {
+    margin-left: auto;
+  }
+  .svc-intro .svc-name {
+    align-items: flex-end;
+  }
+  .svc-points {
+    align-content: center;
+    gap: 3.25rem;
+    padding: calc(var(--header-h) + 2rem) max(1rem, 4vw) 3rem 0;
+  }
+  .svc-point {
+    padding-left: 4.5rem;
+    text-align: right;
+  }
+  /* El cercle trepitja el caire de la foto, com a la diapositiva. */
+  .svc-chip {
+    left: -1.9rem;
+  }
+}
+
+/* «Quiénes somos»: la foto amb el rètol vertical, i la història amb els anys gruixuts. */
+.company-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 34rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  box-shadow: var(--card-shadow);
+}
+.company-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(200deg, rgb(77 195 255 / 0.15), rgb(112 48 160 / 0.55));
+}
+.company-side {
+  position: absolute;
+  left: 1rem;
+  bottom: 1.25rem;
+  z-index: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.years {
+  display: grid;
+  gap: 2.75rem 2.5rem;
+}
+.years .year {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 5vw, 4rem);
+  line-height: 1;
+}
+.years h3 {
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-sky-light);
+}
+.years h3 + p {
+  margin-top: 0.6rem;
+}
+@media (min-width: 640px) {
+  .years {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .years {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.advisor-photo {
+  width: min(13rem, 100%);
+  margin-inline: auto;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  padding: 0.35rem;
+  background: var(--tile-gradient);
+}
+.advisor-photo img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
 }

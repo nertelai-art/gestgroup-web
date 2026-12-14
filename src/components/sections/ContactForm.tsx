@@ -1,5 +1,6 @@
 "use client";
 
+import { serviceColors } from "@/lib/service-colors";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
@@ -13,7 +14,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 
 const fieldOrder: ContactField[] = ["name", "company", "email", "phone", "lines", "service", "privacy"];
 const control = "field mt-2 h-[3.25rem] w-full px-4";
-const colors = { gestcost: "#1d74b3", gesthelp: "#6a52e0", gestmentoring: "#b00080", unknown: "#5b6472" } as const;
+const colors = serviceColors;
 
 /** Formulari de contacte: els camps, l'ordre i el missatge de confirmació són els del briefing (9.2). */
 export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {

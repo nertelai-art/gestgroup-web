@@ -4,7 +4,7 @@ import en from "./en";
 import es from "./es";
 import fr from "./fr";
 
-/** El castellà és la referència (literal del briefing); la resta són traduccions nostres. */
+/** El castellà és la referència (surt de la presentació del 14-12-2026); la resta són traduccions nostres. */
 const translations = { ca, fr, en };
 const all = [es, ca, fr, en];
 
@@ -36,19 +36,20 @@ describe("diccionaris", () => {
     expect(dictionary.figures.items.map((i) => i.value)).toEqual(es.figures.items.map((i) => i.value));
   });
 
-  // Regles editorials del briefing v2.1 (docs/briefing-v2.1.md, apartats 1 i 11). Els textos legals són
-  // a src/data/legal.ts i no passen per aquí: són còpia de la seva «Nota legal».
-  const forbidden: [string, RegExp][] = [
-    ["«ahorro» i derivades", /ahorr|estalvi|économ|épargn|\bsav(e|es|ed|ing|ings)\b/i],
-    ["«gratis» i derivades", /grat[uï]|gratis|sin coste|sense cost|sin compromiso|sense comprom|sans frais|sans engagement|\bfree\b|at no cost|no obligation|no commitment/i],
-    ["«telecomunicaciones»", /t[eé]l[eé]com/i],
-    ["«voz, fijo y móvil»", /voz, fijo|veu, fix|voix, fixe|voice, landline/i],
-    ["serveis d'IT general", /puesto de trabajo|lloc de treball|licencia|llic[eè]ncia|cortafuegos|tallafocs|ciberseguridad|ciberseguretat|automatiza|automatitza|poste de travail|licen[cs]e|pare-feu|cybers|automatis|automation|workstation|firewall/i],
-    ["anglicismes", /\b(SLA|RFP|CTO|CIO|reporting|blog|helpdesk|call cent(?:er|re)|online)\b/i],
-  ];
+  it.each(Object.entries(translations))("les xifres del gràfic de suport de %s són les del castellà", (_code, dictionary) => {
+    expect(dictionary.support.chart.map((i) => i.value.replace(/[.,\s\u202f\u00a0]/g, ""))).toEqual(es.support.chart.map((i) => i.value.replace(/\./g, "")));
+  });
 
-  it.each(forbidden)("cap text fa servir %s", (_rule, pattern) => {
-    for (const text of all.flatMap(strings)) expect(text).not.toMatch(pattern);
+  it.each(Object.entries(translations))("les línies de servei de %s tenen el mateix nom, foto i lletres", (_code, dictionary) => {
+    const fixed = (d: typeof es) => Object.values(d.servicePages).map((page) => [page.name, page.word, page.image, page.points.map((point) => point.mark)]);
+    expect(fixed(dictionary)).toEqual(fixed(es));
+  });
+
+  // La presentació del 14-12-2026 anava adreçada a un client concret: el seu nom no pot arribar al web.
+  // Les paraules prohibides del briefing v2.1 («ahorro», «telecomunicaciones», IT general…) ja no valen:
+  // la presentació les fa servir i l'usuari va decidir (14-12-2026) que mana ella.
+  it("cap text anomena el client per a qui era la presentació", () => {
+    for (const text of all.flatMap(strings)) expect(text).not.toMatch(/bianna|tavil/i);
   });
 
   it("cap text porta una fletxa", () => {
