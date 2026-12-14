@@ -65,10 +65,11 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
   barra inclinada de degradat (`.svc-bar`).
 - **«Gestgroup en números» és l'únic tram de color ple** (blanc sobre la foto tenyida, com a la
   diapositiva). La resta és clara: l'11-12-2026 l'usuari no va voler trams foscos dins del tema clar.
-- **Un sol model de targeta: les rajoles (`.tile` dins de `.bento`)**, tenyides del color de la línia, amb un
-  cantó recte, la barra inclinada i una lletra o xifra gegant de contorn; `.tile-solid` és la plena. Rebutjats
-  per l'usuari el 14-12-2026: targeta blanca amb ombra i vora de color («molt d'IA») i el plafó partit per
-  línies fines («sense personalitat»).
+- **Un sol model de targeta: l'escaquer de «Servicios»** (rajoles enganxades, unes de blanques i unes de
+  plenes de degradat). A «Servicios» són `.tiles`/`.tile` i a la resta `.checker`/`.sq` (`.sq-fill` la plena);
+  **`.tile` no es toca ni es reaprofita** (hi ha una prova: en reaprofitar-la es van trencar). Rebutjats per
+  l'usuari el 14-12-2026: targeta blanca amb vora de color («molt d'IA»), plafó partit per línies fines
+  («sense personalitat») i rajoles tenyides amb una lletra gegant de contorn.
 - La portada és una franja de degradat **de banda a banda**, tallada en diagonal, amb el perfil retallat.
   Rebutjats el 14-12-2026: el plafó esglaonat darrere del cap i el plafó arrodonit («una card gran, poc
   integrada»).

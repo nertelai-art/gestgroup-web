@@ -53,9 +53,9 @@ export function AboutView({ locale, t }: { locale: Locale; t: Dictionary }) {
 
       <section aria-label={`${a.vision.title} · ${a.mission.title}`} className="pb-20 md:pb-28">
         <div className="container-x">
-        <ul className="bento md:grid-cols-2">
+        <ul className="checker md:grid-cols-2">
           {[a.vision, a.mission].map((item, i) => (
-            <li key={item.title} className="tile info-card aim-card reveal" style={{ "--i": i } as React.CSSProperties}>
+            <li key={item.title} className={`sq info-card aim-card reveal${i === 0 ? " sq-fill" : ""}`} style={{ "--i": i } as React.CSSProperties}>
               <svg aria-hidden viewBox="0 0 24 24" className="aim-icon" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                 {i === 0 ? (
                   <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Zm9.500-3a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z" />
