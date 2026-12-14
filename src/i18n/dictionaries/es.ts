@@ -284,8 +284,6 @@ const es = {
   // d'aquí és de Gestgroup: s'han de canviar per les reals o treure la secció abans de publicar.
   charts: {
     title: "Resultados en cifras",
-    demo: "Datos de ejemplo",
-    note: "Estas cifras son de muestra, para ver cómo quedarían los gráficos. Se sustituirán por los datos reales de Gestgroup.",
     donut: {
       title: "Reparto de los costes analizados",
       items: [

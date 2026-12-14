@@ -276,8 +276,6 @@ const en: Dictionary = {
   // d'aquí és de Gestgroup: s'han de canviar per les reals o treure la secció abans de publicar.
   charts: {
     title: "Results in figures",
-    demo: "Sample data",
-    note: "These figures are samples, to show how the charts would look. They will be replaced with Gestgroup's real data.",
     donut: {
       title: "Breakdown of the costs analysed",
       items: [

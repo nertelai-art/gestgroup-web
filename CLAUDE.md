@@ -110,11 +110,10 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
 
 ## Pendent
 
-- **«Resultados en cifras» (`Charts`, a la portada) porta DADES D'EXEMPLE** (`t.charts`): l'usuari va demanar
-  veure com quedarien els gràfics (14-12-2026). Ho diu l'etiqueta «Datos de ejemplo» i l'avís de sota. **Abans
-  de publicar a producció** s'han de canviar per xifres reals de Gestgroup (i treure etiqueta i avís) o treure
-  la secció.
-
+- **«Resultados en cifras» (`Charts`, a la portada) porta DADES INVENTADES** (`t.charts`) i **la pàgina no ho
+  diu**: l'usuari va demanar veure com quedarien els gràfics i va fer treure l'etiqueta «Datos de ejemplo»
+  (14-12-2026). **No pot anar a producció així**: abans cal posar-hi xifres reals de Gestgroup o treure la
+  secció. Recorda-ho a l'usuari quan digui de desplegar.
 - **La reserva és una simulació** (`BookingFlow`, `src/lib/booking.ts` amb proves): quatre passos (tema, i se'n
   pot triar més d'un, `toggleTopic`; «No lo sé aún» va sol,
   dia i hora, dades, confirmació) amb hores inventades, i no reserva ni envia res; ho diu l'etiqueta

@@ -276,8 +276,6 @@ const fr: Dictionary = {
   // d'aquí és de Gestgroup: s'han de canviar per les reals o treure la secció abans de publicar.
   charts: {
     title: "Résultats en chiffres",
-    demo: "Données d'exemple",
-    note: "Ces chiffres sont des exemples, pour voir le rendu des graphiques. Ils seront remplacés par les données réelles de Gestgroup.",
     donut: {
       title: "Répartition des coûts analysés",
       items: [

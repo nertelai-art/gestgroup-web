@@ -3178,112 +3178,198 @@ a.sq:hover .svc-bar {
   object-fit: cover;
 }
 
-/* «Resultados en cifras»: els gràfics amb dades d'exemple (anell, barres i línia). */
-.chart-demo {
-  display: inline-block;
-  padding: 0.3rem 0.9rem;
-  border-radius: 999px;
-  border: 1px dashed color-mix(in srgb, #5a63d8 60%, transparent);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-slate);
+/* «Resultados en cifras»: el tauler de gràfics. Tres plafons clars: l'anell (a tota l'alçada, a
+   l'esquerra), la corba i les barres de píndola. */
+.dash {
+  display: grid;
+  gap: 1.25rem;
 }
-.chart {
+.dash-panel {
   display: flex;
   flex-direction: column;
+  padding: 1.75rem 1.5rem;
+  border-radius: 1.5rem;
+  background: var(--band);
 }
-.chart figcaption {
+:root[data-theme="dark"] .dash-panel {
+  background: var(--color-night-2);
+}
+.dash-panel figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 700;
+  color: var(--color-slate);
+}
+.dash-panel figcaption strong {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.15rem;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  line-height: 1;
+  color: var(--color-snow);
 }
-.chart-donut {
-  width: min(13rem, 70%);
-  margin: 2rem auto 0;
+@media (min-width: 1024px) {
+  .dash {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+  .dash-donut {
+    grid-row: span 2;
+  }
+  .dash-panel {
+    padding: 2.25rem;
+  }
 }
-.chart-donut svg {
+
+.donut {
+  position: relative;
+  width: min(17rem, 78%);
+  margin: 2.25rem auto;
+}
+.donut svg {
   display: block;
   transform: rotate(-90deg);
 }
-.chart-donut circle {
+.donut circle {
   fill: none;
-  stroke-width: 16;
+  stroke-width: 13;
+  stroke-linecap: round;
 }
-.chart-legend {
+.donut-track {
+  stroke: color-mix(in srgb, #5a63d8 10%, transparent);
+}
+.donut p {
+  position: absolute;
+  inset: 0;
   display: grid;
-  gap: 0.6rem;
-  margin-top: 2rem;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
 }
-.chart-legend li {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
+.donut p strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.6rem;
+  line-height: 1;
+}
+.donut p span {
+  max-width: 8rem;
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
   color: var(--color-slate);
 }
-.chart-legend li > span {
-  flex: none;
-  width: 0.85rem;
-  height: 0.85rem;
-  border-radius: 0.2rem;
-}
-.chart-legend strong {
-  margin-left: auto;
-  color: var(--color-snow);
-}
-.chart-bars {
+.dash-legend {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  flex: 1;
-  gap: 0.75rem;
-  min-height: 17rem;
-  margin-top: 2rem;
+  gap: 1.1rem;
+  margin-top: auto;
 }
-.chart-bars li {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 0.45rem;
+.dash-legend li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.45rem 1rem;
+  font-size: 0.95rem;
 }
-.chart-bars li > span {
+.dash-legend i {
+  grid-column: 1 / -1;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--c) var(--v), color-mix(in srgb, var(--c) 14%, transparent) var(--v));
+}
+
+.curve {
+  margin-top: 2.5rem;
+  padding-inline: 1rem;
+}
+.curve-plot {
+  position: relative;
+  height: 13rem;
+  background: repeating-linear-gradient(to top, var(--color-line) 0 1px, transparent 1px 25%);
+}
+.curve-plot svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  border-radius: 0.5rem 0.5rem 0 0;
-  background: var(--tile-gradient);
+  height: 100%;
+  overflow: visible;
 }
-.chart-bars strong,
-.chart-line strong {
-  font-size: 0.85rem;
+.curve-dot {
+  position: absolute;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  border: 3px solid #5a63d8;
+  background: var(--band);
+  transform: translate(-50%, -50%);
 }
-.chart-bars small,
-.chart-line small {
+:root[data-theme="dark"] .curve-dot {
+  background: var(--color-night-2);
+}
+.curve-dot b {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
   font-size: 0.8rem;
   color: var(--color-slate);
 }
-.chart-bars li:last-child > span {
-  background: linear-gradient(165deg, #5a63d8, #b00080);
+.curve-dot-last {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 0;
+  background: #b00080;
+  box-shadow: 0 0 0 0.45rem rgb(176 0 128 / 0.2);
 }
-.chart-line {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  margin-top: 2rem;
+.curve-dot-last b {
+  bottom: 1.5rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: #b00080;
+  color: #fff;
 }
-.chart-line svg {
-  flex: 1;
-  width: 100%;
-  min-height: 12rem;
-  border-bottom: 1px solid var(--color-line);
-}
-.chart-line ul {
+.curve-axis {
   display: flex;
   justify-content: space-between;
-  margin-top: 0.75rem;
+  margin: 0.9rem -1rem 0;
+  font-size: 0.8rem;
+  color: var(--color-slate);
 }
-.chart-line li {
+
+.pills {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.pills li {
   display: grid;
   justify-items: center;
+  gap: 0.6rem;
+}
+.pill-track {
+  display: flex;
+  align-items: flex-end;
+  width: min(3rem, 100%);
+  height: 11rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, #5a63d8 10%, transparent);
+}
+.pill-track > span {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding-top: 0.7rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1c86cc, #5a63d8);
+}
+.pill-track b {
+  font-size: 0.85rem;
+  color: #fff;
+}
+.pill-last .pill-track > span {
+  background: linear-gradient(180deg, #7a3fd0, #b00080);
+}
+.pills small {
+  font-size: 0.8rem;
+  color: var(--color-slate);
 }

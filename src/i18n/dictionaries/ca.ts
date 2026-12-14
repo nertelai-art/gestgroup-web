@@ -276,8 +276,6 @@ const ca: Dictionary = {
   // d'aquí és de Gestgroup: s'han de canviar per les reals o treure la secció abans de publicar.
   charts: {
     title: "Resultats en xifres",
-    demo: "Dades d'exemple",
-    note: "Aquestes xifres són de mostra, per veure com quedarien els gràfics. Se substituiran per les dades reals de Gestgroup.",
     donut: {
       title: "Repartiment dels costos analitzats",
       items: [
