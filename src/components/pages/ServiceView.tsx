@@ -58,10 +58,11 @@ export function ServiceView({ id, locale, t }: { id: ServiceId; locale: Locale; 
       </section>
 
       <section aria-label={page.name} className="pb-20 md:pb-28">
-        <ol className="container-x grid gap-6 md:grid-cols-3">
+        <div className="container-x">
+        <ol className="cells md:grid-cols-3">
           {page.points.map((item, i) => (
             <li key={item.title + item.subtitle} className="point-card reveal" style={{ "--i": i } as React.CSSProperties}>
-              <span aria-hidden className="svc-chip">
+              <span aria-hidden className="cell-mark">
                 {item.mark}
               </span>
               <h2>
@@ -72,6 +73,7 @@ export function ServiceView({ id, locale, t }: { id: ServiceId; locale: Locale; 
             </li>
           ))}
         </ol>
+        </div>
       </section>
 
       {page.blocks.map((block, i) => (
@@ -181,7 +183,7 @@ function Block({ block, index, locale, t }: { block: ServiceBlock; index: number
       <section aria-labelledby={titleId} className={`${index % 2 === 0 ? "band " : ""}py-20 md:py-28`}>
         <div className="container-x">
           <SectionTitle id={titleId}>{block.title}</SectionTitle>
-          <ul className={`mt-14 grid gap-6 ${block.items.length === 2 ? "mx-auto max-w-4xl md:grid-cols-2" : "md:grid-cols-3"}`}>
+          <ul className={`cells mt-14 ${block.items.length === 2 ? "mx-auto max-w-4xl md:grid-cols-2" : "md:grid-cols-3"}`}>
             {block.items.map((item, i) => (
               <li key={item.title} className="info-card reveal" style={{ "--i": i } as React.CSSProperties}>
                 <h3>{item.title}</h3>

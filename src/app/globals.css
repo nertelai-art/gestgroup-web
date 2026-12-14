@@ -2372,130 +2372,116 @@
   color: #fff;
 }
 
-/* Portada: el lema a l'esquerra, el perfil retallat sobre el plafó esglaonat i, a sota, les quatre paraules. */
+/* Portada: un plafó arrodonit de degradat amb el lema en blanc, el perfil a la dreta i les quatre paraules al peu. */
 .hero {
-  position: relative;
-  overflow-x: clip;
-  padding: calc(var(--header-h) + 2rem) 0 3rem;
+  padding: calc(var(--header-h) + 1rem) 0 3rem;
 }
-.hero-steps {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 5.5rem;
-  width: 62%;
-  background: var(--blob-gradient);
-  clip-path: polygon(46% 0, 100% 0, 100% 100%, 0 100%, 0 70%, 22% 70%, 22% 36%, 46% 36%);
-  opacity: 0.95;
-}
-.hero-grid {
+.hero-panel {
   position: relative;
   display: grid;
-  align-items: center;
-  gap: 2rem;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  color: #fff;
+  background: var(--tile-gradient);
+  box-shadow: 0 50px 80px -50px rgb(90 99 216 / 0.9);
+}
+.hero-rings {
+  position: absolute;
+  right: -8rem;
+  bottom: -6rem;
+  width: 44rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 3.4rem, rgb(255 255 255 / 0.09) 3.4rem 3.5rem);
+  mask-image: radial-gradient(circle, #000 35%, transparent 70%);
+}
+.hero-copy {
+  position: relative;
+  padding: 2.5rem 1.5rem 0;
+}
+.hero-copy .eyebrow {
+  color: rgb(255 255 255 / 0.85);
 }
 .hero-title {
+  margin-top: 1rem;
   font-family: var(--font-title);
   font-weight: 700;
-  font-size: clamp(2.7rem, 6.4vw, 5.6rem);
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
   line-height: 1.02;
   letter-spacing: -0.02em;
   text-wrap: balance;
-  padding-bottom: 0.08em;
-}
-.hero-copy .eyebrow + .hero-title {
-  margin-top: 1rem;
 }
 .hero-lead {
   margin-top: 1.5rem;
-  max-width: 34rem;
+  max-width: 32rem;
   font-size: clamp(1.05rem, 1.5vw, 1.25rem);
-  color: var(--color-slate);
+  color: rgb(255 255 255 / 0.92);
+}
+.hero-secondary {
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.55);
+}
+.hero-secondary:hover {
+  background: rgb(255 255 255 / 0.14);
 }
 .hero-figure {
+  position: relative;
   justify-self: center;
-  width: min(30rem, 78%);
+  align-self: end;
+  width: min(24rem, 78%);
+  margin-top: 2rem;
 }
 .hero-figure img {
+  display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 30px 40px rgb(38 38 38 / 0.35));
 }
 .hero-strip {
+  position: relative;
   display: grid;
-  margin-top: 2.5rem;
-  border-radius: 0.75rem;
-  background: var(--color-night-2);
-  box-shadow: var(--card-shadow);
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+  background: rgb(20 24 70 / 0.28);
 }
 .hero-strip li {
   display: grid;
-  gap: 0.2rem;
-  padding: 1.4rem 1.5rem;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 1.25rem 1.5rem;
 }
 .hero-strip li + li {
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid rgb(255 255 255 / 0.16);
 }
 .hero-strip strong {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
 }
-.hero-strip li > span:last-child {
-  color: var(--color-slate);
-  font-size: 0.95rem;
-}
-.hero-strip-num {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  color: var(--color-sky-light);
-}
-:root[data-theme="dark"] .hero-strip {
-  background: var(--color-night-3);
-}
-@media (min-width: 640px) {
-  .hero-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .hero-strip li:nth-child(2) {
-    border-top: 0;
-  }
-  .hero-strip li:nth-child(even) {
-    border-left: 1px solid var(--color-line);
-  }
-}
-@media (max-width: 1023px) {
-  .hero-steps {
-    top: auto;
-    bottom: 22rem;
-    width: 100%;
-    height: 24rem;
-    clip-path: polygon(40% 0, 100% 0, 100% 100%, 0 100%, 0 60%, 20% 60%, 20% 30%, 40% 30%);
-  }
+.hero-strip span {
+  font-size: 0.92rem;
+  color: rgb(255 255 255 / 0.85);
 }
 @media (min-width: 1024px) {
-  .hero {
-    padding-top: calc(var(--header-h) + 1rem);
+  .hero-panel {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   }
-  .hero-grid {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    min-height: min(calc(100svh - 13rem), 40rem);
+  .hero-copy {
+    align-self: center;
+    padding: 4.5rem 0 4rem 4rem;
   }
   .hero-figure {
-    align-self: end;
-    width: min(34rem, 100%);
+    width: min(30rem, 92%);
+    margin-top: 2.5rem;
   }
   .hero-strip {
+    grid-column: 1 / -1;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: 0;
   }
   .hero-strip li {
-    border-top: 0 !important;
+    padding: 1.5rem 2rem;
   }
   .hero-strip li + li {
-    border-left: 1px solid var(--color-line);
+    border-top: 0;
+    border-left: 1px solid rgb(255 255 255 / 0.16);
   }
 }
 
@@ -2622,17 +2608,10 @@
   gap: 1.1rem;
   height: 100%;
   padding: 2rem 1.75rem;
-  border-radius: 0.5rem;
-  background: var(--band-2);
-  box-shadow: var(--card-shadow);
-  border-bottom: 4px solid var(--svc);
-  transition:
-    transform 0.4s var(--ease-out-expo),
-    box-shadow 0.4s var(--ease-out-expo);
+  transition: background-color 0.3s;
 }
 .line-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 30px 50px -28px color-mix(in srgb, var(--svc) 70%, transparent);
+  background: color-mix(in srgb, var(--svc) 7%, var(--color-night-2));
 }
 .line-tagline {
   flex: 1;
@@ -2886,26 +2865,39 @@
   }
 }
 
-/* Targetes: els tres punts d'una línia i les targetes d'informació. */
+/* Les caselles: l'únic model de targeta del web. Un sol plafó amb vora fina, partit per línies fines
+   (el `gap` d'1 px deixa veure el fons del plafó); sense ombres ni vores de color, que l'usuari va trobar
+   «molt d'IA» (14-12-2026). Hi van els punts d'una línia, les targetes d'informació i «Nuestras líneas». */
+.cells {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: var(--color-line);
+}
+.cells > li {
+  background: var(--color-night-2);
+}
 .point-card,
 .info-card {
-  position: relative;
-  padding: 2rem 1.75rem;
-  border-radius: 0.75rem;
-  background: var(--band-2);
-  box-shadow: var(--card-shadow);
+  padding: 2.25rem 2rem;
 }
-.point-card {
-  border-top: 4px solid var(--svc);
+.cell-mark {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--svc);
 }
-.point-card .svc-chip {
-  background: color-mix(in srgb, var(--svc) 12%, var(--color-night-2));
-  box-shadow: none;
+:root[data-theme="dark"] .cell-mark {
+  color: color-mix(in srgb, var(--svc) 55%, #fff);
 }
 .point-card h2 {
   display: grid;
   gap: 0.2rem;
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
 }
 .point-title {
   font-family: var(--font-display);
@@ -2929,14 +2921,6 @@
   font-weight: 800;
   font-size: 1.3rem;
   line-height: 1.15;
-}
-.info-card {
-  border-left: 4px solid var(--svc, #5a63d8);
-}
-:root[data-theme="dark"] .point-card,
-:root[data-theme="dark"] .info-card,
-:root[data-theme="dark"] .line-card {
-  background: var(--color-night-2);
 }
 .aim-icon {
   width: 2.5rem;

@@ -52,7 +52,8 @@ export function AboutView({ locale, t }: { locale: Locale; t: Dictionary }) {
       </section>
 
       <section aria-label={`${a.vision.title} · ${a.mission.title}`} className="pb-20 md:pb-28">
-        <ul className="container-x grid gap-6 md:grid-cols-2">
+        <div className="container-x">
+        <ul className="cells md:grid-cols-2">
           {[a.vision, a.mission].map((item, i) => (
             <li key={item.title} className="info-card aim-card reveal" style={{ "--i": i } as React.CSSProperties}>
               <svg aria-hidden viewBox="0 0 24 24" className="aim-icon" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -67,6 +68,7 @@ export function AboutView({ locale, t }: { locale: Locale; t: Dictionary }) {
             </li>
           ))}
         </ul>
+        </div>
       </section>
 
       <section aria-labelledby="qui-historia" className="band py-20 md:py-28">

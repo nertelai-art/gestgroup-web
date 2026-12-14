@@ -16,7 +16,7 @@ export function Lines({ locale, t, except, headingId = "lineas-title" }: { local
     <section aria-labelledby={headingId} className="band relative overflow-x-clip py-20 md:py-28">
       <div className="container-x">
         <SectionTitle id={headingId}>{t.lines.title}</SectionTitle>
-        <ul className={`mt-14 grid gap-6 sm:grid-cols-2 ${ids.length === 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
+        <ul className={`cells mt-14 ${ids.length === 4 ? "sm:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"}`}>
           {ids.map((id, i) => {
             const page = t.servicePages[id];
             return (

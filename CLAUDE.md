@@ -65,6 +65,11 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
   barra inclinada de degradat (`.svc-bar`).
 - **«Gestgroup en números» és l'únic tram de color ple** (blanc sobre la foto tenyida, com a la
   diapositiva). La resta és clara: l'11-12-2026 l'usuari no va voler trams foscos dins del tema clar.
+- **Un sol model de targeta: les caselles (`.cells`)**, un plafó de vora fina partit per línies fines. Res de
+  targetes amb ombra i una línia de color a dalt, a baix o al costat: l'usuari les va trobar «molt d'IA»
+  (14-12-2026).
+- La portada és un plafó arrodonit de degradat amb el lema en blanc i el perfil retallat; el plafó
+  esglaonat darrere del cap no va agradar (14-12-2026).
 - Res de xips de xifres flotants ni del logotip girant: l'usuari els va trobar «molt d'IA» (23-10-2026).
 - Les animacions són entrades discretes (`.reveal`, `RevealObserver`) i el ventall del suport, que s'obre
   en entrar; totes respecten `prefers-reduced-motion`. Les escenes fixes d'abans (anatomia, esfera dels
