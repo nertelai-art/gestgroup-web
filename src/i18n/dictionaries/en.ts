@@ -272,6 +272,43 @@ const en: Dictionary = {
       { title: "Resolution time", text: "Average resolution time for clients: 30 minutes." },
     ],
   },
+  // Gràfics amb DADES D'EXEMPLE (l'usuari els va demanar el 14-12-2026 per veure com quedarien). Cap xifra
+  // d'aquí és de Gestgroup: s'han de canviar per les reals o treure la secció abans de publicar.
+  charts: {
+    title: "Results in figures",
+    demo: "Sample data",
+    note: "These figures are samples, to show how the charts would look. They will be replaced with Gestgroup's real data.",
+    donut: {
+      title: "Breakdown of the costs analysed",
+      items: [
+        { label: "Communications", value: 45 },
+        { label: "IT equipment", value: 30 },
+        { label: "Software", value: 25 },
+      ],
+    },
+    bars: {
+      title: "Average saving per year",
+      items: [
+        { label: "2021", value: 21 },
+        { label: "2022", value: 24 },
+        { label: "2023", value: 27 },
+        { label: "2024", value: 29 },
+        { label: "2025", value: 31 },
+        { label: "2026", value: 33 },
+      ],
+    },
+    line: {
+      title: "Active clients",
+      items: [
+        { label: "2021", value: 48 },
+        { label: "2022", value: 61 },
+        { label: "2023", value: 72 },
+        { label: "2024", value: 84 },
+        { label: "2025", value: 95 },
+        { label: "2026", value: 104 },
+      ],
+    },
+  },
   clients: {
     title: "Some of our clients",
   },

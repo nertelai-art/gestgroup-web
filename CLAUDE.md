@@ -110,6 +110,11 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
 
 ## Pendent
 
+- **«Resultados en cifras» (`Charts`, a la portada) porta DADES D'EXEMPLE** (`t.charts`): l'usuari va demanar
+  veure com quedarien els gràfics (14-12-2026). Ho diu l'etiqueta «Datos de ejemplo» i l'avís de sota. **Abans
+  de publicar a producció** s'han de canviar per xifres reals de Gestgroup (i treure etiqueta i avís) o treure
+  la secció.
+
 - **La reserva és una simulació** (`BookingFlow`, `src/lib/booking.ts` amb proves): quatre passos (tema, i se'n
   pot triar més d'un, `toggleTopic`; «No lo sé aún» va sol,
   dia i hora, dades, confirmació) amb hores inventades, i no reserva ni envia res; ho diu l'etiqueta

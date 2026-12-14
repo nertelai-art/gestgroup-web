@@ -280,6 +280,43 @@ const es = {
       { title: "Tiempo de Resolución", text: "Tiempos de resolución medio en los clientes 30 minutos." },
     ],
   },
+  // Gràfics amb DADES D'EXEMPLE (l'usuari els va demanar el 14-12-2026 per veure com quedarien). Cap xifra
+  // d'aquí és de Gestgroup: s'han de canviar per les reals o treure la secció abans de publicar.
+  charts: {
+    title: "Resultados en cifras",
+    demo: "Datos de ejemplo",
+    note: "Estas cifras son de muestra, para ver cómo quedarían los gráficos. Se sustituirán por los datos reales de Gestgroup.",
+    donut: {
+      title: "Reparto de los costes analizados",
+      items: [
+        { label: "Comunicaciones", value: 45 },
+        { label: "Material informático", value: 30 },
+        { label: "Programas informáticos", value: 25 },
+      ],
+    },
+    bars: {
+      title: "Ahorro medio por año",
+      items: [
+        { label: "2021", value: 21 },
+        { label: "2022", value: 24 },
+        { label: "2023", value: 27 },
+        { label: "2024", value: 29 },
+        { label: "2025", value: 31 },
+        { label: "2026", value: 33 },
+      ],
+    },
+    line: {
+      title: "Clientes activos",
+      items: [
+        { label: "2021", value: 48 },
+        { label: "2022", value: 61 },
+        { label: "2023", value: 72 },
+        { label: "2024", value: 84 },
+        { label: "2025", value: 95 },
+        { label: "2026", value: 104 },
+      ],
+    },
+  },
   clients: {
     title: "Algunos de nuestros clientes",
   },

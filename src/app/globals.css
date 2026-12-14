@@ -3177,3 +3177,113 @@ a.sq:hover .svc-bar {
   border-radius: 50%;
   object-fit: cover;
 }
+
+/* «Resultados en cifras»: els gràfics amb dades d'exemple (anell, barres i línia). */
+.chart-demo {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border: 1px dashed color-mix(in srgb, #5a63d8 60%, transparent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-slate);
+}
+.chart {
+  display: flex;
+  flex-direction: column;
+}
+.chart figcaption {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.chart-donut {
+  width: min(13rem, 70%);
+  margin: 2rem auto 0;
+}
+.chart-donut svg {
+  display: block;
+  transform: rotate(-90deg);
+}
+.chart-donut circle {
+  fill: none;
+  stroke-width: 16;
+}
+.chart-legend {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+.chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--color-slate);
+}
+.chart-legend li > span {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 0.2rem;
+}
+.chart-legend strong {
+  margin-left: auto;
+  color: var(--color-snow);
+}
+.chart-bars {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  flex: 1;
+  gap: 0.75rem;
+  min-height: 17rem;
+  margin-top: 2rem;
+}
+.chart-bars li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.45rem;
+}
+.chart-bars li > span {
+  width: 100%;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: var(--tile-gradient);
+}
+.chart-bars strong,
+.chart-line strong {
+  font-size: 0.85rem;
+}
+.chart-bars small,
+.chart-line small {
+  font-size: 0.8rem;
+  color: var(--color-slate);
+}
+.chart-bars li:last-child > span {
+  background: linear-gradient(165deg, #5a63d8, #b00080);
+}
+.chart-line {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 2rem;
+}
+.chart-line svg {
+  flex: 1;
+  width: 100%;
+  min-height: 12rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.chart-line ul {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+}
+.chart-line li {
+  display: grid;
+  justify-items: center;
+}
