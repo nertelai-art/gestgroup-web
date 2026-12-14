@@ -3336,7 +3336,6 @@ a.sq:hover .svc-bar {
 .donut circle {
   fill: none;
   stroke-width: 14;
-  stroke-linecap: round;
 }
 .donut-track {
   stroke: color-mix(in srgb, #5a63d8 10%, transparent);

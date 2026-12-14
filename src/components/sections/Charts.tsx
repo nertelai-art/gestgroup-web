@@ -10,7 +10,8 @@ const series = ["#1c86cc", "#5a63d8", "#b00080"];
  * dibuixen en entrar a la pantalla (`.reveal` → `data-shown`; sense moviment, es veuen acabats).
  *  - La corba dels clients, sobre el degradat de la marca: es traça d'esquerra a dreta, els punts hi
  *    apareixen un per un, l'últim batega, i el titular compta fins a la xifra amb el creixement al costat.
- *  - L'anell del repartiment: els trams s'omplen un darrere l'altre.
+ *  - L'anell del repartiment: els trams s'omplen un darrere l'altre. Van amb els caps rectes i una
+ *    escletxa entre ells: amb caps rodons cada tram s'allargava i semblava més gran del que és.
  *  - Les barres de l'estalvi per any: pugen esglaonades.
  *
  * **Les dades de `t.charts` són inventades**: l'usuari va demanar veure com quedarien els gràfics i que no
@@ -100,8 +101,8 @@ export function Charts({ t }: { t: Dictionary }) {
                       pathLength="100"
                       className="donut-seg"
                       stroke={series[i % series.length]}
-                      strokeDashoffset={-(starts[i] ?? 0) - 1.5}
-                      style={{ "--len": item.value - 3, "--n": i } as React.CSSProperties}
+                      strokeDashoffset={-(starts[i] ?? 0) - 0.6}
+                      style={{ "--len": item.value - 1.2, "--n": i } as React.CSSProperties}
                     />
                   ))}
                 </svg>
