@@ -59,12 +59,13 @@ export function ServiceView({ id, locale, t }: { id: ServiceId; locale: Locale; 
 
       <section aria-label={page.name} className="pb-20 md:pb-28">
         <div className="container-x">
-        <ol className="cells md:grid-cols-3">
+        <ol className="bento md:grid-cols-3">
           {page.points.map((item, i) => (
-            <li key={item.title + item.subtitle} className="point-card reveal" style={{ "--i": i } as React.CSSProperties}>
-              <span aria-hidden className="cell-mark">
+            <li key={item.title + item.subtitle} className={`tile point-card reveal${i === 0 ? " tile-solid" : ""}`} style={{ "--i": i } as React.CSSProperties}>
+              <span aria-hidden className="tile-mark">
                 {item.mark}
               </span>
+              <span aria-hidden className="svc-bar" />
               <h2>
                 <span className="point-title">{item.title}</span>
                 <span className="point-sub">{item.subtitle}</span>
@@ -183,9 +184,13 @@ function Block({ block, index, locale, t }: { block: ServiceBlock; index: number
       <section aria-labelledby={titleId} className={`${index % 2 === 0 ? "band " : ""}py-20 md:py-28`}>
         <div className="container-x">
           <SectionTitle id={titleId}>{block.title}</SectionTitle>
-          <ul className={`cells mt-14 ${block.items.length === 2 ? "mx-auto max-w-4xl md:grid-cols-2" : "md:grid-cols-3"}`}>
+          <ul className={`bento mt-14 ${block.items.length === 2 ? "mx-auto max-w-4xl md:grid-cols-2" : "md:grid-cols-3"}`}>
             {block.items.map((item, i) => (
-              <li key={item.title} className="info-card reveal" style={{ "--i": i } as React.CSSProperties}>
+              <li key={item.title} className="tile info-card reveal" style={{ "--i": i } as React.CSSProperties}>
+                <span aria-hidden className="tile-mark">
+                  0{i + 1}
+                </span>
+                <span aria-hidden className="svc-bar" />
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </li>

@@ -16,12 +16,15 @@ export function Lines({ locale, t, except, headingId = "lineas-title" }: { local
     <section aria-labelledby={headingId} className="band relative overflow-x-clip py-20 md:py-28">
       <div className="container-x">
         <SectionTitle id={headingId}>{t.lines.title}</SectionTitle>
-        <ul className={`cells mt-14 ${ids.length === 4 ? "sm:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"}`}>
+        <ul className={`bento mt-14 ${ids.length === 4 ? "sm:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"}`}>
           {ids.map((id, i) => {
             const page = t.servicePages[id];
             return (
               <li key={id} className="reveal" style={{ "--i": i } as React.CSSProperties}>
-                <Link href={routes.service(locale, id)} className="line-card" style={{ "--svc": serviceColors[id] } as React.CSSProperties}>
+                <Link href={routes.service(locale, id)} className="tile line-card" style={{ "--svc": serviceColors[id] } as React.CSSProperties}>
+                  <span aria-hidden className="tile-mark">
+                    {page.word.charAt(0)}
+                  </span>
                   <h3 className="svc-name">
                     <span>Gest</span>
                     <span className="svc-word">{page.word}</span>

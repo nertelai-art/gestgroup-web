@@ -2372,32 +2372,33 @@
   color: #fff;
 }
 
-/* Portada: un plafó arrodonit de degradat amb el lema en blanc, el perfil a la dreta i les quatre paraules al peu. */
+/* Portada: franja de degradat de banda a banda, tallada en diagonal per baix; a sota, les quatre paraules. */
 .hero {
-  padding: calc(var(--header-h) + 1rem) 0 3rem;
+  padding-top: var(--header-h);
 }
-.hero-panel {
+.hero-band {
   position: relative;
-  display: grid;
   overflow: hidden;
-  border-radius: 1.75rem;
   color: #fff;
   background: var(--tile-gradient);
-  box-shadow: 0 50px 80px -50px rgb(90 99 216 / 0.9);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 7vw));
 }
 .hero-rings {
   position: absolute;
-  right: -8rem;
-  bottom: -6rem;
-  width: 44rem;
+  right: -10rem;
+  bottom: -14rem;
+  width: 62rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: repeating-radial-gradient(circle, transparent 0 3.4rem, rgb(255 255 255 / 0.09) 3.4rem 3.5rem);
-  mask-image: radial-gradient(circle, #000 35%, transparent 70%);
+  background: repeating-radial-gradient(circle, transparent 0 4.4rem, rgb(255 255 255 / 0.1) 4.4rem 4.5rem);
+  mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+}
+.hero-grid {
+  position: relative;
+  display: grid;
 }
 .hero-copy {
-  position: relative;
-  padding: 2.5rem 1.5rem 0;
+  padding: 3.5rem 0 1rem;
 }
 .hero-copy .eyebrow {
   color: rgb(255 255 255 / 0.85);
@@ -2406,15 +2407,15 @@
   margin-top: 1rem;
   font-family: var(--font-title);
   font-weight: 700;
-  font-size: clamp(2.6rem, 6vw, 5.2rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.8rem, 6.6vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 .hero-lead {
   margin-top: 1.5rem;
   max-width: 32rem;
-  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
   color: rgb(255 255 255 / 0.92);
 }
 .hero-secondary {
@@ -2425,11 +2426,10 @@
   background: rgb(255 255 255 / 0.14);
 }
 .hero-figure {
-  position: relative;
   justify-self: center;
   align-self: end;
-  width: min(24rem, 78%);
-  margin-top: 2rem;
+  width: min(24rem, 80%);
+  margin-top: 1.5rem;
 }
 .hero-figure img {
   display: block;
@@ -2437,51 +2437,50 @@
   height: auto;
 }
 .hero-strip {
-  position: relative;
   display: grid;
-  border-top: 1px solid rgb(255 255 255 / 0.22);
-  background: rgb(20 24 70 / 0.28);
+  gap: 2rem;
+  padding: 2.5rem 0 1rem;
 }
 .hero-strip li {
   display: grid;
   align-content: start;
-  gap: 0.25rem;
-  padding: 1.25rem 1.5rem;
+  gap: 0.35rem;
 }
-.hero-strip li + li {
-  border-top: 1px solid rgb(255 255 255 / 0.16);
+.hero-strip .svc-bar {
+  --svc: #7030a0;
+  margin-bottom: 0.6rem;
 }
 .hero-strip strong {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.1rem;
+  font-size: 1.35rem;
 }
-.hero-strip span {
-  font-size: 0.92rem;
-  color: rgb(255 255 255 / 0.85);
+.hero-strip li > span:last-child {
+  color: var(--color-slate);
+}
+@media (min-width: 640px) {
+  .hero-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (min-width: 1024px) {
-  .hero-panel {
+  .hero-grid {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    min-height: min(calc(100svh - var(--header-h) - 9rem), 42rem);
   }
   .hero-copy {
     align-self: center;
-    padding: 4.5rem 0 4rem 4rem;
+    padding: 4rem 0 9rem;
   }
   .hero-figure {
-    width: min(30rem, 92%);
-    margin-top: 2.5rem;
+    justify-self: end;
+    width: min(36rem, 100%);
+    margin-top: 3rem;
   }
   .hero-strip {
-    grid-column: 1 / -1;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .hero-strip li {
-    padding: 1.5rem 2rem;
-  }
-  .hero-strip li + li {
-    border-top: 0;
-    border-left: 1px solid rgb(255 255 255 / 0.16);
+    gap: 2.5rem;
+    padding-top: 1.5rem;
   }
 }
 
@@ -2607,11 +2606,6 @@
   flex-direction: column;
   gap: 1.1rem;
   height: 100%;
-  padding: 2rem 1.75rem;
-  transition: background-color 0.3s;
-}
-.line-card:hover {
-  background: color-mix(in srgb, var(--svc) 7%, var(--color-night-2));
 }
 .line-tagline {
   flex: 1;
@@ -2629,6 +2623,9 @@
 }
 :root[data-theme="dark"] .line-link {
   color: color-mix(in srgb, var(--svc) 50%, #fff);
+}
+.tile.line-card:hover .line-link {
+  color: #fff;
 }
 
 /* «Gestgroup en números»: blanc sobre la foto tenyida de blau i violeta. */
@@ -2865,44 +2862,75 @@
   }
 }
 
-/* Les caselles: l'únic model de targeta del web. Un sol plafó amb vora fina, partit per línies fines
-   (el `gap` d'1 px deixa veure el fons del plafó); sense ombres ni vores de color, que l'usuari va trobar
-   «molt d'IA» (14-12-2026). Hi van els punts d'una línia, les targetes d'informació i «Nuestras líneas». */
-.cells {
+/* Les rajoles: l'únic model de targeta del web. Cada una va tenyida del color de la seva línia (`--svc`),
+   amb un cantó recte, la barra inclinada dels rètols i una lletra o xifra gegant de contorn que surt per
+   dalt a la dreta. `.tile-solid` és la rajola plena; les que són enllaç s'omplen en passar-hi per sobre.
+   Models que l'usuari va rebutjar (14-12-2026): targeta blanca amb ombra i vora de color («molt d'IA») i
+   el plafó partit per línies fines («sense personalitat»). */
+.bento {
   display: grid;
-  gap: 1px;
+  gap: 1.25rem;
+}
+.tile {
+  --svc-ink: var(--svc, #5a63d8);
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  border: 1px solid var(--color-line);
-  border-radius: 1.25rem;
-  background: var(--color-line);
+  height: 100%;
+  padding: 2.5rem 2rem 2.25rem;
+  border-radius: 2rem 2rem 0.4rem 2rem;
+  background: color-mix(in srgb, var(--svc-ink) 9%, var(--color-night-2));
+  transition:
+    background-color 0.35s,
+    color 0.35s;
 }
-.cells > li {
-  background: var(--color-night-2);
-}
-.point-card,
-.info-card {
-  padding: 2.25rem 2rem;
-}
-.cell-mark {
-  display: block;
+.tile-mark {
+  position: absolute;
+  z-index: -1;
+  top: -1.6rem;
+  right: -0.4rem;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 3.5rem;
+  font-weight: 900;
+  font-size: 10rem;
   line-height: 1;
-  color: var(--svc);
+  color: transparent;
+  -webkit-text-stroke: 2px color-mix(in srgb, var(--svc-ink) 30%, transparent);
+  user-select: none;
+  transition: -webkit-text-stroke-color 0.35s;
 }
-:root[data-theme="dark"] .cell-mark {
-  color: color-mix(in srgb, var(--svc) 55%, #fff);
+.tile .svc-bar {
+  --svc: var(--svc-ink);
+}
+.tile-solid,
+a.tile:hover {
+  color: #fff;
+  background: linear-gradient(150deg, var(--svc-ink), color-mix(in srgb, var(--svc-ink) 62%, #1a2466));
+}
+.tile-solid .tile-mark,
+a.tile:hover .tile-mark {
+  -webkit-text-stroke-color: rgb(255 255 255 / 0.4);
+}
+.tile-solid p,
+a.tile:hover p,
+a.tile:hover .svc-word {
+  color: #fff;
+}
+.tile-solid .svc-bar,
+a.tile:hover .svc-bar {
+  background: #fff;
 }
 .point-card h2 {
   display: grid;
   gap: 0.2rem;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
+}
+.point-card .svc-bar {
+  margin-top: 4.5rem;
 }
 .point-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   line-height: 1.1;
   text-transform: uppercase;
 }
@@ -2915,12 +2943,19 @@
   margin-top: 0.75rem;
   color: var(--color-slate);
 }
+.tile-solid.point-card p {
+  color: rgb(255 255 255 / 0.92);
+}
 .info-card h3,
 .info-card h2 {
+  margin-top: 1.1rem;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   line-height: 1.15;
+}
+.info-card .svc-bar {
+  margin-top: 2.5rem;
 }
 .aim-icon {
   width: 2.5rem;
