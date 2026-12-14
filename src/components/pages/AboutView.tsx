@@ -13,7 +13,7 @@ const portraits = ["/images/equipo-albert.webp", "/images/equipo-cristian.webp"]
 
 /**
  * «Quiénes somos», amb les diapositives de la presentació del 14-12-2026: «Compañía» (la foto amb el
- * rètol vertical i els quatre paràgrafs), «Historia de la compañía» (els anys en negreta gruixuda), les
+ * rètol vertical i els quatre paràgrafs), la visió i la missió (del PowerPoint original), «Historia de la compañía» (els anys en negreta gruixuda), les
  * xifres i «Asesores especializados», amb els dos retrats. Els seus mòbils i correus personals no es
  * publiquen: el botó porta al contacte. L'entrevista del pòdcast és proposta nostra.
  */
@@ -26,6 +26,7 @@ export function AboutView({ locale, t }: { locale: Locale; t: Dictionary }) {
           <SectionTitle id="qui-title" as="h1">
             {a.title}
           </SectionTitle>
+          <p className="reveal mx-auto mt-6 max-w-3xl text-center text-lg text-slate md:text-xl">{a.growing.text}</p>
           <div className="mt-14 grid items-center gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
             <div className="company-photo reveal">
               <Image src="/images/compania.webp" alt={a.photoAlt} fill priority sizes="(min-width: 1024px) 34vw, 90vw" className="object-cover" />
@@ -48,6 +49,24 @@ export function AboutView({ locale, t }: { locale: Locale; t: Dictionary }) {
             </div>
           </div>
         </div>
+      </section>
+
+      <section aria-label={`${a.vision.title} · ${a.mission.title}`} className="pb-20 md:pb-28">
+        <ul className="container-x grid gap-6 md:grid-cols-2">
+          {[a.vision, a.mission].map((item, i) => (
+            <li key={item.title} className="info-card aim-card reveal" style={{ "--i": i } as React.CSSProperties}>
+              <svg aria-hidden viewBox="0 0 24 24" className="aim-icon" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                {i === 0 ? (
+                  <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Zm9.500-3a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z" />
+                ) : (
+                  <path d="M12 3.500a8.500 8.500 0 1 0 8.500 8.500M12 7.500a4.500 4.500 0 1 0 4.500 4.500M12 12l8-8m-3 0h3v3" />
+                )}
+              </svg>
+              <h2>{item.title}</h2>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="qui-historia" className="band py-20 md:py-28">

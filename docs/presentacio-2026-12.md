@@ -63,3 +63,29 @@ La diapositiva 14 (el «gràcies» en cinc idiomes) no té pàgina.
 6. Logos que surten a la presentació i no tenim: Andbank, Bluespace i S&B.
 7. Les traduccions (català, francès i anglès són nostres) i les preguntes del diagnòstic.
 8. Els càrrecs de l'Albert i en Cristian.
+
+## Segona volta (14-12-2026, tarda): el PowerPoint de 64 diapositives
+
+L'usuari va trobar la portada pobra, les capçaleres de servei lletges i les pàgines poc explícites, i va
+preguntar pels treballadors i els gràfics del PowerPoint. Es van exportar les 64 diapositives a imatge i
+es van mirar una per una:
+
+- **Són de Gestgroup** (una versió anterior de la presentació): 1–16, 24, 56 i 57. D'aquí surten els
+  blocs nous: «¿Qué podemos hacer por vosotros?» (5 passos), «¿En qué consiste el análisis gratuito?»,
+  «Qué analizamos», «Frente al operador» (només Agnósticos i Sin comisiones; els altres dos tenen lorem
+  ipsum), Management / Lean / Kaizen, «Creciendo juntos», Visión i Misión.
+- **La resta és la plantilla comprada sense omplir**: lorem ipsum (llatí) i anglès, un equip fals amb
+  «INSERT IMAGE», gràfics amb dades de mostra, maquetes i una taula de preus. **No hi ha cap dada real de
+  treballadors** més enllà dels dos assessors i dels «26 empleados». Dels gràfics només se n'aprofita la
+  forma, amb xifres reals (l'anell del 33 %, el ventall del suport).
+- No s'han publicat: la cita de Larry Ellison, les dates antigues de la cronologia (2010…), les xifres
+  antigues de «Nuestros logros», Gest 3.0, GestInnova i GestPro (ja no són línies) ni els mesos de la
+  «Price list».
+
+Canvis d'aspecte: fora l'ona sota els titulars; portada amb el perfil retallat (`portada-perfil.webp`)
+sobre el plafó esglaonat i la franja de les quatre paraules; pàgina de servei amb la foto emmarcada dins
+d'un disc del color de la línia (les fotos fan uns 300 px i a tota alçada es veien pixelades), els tres
+punts en targetes i els blocs (`ServiceBlock` a `src/i18n/types.ts`).
+
+**Pendent de confirmar amb Gestgroup:** que l'anàlisi gratuïta (6 hores del client, informe en 1 mes)
+continua vigent, i que la visió i la missió del PowerPoint antic són les actuals.

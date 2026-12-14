@@ -42,6 +42,50 @@ const servicePages: Record<ServiceId, ServicePage> = {
         text: "Mejoramos su rendimiento económico en tiempo y dinero. 33 % de ahorro de media de todo el departamento.",
       },
     ],
+    // Del PowerPoint original (diapositives 14, 15, 24 i 57). «Qué analizamos» és un títol nostre: la
+    // diapositiva es diu «Price list» (resta de la plantilla) i no hi posem els mesos, que no s'entenen.
+    blocks: [
+      {
+        kind: "steps",
+        title: "¿Qué podemos hacer por vosotros?",
+        figure: { value: 33, suffix: " %", label: "Ahorro medio" },
+        items: [
+          { title: "Análisis", text: "Identificamos áreas de mejora y ofrecemos recomendaciones estratégicas." },
+          { title: "Ahorro", text: "Reducimos costes y mejoramos la rentabilidad con soluciones adaptadas." },
+          { title: "Gestión", text: "Simplificamos operaciones para alcanzar objetivos de manera efectiva." },
+          { title: "Negociación de contratos", text: "Maximizamos el valor en tus contratos con expertos en negociación." },
+          { title: "Soporte al usuario", text: "Resolvemos tus problemas tecnológicos de forma rápida y eficiente." },
+        ],
+      },
+      {
+        kind: "audit",
+        title: "¿En qué consiste el análisis gratuito?",
+        heading: "Análisis gratuito de estudio de optimización de costes",
+        paragraphs: [
+          "Desde Gestgroup queremos comprometernos a realizar una auditoría de costes totalmente gratuita.",
+          "Analizamos y optimizamos los costes del departamento de informática para reducir costes y ganar en inversión.",
+        ],
+        facts: ["El tiempo de dedicación aproximado serán 6 horas por parte del cliente.", "El tiempo de entrega del informe es de 1 mes."],
+        phases: ["Recopilación de datos", "Análisis de la información", "Creación del informe", "Interpretación de resultados", "Consideraciones éticas"],
+      },
+      {
+        kind: "cards",
+        title: "Qué analizamos",
+        items: [
+          { title: "Comunicaciones", text: "Móvil, fijo y datos." },
+          { title: "Material informático", text: "Compra de equipos informáticos, de elementos de red y de otros elementos informáticos." },
+          { title: "Programas informáticos", text: "Gasto en desarrollo de programas y en análisis de mejoras en programas informáticos." },
+        ],
+      },
+      {
+        kind: "cards",
+        title: "Frente al operador",
+        items: [
+          { title: "Agnósticos", text: "Somos agnósticos y negociamos siempre a favor de los intereses de nuestro cliente y no del operador." },
+          { title: "Sin comisiones", text: "Nuestro valor está en el ahorro y la gestión siempre a favor de los intereses de nuestro cliente, no tenemos comisiones de ningún operador." },
+        ],
+      },
+    ],
   },
   gesthelp: {
     meta: {
@@ -76,6 +120,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
         text: "Nuestro HelpDesk está a su disposición siempre y cuando lo necesite para incidencias y peticiones.",
       },
     ],
+    blocks: [{ kind: "support" }],
   },
   gestmanager: {
     meta: {
@@ -108,6 +153,18 @@ const servicePages: Record<ServiceId, ServicePage> = {
         title: "Transformación",
         subtitle: "Del negocio",
         text: "Le guiamos hacia la transformación digital de su empresa mucho más moderna, rentable y competitiva.",
+      },
+    ],
+    // Del PowerPoint original (diapositiva 8). El títol és nostre.
+    blocks: [
+      {
+        kind: "cards",
+        title: "Cómo lo hacemos",
+        items: [
+          { title: "Management", text: "De su departamento IT. Servicios, costes y personal." },
+          { title: "Lean", text: "De su infraestructura informática. Optimización de costes y procesos." },
+          { title: "Kaizen", text: "Mantenimiento de los costes y mejora continua." },
+        ],
       },
     ],
   },
@@ -144,6 +201,8 @@ const servicePages: Record<ServiceId, ServicePage> = {
         text: "Diferentes idiomas, respuesta en 30 min y 24 horas disponibles los 365 días del año. Atención personalizada.",
       },
     ],
+    // L'última diapositiva de la presentació. Les cinc paraules no es tradueixen: són el seu «gràcies» en cinc idiomes.
+    blocks: [{ kind: "band", title: "Cruzando fronteras juntos", text: "Siempre contigo", words: ["Gracias", "Thank you", "Obrigado", "Danke", "شكراً"] }],
   },
 };
 
@@ -166,7 +225,10 @@ const es = {
     themeDark: "Cambiar a tema oscuro",
   },
   hero: {
+    // L'etiqueta és la que porten les seves diapositives a la vora; la frase, el principi de «Compañía».
+    eyebrow: "Especialistas en optimización",
     title: "Tu consultoría que piensa en el ahorro",
+    lead: "Empresa especializada en optimización de costes y recursos de los departamentos de tecnología de la información.",
     keywords: ["Negociación", "Ahorro", "Reporting", "Soporte"],
     secondary: "Conoce nuestros servicios",
     // No és de la presentació: descriu la foto de la seva portada.
@@ -247,6 +309,19 @@ const es = {
       "Gestgroup presta servicios de auditoría, consultoría, asesoramiento, soporte al usuario y desarrollo en el sector IT, principalmente para empresas y multinacionales, nacionales e internacionales.",
       "Con más de 25 años de experiencia en el sector, nuestra compañía tiene como misión mejorar la eficiencia en la productividad y reducir costes, aumentando de forma continuada el valor de los departamentos de sistemas.",
     ],
+    // Del PowerPoint original (diapositives 2 i 6).
+    growing: {
+      title: "Creciendo juntos",
+      text: "Desde Gestgroup ayudamos a las empresas a alcanzar su máximo potencial en gestión y optimización gracias a nuestro conocimiento y nuestra experiencia de todos estos años a servicio de nuestros clientes.",
+    },
+    vision: {
+      title: "Visión",
+      text: "Nos esforzamos por ser líderes globales en la optimización de costes y recursos de TI, ofreciendo soluciones innovadoras que impulsen la competitividad de nuestros clientes. Buscamos ser el socio preferido de empresas y multinacionales que desean maximizar el valor de sus inversiones en tecnología y mejorar su rendimiento a largo plazo.",
+    },
+    mission: {
+      title: "Misión",
+      text: "En Gestgroup, nos dedicamos a mejorar la eficiencia y reducir costes en los departamentos de tecnología de la información. Nuestro objetivo es aumentar el valor de los sistemas informáticos de nuestros clientes mediante servicios especializados de auditoría, consultoría y desarrollo, adaptados a las necesidades específicas de cada empresa.",
+    },
     history: {
       title: "Historia de la compañía",
       items: [

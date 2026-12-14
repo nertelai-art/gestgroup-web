@@ -41,6 +41,10 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
 - Textos a `src/i18n/dictionaries/`. El castellà és la referència de tipus i surt de la presentació; el
   català, el francès i l'anglès són traducció nostra (els han de validar) i han de tenir les mateixes
   claus, llistes, xifres, noms de servei i fotos (hi ha proves).
+- Cada pàgina de servei té a més `blocks` (`ServiceBlock`: passos amb l'anell del 33 %, anàlisi gratuïta,
+  targetes, el ventall del suport, la franja de GestWorld), que surten de les diapositives bones del
+  PowerPoint de 64. **La resta d'aquell PowerPoint és plantilla sense omplir** (lorem ipsum, equip i
+  gràfics falsos): no se'n treu res. Detall a `docs/presentacio-2026-12.md`.
 - Les quatre pàgines de servei són dades (`servicePages`, amb `ServicePage` de `src/i18n/types.ts`):
   nom, la paraula de color, lema, text i tres punts (lletra del cercle, títol, subtítol i text).
 - El color de cada línia és a `src/lib/service-colors.ts` (un sol lloc): COST magenta, HELP blau,
@@ -52,7 +56,8 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
 
 `docs/direccio-visual.md` descriu el model d'abans; el que val ara és el de la presentació:
 
-- Pàgines blanques; titular de secció en majúscules centrades amb l'ona blava a sota (`SectionTitle`).
+- Pàgines blanques; titular de secció en majúscules centrades (`SectionTitle`). **Sense l'ona blava a
+  sota**: l'usuari la va fer treure de tot arreu (14-12-2026).
 - Degradat cian → violeta (`--brand-gradient`, `--tile-gradient`), enfosquit perquè el blanc s'hi llegeixi.
 - Lletres: Open Sans (text), Source Sans 3 (titulars de secció i lema) i Work Sans (rètols gruixuts:
   «GEST COST», anys, xifres). Són les que porta incrustades el PDF.

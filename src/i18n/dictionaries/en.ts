@@ -38,6 +38,50 @@ const servicePages: Record<ServiceId, ServicePage> = {
         text: "We improve your economic performance in time and money. 33% average savings across the whole department.",
       },
     ],
+    // Del PowerPoint original (diapositives 14, 15, 24 i 57). «What we analyse» és un títol nostre: la
+    // diapositiva es diu «Price list» (resta de la plantilla) i no hi posem els mesos, que no s'entenen.
+    blocks: [
+      {
+        kind: "steps",
+        title: "What can we do for you?",
+        figure: { value: 33, suffix: "%", label: "Average savings" },
+        items: [
+          { title: "Analysis", text: "We identify areas for improvement and offer strategic recommendations." },
+          { title: "Savings", text: "We reduce costs and improve profitability with tailored solutions." },
+          { title: "Management", text: "We simplify operations to achieve objectives effectively." },
+          { title: "Contract negotiation", text: "We maximise the value of your contracts with experts in negotiation." },
+          { title: "User support", text: "We resolve your technology problems quickly and efficiently." },
+        ],
+      },
+      {
+        kind: "audit",
+        title: "What does the free analysis consist of?",
+        heading: "Free cost optimisation study analysis",
+        paragraphs: [
+          "At Gestgroup we want to commit to carrying out a completely free cost audit.",
+          "We analyse and optimise the IT department's costs to reduce costs and gain in investment.",
+        ],
+        facts: ["The client will need to dedicate approximately 6 hours.", "The report is delivered within 1 month."],
+        phases: ["Data collection", "Analysis of the information", "Creation of the report", "Interpretation of results", "Ethical considerations"],
+      },
+      {
+        kind: "cards",
+        title: "What we analyse",
+        items: [
+          { title: "Communications", text: "Mobile, landline and data." },
+          { title: "IT equipment", text: "Purchase of IT equipment, network components and other IT items." },
+          { title: "Software", text: "Spend on software development and on analysing improvements to software." },
+        ],
+      },
+      {
+        kind: "cards",
+        title: "Facing the operator",
+        items: [
+          { title: "Agnostic", text: "We are agnostic and always negotiate in favour of our client's interests and not the operator's." },
+          { title: "No commissions", text: "Our value lies in savings and management, always in favour of our client's interests; we take no commissions from any operator." },
+        ],
+      },
+    ],
   },
   gesthelp: {
     meta: {
@@ -72,6 +116,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
         text: "Our HelpDesk is at your disposal whenever you need it for incidents and requests.",
       },
     ],
+    blocks: [{ kind: "support" }],
   },
   gestmanager: {
     meta: {
@@ -104,6 +149,18 @@ const servicePages: Record<ServiceId, ServicePage> = {
         title: "Transformation",
         subtitle: "Of the business",
         text: "We guide you towards the digital transformation of your company, making it far more modern, profitable and competitive.",
+      },
+    ],
+    // Del PowerPoint original (diapositiva 8). El títol és nostre.
+    blocks: [
+      {
+        kind: "cards",
+        title: "How we do it",
+        items: [
+          { title: "Management", text: "Of your IT department. Services, costs and staff." },
+          { title: "Lean", text: "Of your IT infrastructure. Optimisation of costs and processes." },
+          { title: "Kaizen", text: "Cost maintenance and continuous improvement." },
+        ],
       },
     ],
   },
@@ -140,6 +197,8 @@ const servicePages: Record<ServiceId, ServicePage> = {
         text: "Different languages, a response in 30 min and available 24 hours a day, 365 days a year. Personalised attention.",
       },
     ],
+    // L'última diapositiva de la presentació. Les cinc paraules no es tradueixen: són el seu «gràcies» en cinc idiomes.
+    blocks: [{ kind: "band", title: "Crossing borders together", text: "Always with you", words: ["Gracias", "Thank you", "Obrigado", "Danke", "شكراً"] }],
   },
 };
 
@@ -161,7 +220,10 @@ const en: Dictionary = {
     themeDark: "Switch to dark theme",
   },
   hero: {
+    // L'etiqueta és la que porten les seves diapositives a la vora; la frase, el principi de «Company».
+    eyebrow: "Optimisation specialists",
     title: "Your consultancy that thinks about savings",
+    lead: "A company specialising in optimising the costs and resources of information technology departments.",
     keywords: ["Negotiation", "Savings", "Reporting", "Support"],
     secondary: "Discover our services",
     photoAlt: "Profile of a man blended with a city skyline",
@@ -237,6 +299,19 @@ const en: Dictionary = {
       "Gestgroup provides auditing, consultancy, advisory, user support and development services in the IT sector, mainly for companies and multinationals, national and international.",
       "With more than 25 years of experience in the sector, our company's mission is to improve efficiency in productivity and reduce costs, continuously increasing the value of systems departments.",
     ],
+    // Del PowerPoint original (diapositives 2 i 6).
+    growing: {
+      title: "Growing together",
+      text: "At Gestgroup we help companies reach their full potential in management and optimisation thanks to our knowledge and our experience over all these years at the service of our clients.",
+    },
+    vision: {
+      title: "Vision",
+      text: "We strive to be global leaders in optimising IT costs and resources, offering innovative solutions that boost our clients' competitiveness. We seek to be the preferred partner of companies and multinationals that want to maximise the value of their technology investments and improve their long-term performance.",
+    },
+    mission: {
+      title: "Mission",
+      text: "At Gestgroup, we are dedicated to improving efficiency and reducing costs in information technology departments. Our aim is to increase the value of our clients' IT systems through specialised auditing, consultancy and development services, adapted to the specific needs of each company.",
+    },
     history: {
       title: "Company history",
       items: [
