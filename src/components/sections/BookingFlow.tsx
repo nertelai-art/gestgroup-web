@@ -1,5 +1,6 @@
 "use client";
 
+import { serviceColors } from "@/lib/service-colors";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ServiceMark } from "@/components/layout/ServiceMark";
 import { site } from "@/data/site";
@@ -20,7 +21,7 @@ import {
   type BookingTopic,
 } from "@/lib/booking";
 
-const colors: Record<BookingTopic, string> = { gestcost: "#1d74b3", gesthelp: "#6a52e0", gestmentoring: "#b00080", unknown: "#5b6472" };
+const colors: Record<BookingTopic, string> = serviceColors;
 
 const never = () => () => {};
 const readToday = () => isoDate(new Date());

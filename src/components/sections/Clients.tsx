@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- logos petits (≤ 300 px) ja optimitzats; next/image no hi aporta res */
 import { clients } from "@/data/site";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { SectionTitle } from "./SectionTitle";
 
 /** Cinta de logos de clients. Es duplica per fer el bucle; la còpia queda amagada als lectors de pantalla. */
 export function Clients({ t }: { t: Dictionary }) {
@@ -21,11 +22,11 @@ export function Clients({ t }: { t: Dictionary }) {
   );
 
   return (
-    <section id="clientes" aria-labelledby="clientes-title" className="band relative z-10 py-14">
-      <h2 id="clientes-title" className="eyebrow reveal container-x text-center text-[var(--band-ink-soft)]">
-        {t.clients.title}
-      </h2>
-      <div className="marquee mt-9 overflow-hidden">
+    <section id="clientes" aria-labelledby="clientes-title" className="band relative z-10 py-20">
+      <div className="container-x">
+        <SectionTitle id="clientes-title">{t.clients.title}</SectionTitle>
+      </div>
+      <div className="marquee mt-12 overflow-hidden">
         <div className="marquee-track">
           {row(false)}
           {row(true)}

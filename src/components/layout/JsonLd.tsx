@@ -27,7 +27,7 @@ export function JsonLd({ locale, t }: { locale: Locale; t: Dictionary }) {
       },
       sameAs: [site.linkedin],
       areaServed: ["ES", "AD", "PT"],
-      knowsAbout: ["Business communications", "Operator negotiation", "Communications invoice management", "Communications support"],
+      knowsAbout: ["IT cost optimization", "Telecom expense management", "IT help desk", "IT department management"],
     },
   ];
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;

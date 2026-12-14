@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/diagnostic
   return { title: meta.title, description: meta.description, alternates: { canonical: `/${lang}/diagnostico` }, openGraph: meta };
 }
 
-/** El diagnòstic de cinc preguntes (proposta nostra, no del briefing: docs/redisseny-2026-12.md). */
+/** El diagnòstic de cinc preguntes (proposta nostra, no de la presentació: docs/presentacio-2026-12.md). */
 export default async function Page({ params }: PageProps<"/[lang]/diagnostico">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();

@@ -1,6 +1,5 @@
-// Traducció nostra a l'anglès (britànic) dels textos del briefing v2.1, que només els porta en castellà.
-// Gestgroup l'ha de validar: vegeu «Pendent de confirmar» a docs/briefing-v2.1.md. Mateixes regles que
-// al castellà i al català: res d'estalvi, de gratuïtat ni de serveis d'IT general.
+// Traducció nostra a l'anglès dels textos de la presentació que Gestgroup va passar el 14-12-2026 (que
+// només els porta en castellà; vegeu es.ts i docs/presentacio-2026-12.md). Gestgroup l'ha de validar.
 
 import type { ServiceId, ServicePage } from "../types";
 import type { Dictionary } from "./es";
@@ -8,128 +7,212 @@ import type { Dictionary } from "./es";
 const servicePages: Record<ServiceId, ServicePage> = {
   gestcost: {
     meta: {
-      title: "Gestcost · Cost efficiency in communications | Gestgroup",
-      description: "Operator negotiation, invoice management and tariff reviews so your company pays the right price for its connectivity.",
+      title: "Gestcost · IT cost optimisation | Gestgroup",
+      description: "We analyse your invoices and optimise the costs of the IT area with Lean and Kaizen methods. 33% average savings.",
     },
     name: "Gestcost",
-    tagline: "Cost efficiency in communications",
-    cardText: "Pay your operators the right price, and keep it that way.",
+    word: "Cost",
+    tagline: "IT cost optimisation",
+    intro:
+      "Gestcost, with more than 20 years of experience in telecommunications consultancy, evolves into Gestgroup to offer the possibility of analysing, managing and optimising the costs of the IT area. Today Gestcost has evolved and has a great capacity to analyse and optimise the rest of the costs on the IT side.",
     cardLink: "See Gestcost",
-    image: "/images/servicio-gestor.webp",
-    imageAlt: "Two people review data on a laptop during a meeting",
-    hero: {
-      title: "Pay the right price for your connectivity",
-      subtitle: "We negotiate, review and control what you pay your operators.",
-    },
-    sections: [
+    image: "/images/gestcost.webp",
+    imageAlt: "A person checks their phone over a table covered with reports",
+    points: [
+      {
+        mark: "1",
+        title: "Analysis",
+        subtitle: "Of the invoices",
+        text: "We analyse our client's invoices and advise them towards the best decision-making without losing service.",
+      },
+      {
+        mark: "2",
+        title: "Optimisation",
+        subtitle: "Of the costs",
+        text: "Cost optimisation for any type of invoice with Lean (optimisation) and Kaizen (continuous improvement) methods.",
+      },
+      {
+        mark: "%",
+        title: "33%",
+        subtitle: "Average savings",
+        text: "We improve your economic performance in time and money. 33% average savings across the whole department.",
+      },
+    ],
+    // Del PowerPoint original (diapositives 14, 15, 24 i 57). «What we analyse» és un títol nostre: la
+    // diapositiva es diu «Price list» (resta de la plantilla) i no hi posem els mesos, que no s'entenen.
+    blocks: [
+      {
+        kind: "steps",
+        title: "What can we do for you?",
+        figure: { value: 33, suffix: "%", label: "Average savings" },
+        items: [
+          { title: "Analysis", text: "We identify areas for improvement and offer strategic recommendations." },
+          { title: "Savings", text: "We reduce costs and improve profitability with tailored solutions." },
+          { title: "Management", text: "We simplify operations to achieve objectives effectively." },
+          { title: "Contract negotiation", text: "We maximise the value of your contracts with experts in negotiation." },
+          { title: "User support", text: "We resolve your technology problems quickly and efficiently." },
+        ],
+      },
+      {
+        kind: "audit",
+        title: "What does the free analysis consist of?",
+        heading: "Free cost optimisation study analysis",
+        paragraphs: [
+          "At Gestgroup we want to commit to carrying out a completely free cost audit.",
+          "We analyse and optimise the IT department's costs to reduce costs and gain in investment.",
+        ],
+        facts: ["The client will need to dedicate approximately 6 hours.", "The report is delivered within 1 month."],
+        phases: ["Data collection", "Analysis of the information", "Creation of the report", "Interpretation of results", "Ethical considerations"],
+      },
       {
         kind: "cards",
-        title: "Services",
+        title: "What we analyse",
         items: [
-          { title: "Operator negotiation", text: "We secure the best terms when your contract expires." },
-          { title: "Invoice management", text: "We review your invoices every day and every month. No error goes unclaimed." },
-          { title: "Cost efficiency", text: "In 2 or 3 months we review your invoices and find where your tariffs can improve." },
+          { title: "Communications", text: "Mobile, landline and data." },
+          { title: "IT equipment", text: "Purchase of IT equipment, network components and other IT items." },
+          { title: "Software", text: "Spend on software development and on analysing improvements to software." },
         ],
-        note: ["Each service can be contracted separately or together."],
       },
       {
-        kind: "list",
-        title: "What you get",
-        items: ["An invoice you understand and control.", "Contracts matched to your actual use.", "A single point of contact with the operator."],
+        kind: "cards",
+        title: "Facing the operator",
+        items: [
+          { title: "Agnostic", text: "We are agnostic and always negotiate in favour of our client's interests and not the operator's." },
+          { title: "No commissions", text: "Our value lies in savings and management, always in favour of our client's interests; we take no commissions from any operator." },
+        ],
       },
-      { kind: "statement", title: "Fees tied to results", text: "If your company doesn't gain, neither do we." },
     ],
-    closing: "How much are you overpaying?",
   },
   gesthelp: {
     meta: {
-      title: "GestHelp · 24/7 communications support | Gestgroup",
-      description: "24/7 support for lines, devices and operators, with a response within 20 minutes at most.",
+      title: "GestHelp · Much more than a HelpDesk | Gestgroup",
+      description: "Fast, effective level 1 technicians, with no minimum term and available 24 hours a day for your company's incidents and requests.",
     },
     name: "GestHelp",
-    tagline: "24/7 communications support",
-    cardText: "A response in 20 minutes, any day, any time.",
+    word: "Help",
+    tagline: "Much more than a HelpDesk",
+    intro:
+      "At Gestgroup we want you to have every possible tool covered, and for any incident in your company we want to be able to advise you and resolve it as quickly as possible. Queries, incidents, maintenance, to keep your company's health in the best possible condition.",
     cardLink: "See GestHelp",
-    image: "/images/servicio-soporte.webp",
-    imageAlt: "Support technician wearing a headset while taking a call",
-    hero: {
-      title: "Your communications, always working",
-      subtitle: "24/7 support with a response within 20 minutes at most.",
+    image: "/images/gesthelp.webp",
+    imageAlt: "Two support technicians wearing headsets take calls",
+    points: [
+      {
+        mark: "S",
+        title: "Technicians",
+        subtitle: "Advanced",
+        text: "Fast, effective level 1 technicians. Ready to help users with whatever they need.",
+      },
+      {
+        mark: "O",
+        title: "Economical",
+        subtitle: "And with no minimum term",
+        text: "We want to offer all this at the most competitive price possible, for the good of our client.",
+      },
+      {
+        mark: "S",
+        title: "Available",
+        subtitle: "24 hours a day",
+        text: "Our HelpDesk is at your disposal whenever you need it for incidents and requests.",
+      },
+    ],
+    blocks: [{ kind: "support" }],
+  },
+  gestmanager: {
+    meta: {
+      title: "GestManager · Management of your IT department | Gestgroup",
+      description: "We manage the IT department, optimise its infrastructure and guide your company's digital transformation.",
     },
-    sections: [
+    name: "GestManager",
+    word: "Manager",
+    tagline: "Management of your IT department",
+    intro:
+      "Over all these years we have gained knowledge managing departments both internally and externally, and we want to offer you all our experience to help your company.",
+    cardLink: "See GestManager",
+    image: "/images/gestmanager.webp",
+    imageAlt: "An executive talks on the phone in front of his laptop",
+    points: [
+      {
+        mark: "C",
+        title: "Management",
+        subtitle: "Of the IT department",
+        text: "We analyse and advise our client towards the best decision-making, always with the business in mind.",
+      },
+      {
+        mark: "I",
+        title: "Optimisation",
+        subtitle: "Of the infrastructure",
+        text: "We optimise all internal processes with Lean strategies applied to IT and create new strategies.",
+      },
+      {
+        mark: "O",
+        title: "Transformation",
+        subtitle: "Of the business",
+        text: "We guide you towards the digital transformation of your company, making it far more modern, profitable and competitive.",
+      },
+    ],
+    // Del PowerPoint original (diapositiva 8). El títol és nostre.
+    blocks: [
       {
         kind: "cards",
-        title: "Services",
+        title: "How we do it",
         items: [
-          {
-            title: "24/7 support",
-            text: "We resolve incidents with your lines, devices and connectivity, 365 days a year. Guaranteed response in 20 minutes.",
-          },
-          { title: "Dealing with the operator", text: "New lines, cancellations, changes, handsets and claims: we talk to the operator for you." },
-          { title: "Order in your support", text: "If incident handling is chaos, we put it in order." },
-        ],
-        note: [],
-      },
-      {
-        kind: "list",
-        title: "Why GestHelp",
-        items: [
-          "A response in 20 minutes, in writing.",
-          "No staff to hire or train.",
-          "Sized to your number of users.",
-          "And, as a result, a more efficient invoice.",
+          { title: "Management", text: "Of your IT department. Services, costs and staff." },
+          { title: "Lean", text: "Of your IT infrastructure. Optimisation of costs and processes." },
+          { title: "Kaizen", text: "Cost maintenance and continuous improvement." },
         ],
       },
     ],
-    closing: "Leave your support in good hands",
   },
-  gestmentoring: {
+  gestworld: {
     meta: {
-      title: "GestMentoring · We train your next head of IT | Gestgroup",
-      description: "We mentor your IT technician until they can take on responsibility for IT at your company.",
+      title: "GestWorld · International, with the same reliability | Gestgroup",
+      description: "Invoice management in every country and international support in different languages, 24 hours a day, 365 days a year.",
     },
-    name: "GestMentoring",
-    tagline: "Your technician, your next head of IT",
-    cardText: "We prepare your in-house team to take control.",
-    cardLink: "See GestMentoring",
-    image: "/images/servicio-innova.webp",
-    imageAlt: "A team gathered around a table with laptops",
-    hero: {
-      title: "Your next head of IT already works with you",
-      subtitle: "We mentor your technician until they can take on the role.",
-    },
-    sections: [
+    name: "GestWorld",
+    word: "World",
+    tagline: "International, with the same reliability as ever",
+    intro:
+      "Delivering the same quality as in Spain beyond our borders can be done. That is what we want to offer and prove to our clients, showing them that their users worldwide will be looked after in the same way and with the same reliability as on national territory. One of the great challenges for companies.",
+    cardLink: "See GestWorld",
+    image: "/images/gestworld.webp",
+    imageAlt: "World map drawn with points of light",
+    points: [
       {
-        kind: "list",
-        title: "Who it is for",
-        items: ["Companies with an IT technician who has potential.", "Companies that would rather develop in-house talent than hire externally."],
+        mark: "1",
+        title: "Management",
+        subtitle: "Worldwide",
+        text: "We will analyse and manage your invoices from every country, whichever operator there is in each region.",
       },
       {
-        kind: "list",
-        title: "What it brings",
-        items: [
-          "Your technician learns to manage suppliers, budgets and priorities.",
-          "They speak the language of management.",
-          "Your company gains a lead who already knows the business.",
-        ],
+        mark: "2",
+        title: "Unique",
+        subtitle: "And with no minimum term",
+        text: "The place does not matter to us; what matters is people and looking after you in a unique way. We are part of the company.",
       },
-      { kind: "statement", title: "How it works", text: "Individual programme, weekly sessions, mainly remote." },
+      {
+        mark: "3",
+        title: "Support",
+        subtitle: "International",
+        text: "Different languages, a response in 30 min and available 24 hours a day, 365 days a year. Personalised attention.",
+      },
     ],
-    closing: "Invest in someone who already knows your business",
+    // L'última diapositiva de la presentació. Les cinc paraules no es tradueixen: són el seu «gràcies» en cinc idiomes.
+    blocks: [{ kind: "band", title: "Crossing borders together", text: "Always with you", words: ["Gracias", "Thank you", "Obrigado", "Danke", "شكراً"] }],
   },
 };
 
 const en: Dictionary = {
   meta: {
-    title: "Gestgroup · Specialists in business communications",
-    description: "We negotiate with your operators, control your invoices and provide 24/7 support with a response in 20 minutes. Book 20 minutes with us.",
+    title: "Gestgroup · Your consultancy that thinks about savings",
+    description: "We optimise the costs and resources of the IT department: negotiation, savings, reporting, projects and support 24 hours a day, 365 days a year.",
   },
   skip: "Skip to content",
   nav: {
     label: "Main navigation",
     about: "About us",
     contact: "Contact",
-    cta: "Book 20 minutes",
+    cta: "Talk to an adviser",
     language: "Language",
     menu: "Menu",
     close: "Close menu",
@@ -137,95 +220,183 @@ const en: Dictionary = {
     themeDark: "Switch to dark theme",
   },
   hero: {
-    titleStart: "Managing",
-    titleHighlight: "peace of mind",
-    titleEnd: "for your communications",
-    lead: "We negotiate with your operators, control your invoices and resolve your incidents. You focus on your business.",
-    cta: "Book 20 minutes",
+    // L'etiqueta és la que porten les seves diapositives a la vora; la frase, el principi de «Company».
+    eyebrow: "Optimisation specialists",
+    title: "Your consultancy that thinks about savings",
+    lead: "A company specialising in optimising the costs and resources of information technology departments.",
+    keywords: ["Negotiation", "Savings", "Reporting", "Support"],
     secondary: "Discover our services",
-    photoAlt: "Two people go over printed charts at a table",
+    photoAlt: "Profile of a man blended with a city skyline",
   },
-  services: {
-    title: "Three ways to help you",
-    note: "Contract each service separately or the full line.",
-  },
-  why: {
-    title: "Specialists, not generalists",
-    photoAlt: "A professional looks out of a large office window",
+  help: {
+    title: "Services",
+    headingStart: "What can we do to",
+    headingHighlight: "help",
+    headingEnd: "your company?",
+    text: "Gestgroup, a company specialising in cost savings, is currently designed to offer optimisation services by reducing spend, optimising services and improving internal processes. In this way IT departments become far more profitable and productive.",
     items: [
-      { title: "Communications only.", text: "We prefer to be the best at one thing." },
-      { title: "On your side.", text: "We defend your interests with the operators." },
-      { title: "Always available.", text: "24/7, 365 days a year, a response in 20 minutes." },
-      { title: "Made to measure.", text: "You contract only what you need." },
+      { title: "Negotiation,", text: "of all the IT department's costs." },
+      { title: "Savings,", text: "on your IT department's invoices." },
+      { title: "Reporting,", text: "cost maintenance and continuous improvement." },
+      { title: "Projects,", text: "to choose and carry out the best decision for the business." },
+      { title: "Support,", text: "with specialist technicians, 24 hours a day, 365 days a year." },
     ],
+  },
+  lines: {
+    title: "Our lines",
   },
   figures: {
-    title: "Key figures",
+    title: "Gestgroup in numbers",
     items: [
-      { value: 25, prefix: "+", suffix: "", label: "years in business communications" },
-      { value: 100, prefix: "+", suffix: "", label: "clients" },
-      { value: 33, prefix: "", suffix: " %", label: "average reduction in communications spend" },
-      { value: 20, prefix: "", suffix: " min", label: "maximum response time, 24/7" },
+      { value: 26, prefix: "", suffix: "", label: "Employees" },
+      { value: 33, prefix: "", suffix: "%", label: "Average savings" },
+      { value: 25, prefix: "", suffix: "", label: "Years of experience" },
+      { value: 100, prefix: "+", suffix: "", label: "Regular clients" },
+    ],
+    heading: "Here to help you",
+    text: "Our philosophy is to be constantly attentive to our client's needs, offering transparency and exclusive treatment to all of them. A DNA we want to pass on to our employees and to those around us. Gestgroup has a team of specialists with 25 years of experience behind them.",
+  },
+  support: {
+    title: "Support service",
+    chart: [
+      { value: "15,800", label: "users" },
+      { value: "6", label: "Operators" },
+      { value: "3", label: "OS" },
+      { value: "30", label: "min" },
+    ],
+    chartLabel: "Chart of the support service: 15,800 users, 6 operators, 3 operating systems and 30 minutes to resolution",
+    items: [
+      { title: "Users", text: "We serve more than 15,000 users around the world." },
+      { title: "Multi-partner", text: "Used to working with different partners: Telefónica, Microsoft, Samsung, Holafly, SAP…" },
+      { title: "Operating systems", text: "We support different OS such as Android, iOS and Windows." },
+      { title: "Resolution time", text: "Average resolution time for clients: 30 minutes." },
     ],
   },
-  start: {
-    title: "20 minutes to find out what we can do for you",
-    dialLabel: "Clock face with the 20 minutes of the meeting marked",
-    steps: [
-      "Book a 20-minute meeting in our diary.",
-      "You answer 2 or 3 questions: how many services or users you have and roughly how much you pay.",
-      "You leave the same meeting with an indicative price.",
-    ],
+  // Gràfics amb DADES D'EXEMPLE (l'usuari els va demanar el 14-12-2026 per veure com quedarien). Cap xifra
+  // d'aquí és de Gestgroup: s'han de canviar per les reals o treure la secció abans de publicar.
+  charts: {
+    title: "Results in figures",
+    donut: {
+      title: "Breakdown of the costs analysed",
+      items: [
+        { label: "Communications", value: 45 },
+        { label: "IT equipment", value: 30 },
+        { label: "Software", value: 25 },
+      ],
+    },
+    bars: {
+      title: "Average saving per year",
+      items: [
+        { label: "2021", value: 21 },
+        { label: "2022", value: 24 },
+        { label: "2023", value: 27 },
+        { label: "2024", value: 29 },
+        { label: "2025", value: 31 },
+        { label: "2026", value: 33 },
+      ],
+    },
+    line: {
+      title: "Active clients",
+      items: [
+        { label: "2021", value: 48 },
+        { label: "2022", value: 61 },
+        { label: "2023", value: 72 },
+        { label: "2024", value: 84 },
+        { label: "2025", value: 95 },
+        { label: "2026", value: 104 },
+      ],
+    },
   },
   clients: {
-    title: "Companies that already trust us",
+    title: "Some of our clients",
   },
-  closing: {
-    title: "Shall we talk for 20 minutes?",
-    text: "We tell you, with data, what we can improve in your communications.",
+  value: {
+    title: "Added value",
+    heading: "All our experience, in your hands",
+    text: "The benefits you obtain with Gestgroup far exceed the investment.",
+    items: ["Management", "Optimisation", "Mentoring", "Help"],
+    cta: "Contact our advisers for more information.",
+    photoAlt: "Handshake over a background of charts and buildings",
   },
   servicePages,
   about: {
     meta: {
       title: "About us | Gestgroup",
-      description: "Specialists in business communications since 2010. More than 100 clients. Gestcost, GestHelp and GestMentoring.",
+      description: "A company specialising in optimising the costs and resources of information technology departments. More than 25 years of experience.",
     },
-    title: "Specialists in business communications",
+    title: "About us",
+    label: "Company",
+    side: "Optimisation",
+    photoAlt: "Aerial view of a building with a spiral ramp",
     paragraphs: [
-      "Since 2010 we have helped companies pay the right price for their communications and keep them working at all times.",
-      "We started out as Gestcost and grew with our clients, from small businesses to multinationals. Today we are Gestgroup: managing peace of mind for your communications.",
+      "Gestgroup, a company specialising in optimising the costs and resources of information technology departments, was born out of the current Gestcost division, specialists in communications optimisation and management.",
+      "With our clients we identified the importance of optimising costs in various areas of IT departments. That is why we decided to extend our services in order to improve the IT department's spend and the automation of internal processes that help improve the company's efficiency.",
+      "Gestgroup provides auditing, consultancy, advisory, user support and development services in the IT sector, mainly for companies and multinationals, national and international.",
+      "With more than 25 years of experience in the sector, our company's mission is to improve efficiency in productivity and reduce costs, continuously increasing the value of systems departments.",
     ],
-    how: {
-      title: "How we work",
-      items: [
-        { title: "Transparency.", text: "Clear data and no small print." },
-        { title: "One point of contact.", text: "Someone who knows your company." },
-        { title: "Committed to results.", text: "If your company gains, so do we." },
-      ],
+    // Del PowerPoint original (diapositives 2 i 6).
+    growing: {
+      title: "Growing together",
+      text: "At Gestgroup we help companies reach their full potential in management and optimisation thanks to our knowledge and our experience over all these years at the service of our clients.",
+    },
+    vision: {
+      title: "Vision",
+      text: "We strive to be global leaders in optimising IT costs and resources, offering innovative solutions that boost our clients' competitiveness. We seek to be the preferred partner of companies and multinationals that want to maximise the value of their technology investments and improve their long-term performance.",
+    },
+    mission: {
+      title: "Mission",
+      text: "At Gestgroup, we are dedicated to improving efficiency and reducing costs in information technology departments. Our aim is to increase the value of our clients' IT systems through specialised auditing, consultancy and development services, adapted to the specific needs of each company.",
     },
     history: {
-      title: "Our history",
+      title: "Company history",
       items: [
-        { when: "2010", text: "Gestcost is founded." },
-        { when: "2012", text: "We start managing communications support." },
-        { when: "2015", text: "Major clients and international projects." },
-        { when: "2022", text: "Gestgroup is founded." },
-        { when: "2026", text: "We focus solely on communications." },
+        {
+          when: "2000",
+          label: "Gestcost is born",
+          text: "Founded in 2000, Gestcost was set up to advise companies on their telephone costs and optimise them, achieving our first successes in telephone management and savings.",
+        },
+        {
+          when: "2012",
+          label: "Growth",
+          text: "We kept growing and improving our management and the quality of the service. Management, savings and user support.",
+        },
+        {
+          when: "2013",
+          label: "Managing medium-sized companies",
+          text: "Little by little our portfolio and our services grew with the help of our knowledge and the trust of our clients.",
+        },
+        {
+          when: "2015",
+          label: "Managing large companies",
+          text: "Over time new challenges, new companies and new projects start to arrive, increasing our value and our team.",
+        },
+        {
+          when: "2020",
+          label: "Covid",
+          text: "Expansion of our user support department worldwide, serving more than 15,000 users.",
+        },
+        {
+          when: "2026",
+          label: "Evolution",
+          text: "Extension of the services to management of the whole IT department, outsourcing and mentoring. In this way we offer valuable services to our clients.",
+        },
       ],
     },
-    figures: {
-      title: "Figures",
-      items: ["+25 years", "+100 clients", "Spain, Andorra and Portugal"],
+    advisors: {
+      label: "Need more information?",
+      title: "Specialist advisers",
+      text: "We have specialist advisers who will advise you on everything you need, anywhere in the world.",
+      note: "Always on hand to help you",
     },
   },
   contact: {
     meta: {
-      title: "Contact · Book 20 minutes | Gestgroup",
-      description: "Book a 20-minute meeting or write to us. Gestgroup, Girona. 931 156 344.",
+      title: "Contact | Gestgroup",
+      description: "Talk to our specialist advisers: book a meeting or write to us. Gestgroup, Girona. 931 156 344.",
     },
     booking: {
-      title: "Book 20 minutes with us",
-      text: "Choose the day and time. In 20 minutes you will know what we can do for you and at what indicative price. You will receive confirmation by email with the link to the video call.",
+      title: "Book a meeting with our advisers",
+      text: "Choose the day and time. You will receive confirmation by email with the link to the video call.",
       mobile: "See availability",
       frameTitle: "Gestgroup booking calendar",
       pending: "Gestgroup's Microsoft Bookings calendar will go here. In the meantime, call us or write to us.",
@@ -303,7 +474,7 @@ const en: Dictionary = {
     },
   },
   footer: {
-    tagline: "Specialists in business communications",
+    tagline: "Your consultancy that thinks about savings",
     services: "Services",
     company: "Company",
     contact: "Contact",
@@ -324,14 +495,10 @@ const en: Dictionary = {
     text: "The link may be out of date. What you were looking for is probably on the home page.",
     back: "Go to the home page",
   },
-  // El que segueix NO és del briefing. La cita és de l'Albert a la seva web actual (quienes-somos.php),
-  // retallada on passa a parlar d'IT i polida de puntuació; els noms i els retrats, del PDF corporatiu; el
-  // segon cognom i els càrrecs, de LinkedIn i de l'entrevista: s'han de confirmar. Les preguntes del
-  // diagnòstic les hem escrit nosaltres a partir dels serveis del briefing: Gestgroup les ha de validar.
+  // El que segueix NO és de la presentació (vegeu es.ts): els noms i els retrats són els de la seva
+  // diapositiva de contacte; els càrrecs s'han de confirmar. Les preguntes del diagnòstic les hem escrit
+  // nosaltres: Gestgroup les ha de validar.
   people: {
-    founderAlt: "Albert Giró, founder of Gestgroup",
-    quote: "When I started Gestcost in 2010 as a communications analyst and manager, not even those closest to me believed in the project; only I did. Thanks to perseverance, to not giving up on your ideals and to listening closely to my clients, we have humbly reached where we are today.",
-    title: "Who looks after you",
     items: [
       { name: "Albert Giró", role: "Founder", alt: "Portrait of Albert Giró" },
       { name: "Cristian Borrego", role: "Customer service", alt: "Portrait of Cristian Borrego" },
@@ -346,15 +513,15 @@ const en: Dictionary = {
   },
   diag: {
     meta: {
-      title: "Communications check-up | Gestgroup",
-      description: "Five questions to find out where to start getting your communications under control.",
+      title: "Check-up in five questions | Gestgroup",
+      description: "Five questions to find out where to start optimising your company's costs and support.",
     },
     teaser: {
-      title: "How are your communications doing?",
+      title: "Where can your company improve?",
       text: "Five questions and you will know where we would start.",
       cta: "Take the check-up",
     },
-    title: "Your communications check-up",
+    title: "Check-up in five questions",
     lead: "Five questions. At the end we tell you where we would start.",
     progress: "Question {n} of {total}",
     back: "Previous",
@@ -382,8 +549,8 @@ const en: Dictionary = {
     ],
     result: {
       title: "This is where we would start",
-      text: "Based on your answers, this is what can help you most. We go through it with you in 20 minutes.",
-      fine: "You are on the right track. Even so, in 20 minutes we can check it with you against the data.",
+      text: "Based on your answers, this is what can help you most. We go through it with you in a meeting.",
+      fine: "You are on the right track. Even so, we check it with you against the data in a meeting.",
       send: "Send my answers",
       again: "Take the check-up again",
       summary: "My check-up answers:",

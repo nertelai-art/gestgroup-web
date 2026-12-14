@@ -2,14 +2,15 @@ import type { ServiceId } from "@/i18n/types";
 
 /** Tres tons del color de cada servei, per a les tres peces de l'anell: clar, base i fosc. */
 const tones: Record<ServiceId, [string, string, string]> = {
-  gestcost: ["#4fc3ff", "#1d74b3", "#0f4f80"],
-  gesthelp: ["#b3a5ff", "#6a52e0", "#3f2fa8"],
-  gestmentoring: ["#f06cc6", "#b00080", "#7a005a"],
+  gestcost: ["#f06cc6", "#b00080", "#7a005a"],
+  gesthelp: ["#4fc3ff", "#1977bd", "#0f4f80"],
+  gestmanager: ["#5fd6cf", "#0b8380", "#075856"],
+  gestworld: ["#b3a5ff", "#6a52e0", "#3f2fa8"],
 };
 
 /**
  * La marca d'un servei: l'anell del logotip de Gestgroup (el mateix traç de `src/app/icon.svg`) tenyit
- * amb el color del servei. És una **proposta nostra** (11-12-2026) per distingir les tres línies; no és
+ * amb el color del servei. És una **proposta nostra** (11-12-2026) per distingir les línies; no és
  * cap logotip oficial i Gestgroup l'ha de validar abans de fer-lo servir fora del web.
  */
 export function ServiceMark({ id, className }: { id: ServiceId; className?: string }) {
