@@ -2,7 +2,7 @@ import { site } from "@/data/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
-/** Dades estructurades del negoci i de les preguntes freqüents (cercadors i assistents). */
+/** Dades estructurades del negoci (cercadors i assistents). */
 export function JsonLd({ locale, t }: { locale: Locale; t: Dictionary }) {
   const data = [
     {
@@ -25,19 +25,9 @@ export function JsonLd({ locale, t }: { locale: Locale; t: Dictionary }) {
         addressRegion: site.region,
         addressCountry: site.country,
       },
-      areaServed: "ES",
       sameAs: [site.linkedin],
-      knowsAbout: ["IT cost optimization", "Telecom expense management", "IT helpdesk", "LeanIT", "Microsoft Intune"],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      inLanguage: locale,
-      mainEntity: t.faq.items.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: { "@type": "Answer", text: item.a },
-      })),
+      areaServed: ["ES", "AD", "PT"],
+      knowsAbout: ["Business communications", "Operator negotiation", "Communications invoice management", "Communications support"],
     },
   ];
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;

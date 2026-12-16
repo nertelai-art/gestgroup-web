@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Mulish, Ubuntu } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -7,24 +7,19 @@ import { JsonLd } from "@/components/layout/JsonLd";
 import { RevealObserver } from "@/components/layout/RevealObserver";
 import { themeScript } from "@/components/layout/ThemeToggle";
 import { site } from "@/data/site";
-import { defaultLocale, isLocale, locales } from "@/i18n/config";
+import { defaultLocale, isLocale, localeInfo, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import "../globals.css";
 
-// Montserrat i Mulish (abans «Muli") són les dues lletres de la web actual de Gestgroup.
-const montserrat = Montserrat({ subsets: ["latin", "latin-ext"], weight: ["700", "800"], variable: "--font-montserrat", display: "swap" });
-const mulish = Mulish({ subsets: ["latin", "latin-ext"], variable: "--font-mulish", display: "swap" });
-// Només per al nom del logotip: és la lletra oberta més propera a la del seu logo.
-const ubuntu = Ubuntu({ subsets: ["latin"], weight: "500", variable: "--font-ubuntu", display: "swap", preload: false });
+// Poppins és la lletra del «modelo de páginas» que Gestgroup ens va passar (docs/direccio-visual.md).
+const poppins = Poppins({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700"], variable: "--font-poppins", display: "swap" });
 
 export const dynamicParams = false;
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0e1c" },
-    { media: "(prefers-color-scheme: light)", color: "#f4f6fb" },
-  ],
-  colorScheme: "dark light",
+  // El tema per defecte és el clar, sigui quin sigui el del sistema: el fosc només es tria amb el botó.
+  themeColor: "#f6f7fa",
+  colorScheme: "light dark",
 };
 
 /** El web no s'indexa mentre no sigui al domini del client. */
@@ -41,12 +36,12 @@ export async function generateMetadata({ params }: Pick<LayoutProps<"/[lang]">, 
     robots: indexable ? undefined : { index: false, follow: false },
     alternates: {
       canonical: `/${lang}`,
-      languages: { "es-ES": "/es", "ca-ES": "/ca", "x-default": `/${defaultLocale}` },
+      languages: { ...Object.fromEntries(locales.map((code) => [localeInfo[code].hreflang, `/${code}`])), "x-default": `/${defaultLocale}` },
     },
     openGraph: {
       title: t.meta.title,
       description: t.meta.description,
-      locale: lang === "ca" ? "ca_ES" : "es_ES",
+      locale: localeInfo[lang].og,
       siteName: "Gestgroup",
       type: "website",
     },
@@ -59,7 +54,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const t = getDictionary(lang);
   return (
     // suppressHydrationWarning: l'script del tema posa data-theme a <html> abans que React hidrati.
-    <html lang={lang} className={`${montserrat.variable} ${mulish.variable} ${ubuntu.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={poppins.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

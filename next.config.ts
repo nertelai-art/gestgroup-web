@@ -7,7 +7,11 @@ const nextConfig: NextConfig = {
     globalNotFound: true,
   },
   async redirects() {
-    return legacyRedirects.map((redirect) => ({ ...redirect, permanent: true }));
+    return [
+      ...legacyRedirects.map((redirect) => ({ ...redirect, permanent: true })),
+      // El cas MDM està pendent de confirmar amb Gestgroup: temporal, per si torna.
+      { source: "/:lang(es|ca|fr|en)/casos/:path*", destination: "/:lang", permanent: false },
+    ];
   },
   async headers() {
     return [

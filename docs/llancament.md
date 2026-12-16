@@ -11,7 +11,7 @@ Consultat el 12-11-2026 des de fora (DNS i pàgines), sense entrar a cap panell 
    Vercel el dia del canvi.
 2. **Dir-nos a quina adreça** volen rebre les sol·licituds del formulari.
 
-Res més: el correu no es toca i els textos legals són els seus.
+Res més: el correu no es toca.
 
 ## Com ho tenen ara
 
@@ -29,7 +29,8 @@ Res més: el correu no es toca i els textos legals són els seus.
 - **Formulari vell** (`contactar.php`): nom, email, telèfon, web i missatge, amb un camp parany
   («atrapalo»). L'envia el mateix servidor PHP.
 - **Textos legals**: una sola «Nota legal» amb la política de privacitat i la de galetes. No tenen avís
-  legal a part. El web nou en porta còpia literal (`src/data/legal.ts`) i tampoc no en té.
+  legal a part. El web nou en porta còpia literal (`src/data/legal.ts`), més l'avís legal que demana el
+  briefing v2.1, redactat per Nertel i pendent de revisió per Gestgroup.
 
 ## El dia del canvi
 

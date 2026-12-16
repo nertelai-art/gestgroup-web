@@ -10,8 +10,13 @@ describe("pickLocale", () => {
     expect(pickLocale("es;q=0.5,ca;q=0.9")).toBe("ca");
   });
 
+  it("tria el francès o l'anglès quan el navegador els demana", () => {
+    expect(pickLocale("fr-FR,fr;q=0.9,en;q=0.8")).toBe("fr");
+    expect(pickLocale("en-GB,en;q=0.9")).toBe("en");
+  });
+
   it("torna el castellà si no hi ha cap idioma suportat o no hi ha capçalera", () => {
-    expect(pickLocale("en-GB,fr;q=0.8")).toBe("es");
+    expect(pickLocale("de-DE,it;q=0.8")).toBe("es");
     expect(pickLocale(null)).toBe("es");
     expect(pickLocale("")).toBe("es");
   });
@@ -21,7 +26,9 @@ describe("isLocale", () => {
   it("només accepta els idiomes del web", () => {
     expect(isLocale("es")).toBe(true);
     expect(isLocale("ca")).toBe(true);
-    expect(isLocale("en")).toBe(false);
+    expect(isLocale("fr")).toBe(true);
+    expect(isLocale("en")).toBe(true);
+    expect(isLocale("de")).toBe(false);
     expect(isLocale(undefined)).toBe(false);
   });
 });

@@ -24,26 +24,29 @@ export function mailConfig(env: Env = process.env): MailConfig | null {
   return { apiKey, from, to };
 }
 
-/** El correu que rep Gestgroup: en castellà, amb el que ha escrit qui demana l'anàlisi, i «Responder» li contesta a ell. */
+/** El correu que rep Gestgroup: en castellà, amb el que ha escrit qui contacta, i «Responder» li contesta a ell. */
 export function contactMail(input: ContactInput, config: Pick<MailConfig, "from" | "to">): Mail {
-  const labels = getDictionary("es").contact.form.interestOptions;
+  const t = getDictionary("es");
+  const service = (id: ContactInput["services"][number]) => (id === "unknown" ? t.contact.form.serviceUnknown : t.servicePages[id].name);
   const lines = [
     `Nombre: ${input.name.trim()}`,
     `Empresa: ${input.company.trim()}`,
+    `Cargo: ${input.role.trim() || "—"}`,
     `Email: ${input.email.trim()}`,
-    `Teléfono: ${input.phone.trim() || "—"}`,
-    `Quiere revisar: ${input.interests.map((id) => labels[id]).join(", ") || "—"}`,
+    `Teléfono: ${input.phone.trim()}`,
+    `Líneas o usuarios: ${input.lines.trim() || "—"}`,
+    `Servicio de interés: ${input.services.map(service).join(", ")}`,
     "",
     input.message.trim() || "(Sin mensaje)",
     "",
     "—",
-    "Enviado desde el formulario de análisis gratuito de la web.",
+    "Enviado desde el formulario de contacto de la web.",
   ];
   return {
     from: config.from,
     to: config.to,
     replyTo: `${input.name.trim().replace(/[<>"]/g, "")} <${input.email.trim()}>`,
-    subject: `Solicitud de análisis gratuito: ${input.company.trim()}`,
+    subject: `Contacto desde la web: ${input.company.trim()}`,
     text: lines.join("\n"),
   };
 }

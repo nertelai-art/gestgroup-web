@@ -5,9 +5,11 @@ import { contactMail, mailConfig, sendContactMail, type MailConfig } from "./con
 const input: ContactInput = {
   name: "Marta Puig",
   company: "Exemple, S.L.",
+  role: "",
   email: "marta@exemple.cat",
-  phone: "",
-  interests: ["costs", "support"],
+  phone: "972 000 000",
+  lines: "",
+  services: ["gestcost", "gesthelp"],
   message: "Volem revisar la telefonia.",
   privacy: true,
 };
@@ -36,9 +38,11 @@ describe("contactMail", () => {
   });
 
   it("porta l'empresa a l'assumpte i totes les dades al cos, en castellà", () => {
-    expect(mail.subject).toBe("Solicitud de análisis gratuito: Exemple, S.L.");
-    expect(mail.text).toContain("Quiere revisar: Facturas y costes IT, Soporte 24/7");
-    expect(mail.text).toContain("Teléfono: —");
+    expect(mail.subject).toBe("Contacto desde la web: Exemple, S.L.");
+    expect(mail.text).toMatch(/Servicio de interés: Gestcost, Gesthelp/i);
+    expect(mail.text).toContain("Teléfono: 972 000 000");
+    expect(mail.text).toContain("Cargo: —");
+    expect(contactMail({ ...input, services: ["unknown"] }, { from: "a@b.c", to: "d@e.f" }).text).toContain("Servicio de interés: No lo sé aún");
     expect(mail.text).toContain("Volem revisar la telefonia.");
   });
 
@@ -52,6 +56,6 @@ describe("sendContactMail", () => {
     const config = mailConfig(env) as MailConfig;
     const deliver = vi.fn().mockResolvedValue(undefined);
     await sendContactMail(input, config, deliver);
-    expect(deliver).toHaveBeenCalledWith(expect.objectContaining({ subject: "Solicitud de análisis gratuito: Exemple, S.L." }), config);
+    expect(deliver).toHaveBeenCalledWith(expect.objectContaining({ subject: "Contacto desde la web: Exemple, S.L." }), config);
   });
 });

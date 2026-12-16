@@ -3,9 +3,10 @@ import { isTrapped, parseContact, validateContact } from "@/lib/contact";
 import { mailConfig, sendContactMail } from "@/lib/contact-mail";
 
 /**
- * Sol·licitud d'anàlisi gratuïta. Valida igual que el navegador i l'envia per correu a Gestgroup
- * (`src/lib/contact-mail.ts`). Sense la bústia configurada no s'envia enlloc, i la resposta diu
- * `delivered: false` perquè ningú no es pensi que ha arribat a algú.
+ * Sol·licitud del formulari de contacte. Valida igual que el navegador i l'envia per correu a Gestgroup
+ * (`src/lib/contact-mail.ts`; el briefing v2.1 diu que ha d'arribar a gestgroup@gestgroup.es). Sense
+ * l'enviament configurat no s'envia enlloc, i la resposta diu `delivered: false` perquè ningú no es
+ * pensi que ha arribat a algú.
  */
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);

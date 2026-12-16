@@ -1,49 +1,57 @@
-import Image from "next/image";
+import Link from "next/link";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { serviceIds } from "@/i18n/types";
+import { routes } from "@/lib/routes";
+import { ServiceMark } from "@/components/layout/ServiceMark";
+import { ServiceArt } from "@/components/sections/Anatomy";
+
+/** El color de cada servei: cel i lila (els dos del model de pàgines) i el magenta del logotip. */
+const colors = ["#1d74b3", "#6a52e0", "#b00080"];
 
 /**
- * «Qué hacemos»: una fila per servei, amb la foto i el text junts i alternant el costat. Quan la fila
- * entra a la pantalla, la foto s'obre (cap al costat del text) amb un zoom suau i després entra el text.
- * L'animació la fa RevealObserver (data-shown); sense JS o amb moviment reduït, tot es veu de cop.
+ * «Tres formas de ayudarte» (briefing 4.2): una targeta per línia de servei, que porta a la seva pàgina.
+ * Cada targeta ensenya a dalt el dibuix del servei (el mateix que la seva pàgina munta amb el scroll:
+ * la factura, el mòbil, els graons) i a sota el nom, la frase i l'enllaç, tot del briefing. Les targetes
+ * de color pla d'abans les fan servir encara «Quiénes somos» i el peu de les pàgines de servei (`svc-card`).
  */
-export function Services({ t }: { t: Dictionary }) {
-  const s = t.services;
+export function Services({ locale, t }: { locale: Locale; t: Dictionary }) {
   return (
-    <section id="servicios" aria-labelledby="servicios-title" className="relative py-24 md:py-32">
-      <div className="container-x">
-        <p className="eyebrow reveal text-sky-light">{s.eyebrow}</p>
-        <h2 id="servicios-title" className="display reveal mt-4 max-w-3xl text-[clamp(2rem,4.6vw,3.75rem)]">
-          {s.title}
+    <section id="servicios" aria-labelledby="servicios-title" className="relative scroll-mt-[var(--header-h)] overflow-x-clip py-24 md:py-32">
+      {/* La taca va a baix a la dreta: a dalt passava per sota de la frase del costat del titular. */}
+      <span aria-hidden className="blob drift -right-24 bottom-16 size-64 max-md:size-40" />
+      <span aria-hidden className="bubble drift -left-16 top-10 size-72 max-md:hidden" />
+      <div className="container-x relative">
+        {/* Sense la frase «Contrata cada servicio por separado…» (briefing 4.2): l'usuari la va treure d'aquí (11-12-2026). */}
+        <h2 id="servicios-title" className="display plate reveal text-[clamp(1.7rem,3.6vw,2.9rem)]">
+          {t.services.title}
         </h2>
-
-        <ol className="mt-14 grid gap-16 md:mt-20 md:gap-28">
-          {s.items.map((item, i) => {
-            const flip = i % 2 === 1;
+        <ul className="mt-12 grid gap-7 md:mt-16 lg:grid-cols-3 lg:gap-8">
+          {serviceIds.map((id, i) => {
+            const page = t.servicePages[id];
             return (
-              <li
-                key={item.id}
-                className={`svc-row reveal-group grid items-center gap-7 md:grid-cols-2 md:gap-16 ${flip ? "svc-row-flip" : ""}`}
-              >
-                <div className={`svc-photo-wrap relative aspect-[6/5] overflow-hidden rounded-[1.75rem] bg-night-3 ${flip ? "md:order-2" : ""}`}>
-                  {/* eager: retallada a zero fins que la fila entra, la càrrega diferida no la demanaria a temps. */}
-                  <Image src={item.image} alt={item.alt} fill loading="eager" sizes="(min-width: 768px) 50vw, 100vw" className="svc-photo object-cover" />
-                </div>
-                <div className="svc-text">
-                  <span className="num display gradient-text block text-5xl md:text-6xl">0{i + 1}</span>
-                  <p className="eyebrow mt-4 text-pink-light">{item.tag}</p>
-                  <h3 className="display mt-3 text-[clamp(1.6rem,2.8vw,2.5rem)]">{item.title}</h3>
-                  <p className="mt-4 max-w-md text-lg text-slate">{item.text}</p>
-                  <a href={item.href} className="group mt-6 inline-flex w-fit items-center gap-2 font-bold text-sky-light">
-                    {item.id === "innova" ? s.innovaCta : s.more}
-                    <span aria-hidden className="transition-transform group-hover:translate-x-1">
-                      {item.id === "innova" ? "→" : "↓"}
+              <li key={id} className="reveal" style={{ "--i": i } as React.CSSProperties}>
+                <Link href={routes.service(locale, id)} className="svc-tile" style={{ "--svc": colors[i] } as React.CSSProperties}>
+                  <span aria-hidden className="svc-tile-stage">
+                    <span className="svc-tile-num num">0{i + 1}</span>
+                    <span className="svc-tile-art">
+                      <ServiceArt id={id} />
                     </span>
-                  </a>
-                </div>
+                  </span>
+                  <span className="svc-tile-body">
+                    <span className="svc-tile-mark">
+                      <ServiceMark id={id} />
+                    </span>
+                    <h3 className="display mt-4 text-[1.75rem]">{page.name}</h3>
+                    <span className="svc-tile-tag mt-1 block font-semibold">{page.tagline}</span>
+                    <span className="mb-7 mt-3 block text-lg text-slate">{page.cardText}</span>
+                    <span className="svc-tile-link">{page.cardLink}</span>
+                  </span>
+                </Link>
               </li>
             );
           })}
-        </ol>
+        </ul>
       </div>
     </section>
   );
