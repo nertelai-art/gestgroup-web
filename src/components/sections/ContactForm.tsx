@@ -6,7 +6,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { ServiceMark } from "@/components/layout/ServiceMark";
 import { diagnosisStorageKey } from "@/lib/diagnosis";
-import { serviceChoices, validateContact, type ContactErrors, type ContactField, type ContactInput, type ServiceChoice } from "@/lib/contact";
+import { serviceChoices, TRAP_FIELD, validateContact, type ContactErrors, type ContactField, type ContactInput, type ServiceChoice } from "@/lib/contact";
 import { toggleTopic } from "@/lib/booking";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -68,7 +68,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(input),
+        body: JSON.stringify({ ...input, [TRAP_FIELD]: String(new FormData(form.current ?? undefined).get(TRAP_FIELD) ?? "") }),
       });
       if (!response.ok) throw new Error(String(response.status));
       setStatus("sent");
@@ -138,6 +138,14 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
           error={errors.lines ? f.errors.lines : undefined}
           onInput={() => revalidate("lines")}
         />
+      </div>
+
+      {/* Parany per a robots: fora de la vista i del teclat; una persona no l'omple mai. */}
+      <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
+        <label>
+          Web
+          <input type="text" name={TRAP_FIELD} tabIndex={-1} autoComplete="off" defaultValue="" />
+        </label>
       </div>
 
       <fieldset>

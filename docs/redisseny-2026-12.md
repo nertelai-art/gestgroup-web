@@ -76,8 +76,8 @@ Per fases, cadascuna amb la seva branca i la seva PR. Producció no es toca fins
    degradat).
 3. **La reserva de debò.** Incrustar el Microsoft Bookings (`NEXT_PUBLIC_BOOKINGS_URL`) i actualitzar la
    política de galetes.
-4. **El formulari que arriba.** Fusionar la PR #5 (enviament amb Resend a la bústia general) un cop
-   resolt l'avís legal.
+4. **El formulari que arriba.** La PR #5 (enviament amb Resend a la bústia general) ja manté l'avís
+   legal; falta la clau de Resend i confirmar la bústia.
 5. **Fotos pròpies.** Substituir les del model pel que ens passin (equip, oficina).
 6. **Sortida al domini**: redireccions de les adreces `.php` velles una per una, SEO i GEO segons
    `nertel-seo`, `og:image`, i obrir la indexació.

@@ -145,10 +145,14 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
   minutos»), `/[lang]/aviso-legal`, `/[lang]/privacidad` i `/[lang]/cookies`. Les legals són en castellà
   en tots dos idiomes (`lang="es"`), com a la seva web.
 - `/[lang]/empresa` i `/[lang]/casos/…` (el web d'abans) redirigeixen des de `next.config.ts`.
+- Les adreces de la web vella (`.php`, el blog) redirigeixen a les pàgines noves (`src/data/redirects.ts`).
 - `src/proxy.ts` només fa la redirecció de l'arrel a l'idioma del navegador.
 
 ## Pendent
 
+- **Pas a gestgroup.es** (opció A: es queda a Vercel i ells canvien els DNS): com ho tenen ara, què
+  demanar-los i la llista del dia del canvi, a `docs/llancament.md`. Les redireccions de les adreces
+  velles ja hi són (`src/data/redirects.ts`).
 - **La reserva és una simulació** (`BookingFlow`, `src/lib/booking.ts` amb proves): quatre passos (tema, i se'n
   pot triar més d'un, `toggleTopic`; «No lo sé aún» va sol,
   dia i hora, dades, confirmació) amb hores inventades, i no reserva ni envia res; ho diu l'etiqueta
@@ -164,9 +168,10 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
 - **WhatsApp**: el botó de la pàgina de contacte només surt amb `NEXT_PUBLIC_WHATSAPP` (xifres amb el 34).
   A la seva web només hi ha el fix: s'ha de demanar a Gestgroup quin número té WhatsApp.
 - Si s'acaba incrustant el Bookings, la política de galetes ha de dir que hi ha un servei de Microsoft.
-- **El formulari no s'envia enlloc**: `/api/contact` valida i respon `delivered: false`. S'ha de preguntar
-  a Gestgroup a quin correu el volen (fins ara es comptava amb `gestgroup@gestgroup.es`); l'enviament
-  (Resend) és a la PR #5.
+- **El formulari** s'envia amb Resend (`src/lib/contact-mail.ts`; el proveïdor només a
+  `src/lib/email/resend.ts`), des d'un domini verificat de Nertel (`nertel.ai`): a Gestgroup només li
+  cal confirmar l'adreça on el vol rebre (`MAIL_TO`; el briefing diu `gestgroup@gestgroup.es`). Fins que
+  no hi hagi `RESEND_API_KEY`, `MAIL_FROM` i `MAIL_TO`, respon `delivered: false`. Porta un camp parany.
 - **«Actualidad»** no és al menú ni al peu: aquest web no té notícies. S'ha de decidir amb Gestgroup.
 - La traducció al català, el cas MDM (tret), l'avís legal i la resta de preguntes: «Pendent de
   confirmar» de `docs/briefing-v2.1.md`.
@@ -180,9 +185,8 @@ guia d'implementació i el que els hem de demanar són a `docs/redisseny-2026-12
 - Públic a `gestgroup-web.vercel.app` des del 12-11-2026. Les variables de la demo i de PostHog s'han
   esborrat de Vercel: el projecte no en té cap.
 - Sota el peu hi ha la franja «Web feta per Nertel» (`nertel-credit.ts`), com a les altres webs de
-  clients. Quan passi a `gestgroup.es`, canvia-hi el `utm_source` (i la prova).
-- El web no fa servir galetes pròpies (el tema es desa a `localStorage`): la política de galetes s'ha de
-  refer quan passi al domini, i l'avís legal l'ha de revisar Gestgroup.
+  clients. El `utm_source` surt de `NEXT_PUBLIC_SITE_URL`: canvia sol quan passi a `gestgroup.es`.
+- El web no fa servir galetes (el tema es desa a `localStorage`) ni analítica.
 
 ## Git
 

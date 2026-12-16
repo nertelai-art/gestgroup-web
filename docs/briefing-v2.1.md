@@ -381,8 +381,8 @@ Producció ensenya el web d'abans fins que Gestgroup validi la previsualització
 | `contactar.php#reunion` | `/[lang]/contacto#reunion` |
 | `blog.php` («Actualidad») | No n'hi ha: no és al menú ni al peu |
 
-Les redireccions de les adreces `.php` velles són a la PR #5 (`feat/go-live-prep`, en esborrany):
-caldrà afegir-hi `gestinnova.php` i apuntar-les a aquestes rutes.
+Les redireccions de les adreces `.php` velles (`gestinnova.php` inclosa) apunten a aquestes rutes
+(`src/data/redirects.ts`, PR #5).
 
 ### Decisions nostres
 
@@ -395,9 +395,9 @@ caldrà afegir-hi `gestinnova.php` i apuntar-les a aquestes rutes.
 - **Fotos**: les tres de la seva web (de banc d'imatges), una per servei.
 - **Calendari de reserves**: pendent del seu enllaç de Microsoft Bookings (`NEXT_PUBLIC_BOOKINGS_URL`).
   Sense, `#reunion` ensenya un avís amb el telèfon i el correu.
-- **Formulari**: camps i missatge del briefing. Encara no s'envia (l'enviament és a la PR #5).
+- **Formulari**: camps i missatge del briefing. S'envia amb Resend un cop configurat (PR #5).
 - **Legals**: tres enllaços al peu, com demana el briefing. L'avís legal és el que vam redactar
-  nosaltres; la PR #5 el treia, i s'ha de resoldre abans de fusionar-la.
+  nosaltres; la PR #5 el treia i, en fusionar-la amb aquest briefing, s'hi ha quedat (16-12-2026).
 - **Català**: traducció nostra de tots els textos.
 - **Tancament de «Quiénes somos»**: el briefing no en porta; hi hem posat el de la portada.
 

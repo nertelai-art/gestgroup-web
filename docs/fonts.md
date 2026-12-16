@@ -60,8 +60,8 @@ Pàgines: portada, quienes-somos, gestcost, gestinnova, gesthelp, blog, el cas M
 - **Avís legal**: la seva web no en té. El del web nou el redacta Nertel amb les seves dades; l'han de
   revisar (i hi falten les dades del Registre Mercantil).
 - **Política de galetes**: és la de la seva web, i les taules descriuen les galetes de la web vella
-  (`rgpdModel`, `PHPSESSID`, Google Analytics), que el web nou no fa servir. Des que no és demo
-  (12-11-2026) el web no posa cap galeta. Cal refer les taules quan es publiqui al seu domini.
+  (`rgpdModel`, `PHPSESSID`, Google Analytics amb un `UA-` que Google va apagar el 2023), que el web nou
+  no fa servir: no posa cap galeta. Cal refer les taules quan es publiqui al seu domini.
 
 - **Nombre de clients**: la portada diu «+100», «Compañía» i «Gestor Global» diuen «+500». No el posem.
 - **Estalvi**: «33%» a la portada, «+30%» i «30%» a la resta. Fem servir 30%.
@@ -70,4 +70,4 @@ Pàgines: portada, quienes-somos, gestcost, gestinnova, gesthelp, blog, el cas M
 - **Facturació** («1M€ l'últim any» / «+1M Facturació 2021»): no la posem.
 - Logotip en vectorial (el nostre és redibuixat, provisional), fotos reals de l'equip i de l'oficina,
   i si tenen certificacions de fabricants (Microsoft, etc.).
-- Raó social i CIF per a l'avís legal; on han d'arribar les sol·licituds del formulari.
+- A quina adreça volen rebre les sol·licituds del formulari (vegeu `docs/llancament.md`).
