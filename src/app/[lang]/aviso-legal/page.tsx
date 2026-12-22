@@ -3,11 +3,12 @@ import { notFound } from "next/navigation";
 import { LegalView } from "@/components/pages/LegalView";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/aviso-legal">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  return { title: `${getDictionary(lang).legal.notice} · Gestgroup`, alternates: { canonical: `/${lang}/aviso-legal` } };
+  return pageMetadata("/aviso-legal", lang, { title: `${getDictionary(lang).legal.notice} · Gestgroup` });
 }
 
 export default async function Page({ params }: PageProps<"/[lang]/aviso-legal">) {

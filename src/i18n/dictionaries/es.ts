@@ -10,7 +10,7 @@ import type { ServiceId, ServicePage } from "../types";
 const servicePages: Record<ServiceId, ServicePage> = {
   gestcost: {
     meta: {
-      title: "Gestcost · Optimización de costes informáticos | Gestgroup",
+      title: "Optimización de costes informáticos · Gestcost | Gestgroup",
       description: "Analizamos tus facturas y optimizamos los costes del área de informática con métodos Lean y Kaizen. 33 % de ahorro medio.",
     },
     name: "Gestcost",
@@ -89,7 +89,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
   },
   gesthelp: {
     meta: {
-      title: "GestHelp · Mucho más que un HelpDesk | Gestgroup",
+      title: "Soporte informático 24 horas para empresas | GestHelp",
       description: "Técnicos de nivel 1 rápidos y eficaces, sin permanencias y disponibles las 24 horas para las incidencias y peticiones de tu empresa.",
     },
     name: "GestHelp",
@@ -124,7 +124,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
   },
   gestmanager: {
     meta: {
-      title: "GestManager · Management de su departamento IT | Gestgroup",
+      title: "Gestión del departamento de IT de tu empresa | GestManager",
       description: "Gestionamos el departamento de IT, optimizamos su infraestructura y guiamos la transformación digital de tu empresa.",
     },
     name: "GestManager",
@@ -170,7 +170,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
   },
   gestworld: {
     meta: {
-      title: "GestWorld · Internacionales y con la misma fiabilidad | Gestgroup",
+      title: "Soporte IT internacional y gestión de facturas | GestWorld",
       description: "Gestión de facturas en cada país y soporte internacional en diferentes idiomas, 24 horas, los 365 días del año.",
     },
     name: "GestWorld",
@@ -208,7 +208,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
 
 const es = {
   meta: {
-    title: "Gestgroup · Tu consultoría que piensa en el ahorro",
+    title: "Consultoría de optimización de costes de IT | Gestgroup",
     description: "Optimizamos los costes y los recursos del departamento de informática: negociación, ahorro, reporting, proyectos y soporte las 24 horas, los 365 días del año.",
   },
   skip: "Saltar al contenido",
@@ -216,8 +216,8 @@ const es = {
     label: "Navegación principal",
     about: "Quiénes somos",
     contact: "Contacto",
-    // No és de la presentació: resumeix el seu «Contacta con nuestros asesores».
-    cta: "Habla con un asesor",
+    // Del briefing v2.1: la reunió de 20 minuts és l'acció principal de tot el web (recuperada el 22-12-2026).
+    cta: "Reserva 20 minutos",
     language: "Idioma",
     menu: "Menú",
     close: "Cerrar menú",
@@ -330,7 +330,7 @@ const es = {
   servicePages,
   about: {
     meta: {
-      title: "Quiénes somos | Gestgroup",
+      title: "Quiénes somos · Consultoría de IT en Girona | Gestgroup",
       description: "Empresa especializada en optimización de costes y recursos de los departamentos de tecnología de la información. Más de 25 años de experiencia.",
     },
     title: "Quiénes somos",
@@ -401,13 +401,13 @@ const es = {
   },
   contact: {
     meta: {
-      title: "Contacto | Gestgroup",
-      description: "Habla con nuestros asesores especializados: reserva una reunión o escríbenos. Gestgroup, Girona. 931 156 344.",
+      title: "Contacto · Reserva 20 minutos | Gestgroup",
+      description: "Reserva una reunión de 20 minutos o escríbenos. Gestgroup, Girona. 931 156 344.",
     },
     booking: {
-      // La reserva no és de la presentació: és l'eina que ja teníem, amb el titular adaptat.
-      title: "Reserva una reunión con nuestros asesores",
-      text: "Elige el día y la hora. Recibirás la confirmación por email con el enlace a la videollamada.",
+      // Titular i text del briefing v2.1 (9.1).
+      title: "Reserva 20 minutos con nosotros",
+      text: "Elige el día y la hora. En 20 minutos sabrás qué te podemos aportar y con qué precio orientativo. Recibirás la confirmación por email con el enlace a la videollamada.",
       mobile: "Ver disponibilidad",
       // Només es veu mentre Gestgroup no ens passa la seva pàgina de Microsoft Bookings.
       frameTitle: "Calendario de reservas de Gestgroup",
@@ -426,7 +426,7 @@ const es = {
         topicText: "Puedes elegir más de uno. Así llegamos a la reunión con lo tuyo preparado.",
         fromDiagnosis: "Según tu diagnóstico",
         dayTitle: "Elige día y hora",
-        dayText: "Hora de Madrid.",
+        dayText: "Reunión de 20 minutos, hora de Madrid.",
         pickDay: "Elige un día para ver las horas libres.",
         prevWeek: "Semana anterior",
         nextWeek: "Semana siguiente",

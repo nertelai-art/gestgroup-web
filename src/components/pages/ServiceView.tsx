@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/layout/JsonLd";
 import { Closing } from "@/components/sections/Closing";
 import { Lines } from "@/components/sections/Lines";
 import { SectionTitle } from "@/components/sections/SectionTitle";
@@ -8,6 +9,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { ServiceBlock, ServiceId } from "@/i18n/types";
 import { routes } from "@/lib/routes";
+import { serviceJsonLd } from "@/lib/seo";
 import { serviceColors } from "@/lib/service-colors";
 
 /**
@@ -21,6 +23,7 @@ export function ServiceView({ id, locale, t }: { id: ServiceId; locale: Locale; 
   const page = t.servicePages[id];
   return (
     <div style={{ "--svc": serviceColors[id] } as React.CSSProperties}>
+      <JsonLd data={serviceJsonLd(id, locale, t)} />
       <section aria-labelledby="servei-title" className="svc-hero">
         <div className="container-x svc-hero-grid">
           <div>

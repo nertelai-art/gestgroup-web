@@ -2,8 +2,9 @@
 
 Web nova de Gestgroup (gestgroup.es): **consultoria d'optimització de costos i recursos d'IT**, de
 Girona («Tu consultoría que piensa en el ahorro»). Quatre línies de servei: **Gestcost**, **GestHelp**,
-**GestManager** i **GestWorld**. Acció principal: **«Habla con un asesor»** (porta a la reserva de la
-pàgina de contacte). Idiomes: castellà (per defecte), català, francès i anglès; tot el que no és
+**GestManager** i **GestWorld**. Acció principal: **«Reserva 20 minutos»** (porta a la reserva de la
+pàgina de contacte): és del briefing v2.1, i el correu del 14-12-2026 de Gestgroup només parlava de format; es
+va treure per error amb la presentació i es va recuperar el 22-12-2026. Idiomes: castellà (per defecte), català, francès i anglès; tot el que no és
 castellà és traducció nostra.
 
 Les regles de casa (`~/.claude/CLAUDE.md`) valen aquí. Això és el que és propi d'aquest repositori.
@@ -49,8 +50,8 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
   nom, la paraula de color, lema, text i tres punts (lletra del cercle, títol, subtítol i text).
 - El color de cada línia és a `src/lib/service-colors.ts` (un sol lloc): COST magenta, HELP blau,
   MANAGER verd blavós, WORLD violeta.
-- El que **no** és de la presentació i hem posat nosaltres: els textos alternatius de les fotos, «Habla
-  con un asesor», el títol «Nuestras líneas», la reserva, el formulari, el diagnòstic i l'entrevista.
+- El que **no** és de la presentació i hem posat nosaltres: els textos alternatius de les fotos, «Reserva
+  20 minutos» (briefing v2.1), el títol «Nuestras líneas», la reserva, el formulari, el diagnòstic i l'entrevista.
 
 ## Aspecte
 
@@ -107,6 +108,15 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
   proposta nostra, no un logotip oficial.
 - El diagnòstic recomana Gestcost, GestHelp i GestManager; GestWorld no surt de cap pregunta.
 - El selector d'idioma és `LanguageMenu`; un idioma nou s'afegeix a `locales` i `localeInfo`.
+
+## SEO
+
+- `src/lib/seo.ts` dona les metadades **senceres** de cada pàgina (`pageMetadata`): Next substitueix `alternates` i
+  `openGraph` del layout, no els barreja. Una pàgina nova ha de passar per aquí; ho vigila `seo.test.ts` (idiomes,
+  canònica, imatge, títols únics de fins a 60 caràcters i descripcions de fins a 160).
+- Els títols diuen què busca la gent i són **proposta nostra**, sense dades de Search Console. L'H1 continua sent el lema.
+- Els textos legals (en castellà a tots els idiomes) tenen per canònica la versió `/es`.
+- Les adreces de la web vella són a `src/data/redirects.ts` (abans, a la PR #5). `/llms.txt` surt del diccionari.
 
 ## Pendent
 

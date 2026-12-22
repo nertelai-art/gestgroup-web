@@ -7,7 +7,7 @@ import type { Dictionary } from "./es";
 const servicePages: Record<ServiceId, ServicePage> = {
   gestcost: {
     meta: {
-      title: "Gestcost · Optimisation des coûts informatiques | Gestgroup",
+      title: "Optimisation des coûts informatiques · Gestcost | Gestgroup",
       description: "Nous analysons vos factures et optimisons les coûts du service informatique avec les méthodes Lean et Kaizen. 33 % d'économies en moyenne.",
     },
     name: "Gestcost",
@@ -85,8 +85,8 @@ const servicePages: Record<ServiceId, ServicePage> = {
   },
   gesthelp: {
     meta: {
-      title: "GestHelp · Bien plus qu'un HelpDesk | Gestgroup",
-      description: "Des techniciens de niveau 1 rapides et efficaces, sans engagement de durée et disponibles 24 heures sur 24 pour les incidents et les demandes de votre entreprise.",
+      title: "Support informatique 24h/24 pour entreprises | GestHelp",
+      description: "Des techniciens de niveau 1 rapides et efficaces, sans engagement de durée et disponibles 24h/24 pour les incidents et les demandes de votre entreprise.",
     },
     name: "GestHelp",
     word: "Help",
@@ -120,7 +120,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
   },
   gestmanager: {
     meta: {
-      title: "GestManager · Management de votre département IT | Gestgroup",
+      title: "Gestion du département IT de l'entreprise | GestManager",
       description: "Nous gérons le département IT, optimisons son infrastructure et guidons la transformation numérique de votre entreprise.",
     },
     name: "GestManager",
@@ -166,7 +166,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
   },
   gestworld: {
     meta: {
-      title: "GestWorld · Internationaux, avec la même fiabilité | Gestgroup",
+      title: "Support IT international et gestion de factures | GestWorld",
       description: "Gestion des factures dans chaque pays et support international en plusieurs langues, 24 heures sur 24, 365 jours par an.",
     },
     name: "GestWorld",
@@ -204,7 +204,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
 
 const fr: Dictionary = {
   meta: {
-    title: "Gestgroup · Votre cabinet de conseil qui pense aux économies",
+    title: "Conseil en optimisation des coûts IT | Gestgroup",
     description: "Nous optimisons les coûts et les ressources du service informatique : négociation, économies, reporting, projets et support 24 heures sur 24, 365 jours par an.",
   },
   skip: "Aller au contenu",
@@ -212,7 +212,7 @@ const fr: Dictionary = {
     label: "Navigation principale",
     about: "Qui sommes-nous",
     contact: "Contact",
-    cta: "Parlez à un conseiller",
+    cta: "Réservez 20 minutes",
     language: "Langue",
     menu: "Menu",
     close: "Fermer le menu",
@@ -321,7 +321,7 @@ const fr: Dictionary = {
   servicePages,
   about: {
     meta: {
-      title: "Qui sommes-nous | Gestgroup",
+      title: "Qui sommes-nous · Conseil IT à Gérone | Gestgroup",
       description: "Entreprise spécialisée dans l'optimisation des coûts et des ressources des départements des technologies de l'information. Plus de 25 ans d'expérience.",
     },
     title: "Qui sommes-nous",
@@ -391,12 +391,12 @@ const fr: Dictionary = {
   },
   contact: {
     meta: {
-      title: "Contact | Gestgroup",
-      description: "Parlez à nos conseillers spécialisés : réservez une réunion ou écrivez-nous. Gestgroup, Girona. 931 156 344.",
+      title: "Contact · Réservez 20 minutes | Gestgroup",
+      description: "Réservez une réunion de 20 minutes ou écrivez-nous. Gestgroup, Gérone. +34 931 156 344.",
     },
     booking: {
-      title: "Réservez une réunion avec nos conseillers",
-      text: "Choisissez le jour et l'heure. Vous recevrez la confirmation par e-mail avec le lien de la visioconférence.",
+      title: "Réservez 20 minutes avec nous",
+      text: "Choisissez le jour et l'heure. En 20 minutes, vous saurez ce que nous pouvons vous apporter et à quel prix indicatif. Vous recevrez la confirmation par e-mail avec le lien de la visioconférence.",
       mobile: "Voir les disponibilités",
       frameTitle: "Calendrier de réservation de Gestgroup",
       pending: "Le calendrier Microsoft Bookings de Gestgroup s'affichera ici. En attendant, appelez-nous ou écrivez-nous.",
@@ -414,7 +414,7 @@ const fr: Dictionary = {
         topicText: "Vous pouvez en choisir plusieurs. Nous arrivons ainsi à la réunion avec votre dossier préparé.",
         fromDiagnosis: "D'après votre diagnostic",
         dayTitle: "Choisissez le jour et l'heure",
-        dayText: "Heure de Madrid.",
+        dayText: "Réunion de 20 minutes, heure de Madrid.",
         pickDay: "Choisissez un jour pour voir les heures libres.",
         prevWeek: "Semaine précédente",
         nextWeek: "Semaine suivante",

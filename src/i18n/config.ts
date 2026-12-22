@@ -3,11 +3,11 @@ export type Locale = (typeof locales)[number];
 
 /**
  * El nom de cada idioma en el seu propi idioma (per al selector), i com es diu a `hreflang` i a Open
- * Graph. El francès i l'anglès es van afegir l'11-12-2026 a petició de l'usuari: són traducció nostra.
+ * Graph. `hreflang` va sense país: també treballen a Andorra i Portugal. El francès i l'anglès es van afegir l'11-12-2026 a petició de l'usuari: són traducció nostra.
  */
 export const localeInfo: Record<Locale, { name: string; hreflang: string; og: string }> = {
-  es: { name: "Español", hreflang: "es-ES", og: "es_ES" },
-  ca: { name: "Català", hreflang: "ca-ES", og: "ca_ES" },
+  es: { name: "Español", hreflang: "es", og: "es_ES" },
+  ca: { name: "Català", hreflang: "ca", og: "ca_ES" },
   fr: { name: "Français", hreflang: "fr", og: "fr_FR" },
   en: { name: "English", hreflang: "en", og: "en_GB" },
 };

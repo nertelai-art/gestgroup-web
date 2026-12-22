@@ -7,8 +7,9 @@ import { JsonLd } from "@/components/layout/JsonLd";
 import { RevealObserver } from "@/components/layout/RevealObserver";
 import { themeScript } from "@/components/layout/ThemeToggle";
 import { site } from "@/data/site";
-import { defaultLocale, isLocale, localeInfo, locales } from "@/i18n/config";
+import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { siteJsonLd } from "@/lib/seo";
 import "../globals.css";
 
 // Les tres lletres de la presentació del 14-12-2026 (les que porta incrustades el PDF): Open Sans al
@@ -26,31 +27,8 @@ export const viewport: Viewport = {
   colorScheme: "light dark",
 };
 
-/** El web no s'indexa mentre no sigui al domini del client. */
-const indexable = process.env.SITE_INDEXABLE === "true";
-
-export async function generateMetadata({ params }: Pick<LayoutProps<"/[lang]">, "params">): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
-  const t = getDictionary(lang);
-  return {
-    metadataBase: new URL(site.url),
-    title: t.meta.title,
-    description: t.meta.description,
-    robots: indexable ? undefined : { index: false, follow: false },
-    alternates: {
-      canonical: `/${lang}`,
-      languages: { ...Object.fromEntries(locales.map((code) => [localeInfo[code].hreflang, `/${code}`])), "x-default": `/${defaultLocale}` },
-    },
-    openGraph: {
-      title: t.meta.title,
-      description: t.meta.description,
-      locale: localeInfo[lang].og,
-      siteName: "Gestgroup",
-      type: "website",
-    },
-  };
-}
+/** La resta de metadades les dona cada pàgina sencera (`pageMetadata`). */
+export const metadata: Metadata = { metadataBase: new URL(site.url) };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
@@ -73,7 +51,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         </main>
         <Footer locale={lang} t={t} />
         <RevealObserver />
-        <JsonLd locale={lang} t={t} />
+        <JsonLd data={siteJsonLd(lang, t)} />
       </body>
     </html>
   );

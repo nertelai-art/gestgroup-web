@@ -7,7 +7,7 @@ import type { Dictionary } from "./es";
 const servicePages: Record<ServiceId, ServicePage> = {
   gestcost: {
     meta: {
-      title: "Gestcost · IT cost optimisation | Gestgroup",
+      title: "IT cost optimisation for companies · Gestcost | Gestgroup",
       description: "We analyse your invoices and optimise the costs of the IT area with Lean and Kaizen methods. 33% average savings.",
     },
     name: "Gestcost",
@@ -85,7 +85,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
   },
   gesthelp: {
     meta: {
-      title: "GestHelp · Much more than a HelpDesk | Gestgroup",
+      title: "24-hour IT support for companies | GestHelp",
       description: "Fast, effective level 1 technicians, with no minimum term and available 24 hours a day for your company's incidents and requests.",
     },
     name: "GestHelp",
@@ -120,7 +120,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
   },
   gestmanager: {
     meta: {
-      title: "GestManager · Management of your IT department | Gestgroup",
+      title: "IT department management for companies | GestManager",
       description: "We manage the IT department, optimise its infrastructure and guide your company's digital transformation.",
     },
     name: "GestManager",
@@ -166,7 +166,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
   },
   gestworld: {
     meta: {
-      title: "GestWorld · International, with the same reliability | Gestgroup",
+      title: "International IT support and invoice management | GestWorld",
       description: "Invoice management in every country and international support in different languages, 24 hours a day, 365 days a year.",
     },
     name: "GestWorld",
@@ -204,7 +204,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
 
 const en: Dictionary = {
   meta: {
-    title: "Gestgroup · Your consultancy that thinks about savings",
+    title: "IT cost optimisation consultancy | Gestgroup",
     description: "We optimise the costs and resources of the IT department: negotiation, savings, reporting, projects and support 24 hours a day, 365 days a year.",
   },
   skip: "Skip to content",
@@ -212,7 +212,7 @@ const en: Dictionary = {
     label: "Main navigation",
     about: "About us",
     contact: "Contact",
-    cta: "Talk to an adviser",
+    cta: "Book 20 minutes",
     language: "Language",
     menu: "Menu",
     close: "Close menu",
@@ -321,7 +321,7 @@ const en: Dictionary = {
   servicePages,
   about: {
     meta: {
-      title: "About us | Gestgroup",
+      title: "About us · IT consultancy in Girona | Gestgroup",
       description: "A company specialising in optimising the costs and resources of information technology departments. More than 25 years of experience.",
     },
     title: "About us",
@@ -391,12 +391,12 @@ const en: Dictionary = {
   },
   contact: {
     meta: {
-      title: "Contact | Gestgroup",
-      description: "Talk to our specialist advisers: book a meeting or write to us. Gestgroup, Girona. 931 156 344.",
+      title: "Contact · Book 20 minutes | Gestgroup",
+      description: "Book a 20-minute meeting or write to us. Gestgroup, Girona, Spain. +34 931 156 344.",
     },
     booking: {
-      title: "Book a meeting with our advisers",
-      text: "Choose the day and time. You will receive confirmation by email with the link to the video call.",
+      title: "Book 20 minutes with us",
+      text: "Choose the day and time. In 20 minutes you will know what we can offer you and at what indicative price. You will receive confirmation by email with the video call link.",
       mobile: "See availability",
       frameTitle: "Gestgroup booking calendar",
       pending: "Gestgroup's Microsoft Bookings calendar will go here. In the meantime, call us or write to us.",
@@ -414,7 +414,7 @@ const en: Dictionary = {
         topicText: "You can pick more than one. So we come to the meeting with your case prepared.",
         fromDiagnosis: "From your diagnosis",
         dayTitle: "Pick a day and a time",
-        dayText: "Madrid time.",
+        dayText: "20-minute meeting, Madrid time.",
         pickDay: "Pick a day to see the open times.",
         prevWeek: "Previous week",
         nextWeek: "Next week",

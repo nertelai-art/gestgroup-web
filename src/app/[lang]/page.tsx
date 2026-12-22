@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Clients } from "@/components/sections/Clients";
 import { DiagTeaser } from "@/components/sections/DiagTeaser";
@@ -11,6 +12,13 @@ import { Support } from "@/components/sections/Support";
 import { Value } from "@/components/sections/Value";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+  return pageMetadata("", lang, getDictionary(lang).meta);
+}
 
 // Els blocs i l'ordre són els de les diapositives de la presentació del 14-12-2026: portada, serveis,
 // xifres, suport, clients i valor afegit. Les quatre línies (que a la presentació tenen una diapositiva

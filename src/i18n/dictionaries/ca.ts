@@ -7,7 +7,7 @@ import type { Dictionary } from "./es";
 const servicePages: Record<ServiceId, ServicePage> = {
   gestcost: {
     meta: {
-      title: "Gestcost · Optimització de costos informàtics | Gestgroup",
+      title: "Optimització de costos informàtics · Gestcost | Gestgroup",
       description: "Analitzem les teves factures i optimitzem els costos de l'àrea d'informàtica amb mètodes Lean i Kaizen. 33 % d'estalvi mitjà.",
     },
     name: "Gestcost",
@@ -85,7 +85,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
   },
   gesthelp: {
     meta: {
-      title: "GestHelp · Molt més que un HelpDesk | Gestgroup",
+      title: "Suport informàtic 24 hores per a empreses | GestHelp",
       description: "Tècnics de nivell 1 ràpids i eficaços, sense permanències i disponibles les 24 hores per a les incidències i peticions de la teva empresa.",
     },
     name: "GestHelp",
@@ -120,7 +120,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
   },
   gestmanager: {
     meta: {
-      title: "GestManager · Management del seu departament d'IT | Gestgroup",
+      title: "Gestió del departament d'IT de la teva empresa | GestManager",
       description: "Gestionem el departament d'IT, n'optimitzem la infraestructura i guiem la transformació digital de la teva empresa.",
     },
     name: "GestManager",
@@ -166,7 +166,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
   },
   gestworld: {
     meta: {
-      title: "GestWorld · Internacionals i amb la mateixa fiabilitat | Gestgroup",
+      title: "Suport IT internacional i gestió de factures | GestWorld",
       description: "Gestió de factures a cada país i suport internacional en diferents idiomes, 24 hores, els 365 dies de l'any.",
     },
     name: "GestWorld",
@@ -204,7 +204,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
 
 const ca: Dictionary = {
   meta: {
-    title: "Gestgroup · La teva consultoria que pensa en l'estalvi",
+    title: "Consultoria d'optimització de costos d'IT | Gestgroup",
     description: "Optimitzem els costos i els recursos del departament d'informàtica: negociació, estalvi, reporting, projectes i suport les 24 hores, els 365 dies de l'any.",
   },
   skip: "Salta al contingut",
@@ -212,7 +212,7 @@ const ca: Dictionary = {
     label: "Navegació principal",
     about: "Qui som",
     contact: "Contacte",
-    cta: "Parla amb un assessor",
+    cta: "Reserva 20 minuts",
     language: "Idioma",
     menu: "Menú",
     close: "Tanca el menú",
@@ -321,7 +321,7 @@ const ca: Dictionary = {
   servicePages,
   about: {
     meta: {
-      title: "Qui som | Gestgroup",
+      title: "Qui som · Consultoria d'IT a Girona | Gestgroup",
       description: "Empresa especialitzada en optimització de costos i recursos dels departaments de tecnologia de la informació. Més de 25 anys d'experiència.",
     },
     title: "Qui som",
@@ -391,12 +391,12 @@ const ca: Dictionary = {
   },
   contact: {
     meta: {
-      title: "Contacte | Gestgroup",
-      description: "Parla amb els nostres assessors especialitzats: reserva una reunió o escriu-nos. Gestgroup, Girona. 931 156 344.",
+      title: "Contacte · Reserva 20 minuts | Gestgroup",
+      description: "Reserva una reunió de 20 minuts o escriu-nos. Gestgroup, Girona. 931 156 344.",
     },
     booking: {
-      title: "Reserva una reunió amb els nostres assessors",
-      text: "Tria el dia i l'hora. Rebràs la confirmació per correu amb l'enllaç a la videotrucada.",
+      title: "Reserva 20 minuts amb nosaltres",
+      text: "Tria el dia i l'hora. En 20 minuts sabràs què et podem aportar i amb quin preu orientatiu. Rebràs la confirmació per correu amb l'enllaç a la videotrucada.",
       mobile: "Veure disponibilitat",
       frameTitle: "Calendari de reserves de Gestgroup",
       pending: "Aquí hi anirà el calendari de Microsoft Bookings de Gestgroup. Mentrestant, truca'ns o escriu-nos.",
@@ -414,7 +414,7 @@ const ca: Dictionary = {
         topicText: "En pots triar més d'un. Així arribem a la reunió amb el teu cas preparat.",
         fromDiagnosis: "Segons el teu diagnòstic",
         dayTitle: "Tria dia i hora",
-        dayText: "Hora de Madrid.",
+        dayText: "Reunió de 20 minuts, hora de Madrid.",
         pickDay: "Tria un dia per veure les hores lliures.",
         prevWeek: "Setmana anterior",
         nextWeek: "Setmana següent",
