@@ -24,8 +24,8 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
 - **Mai el nom del client per a qui era la presentació** (hi ha una prova), ni els mòbils ni els correus
   personals de la diapositiva de contacte: el repositori és públic.
 - Ni preus ni imports (hi ha una prova). Cap botó apunta a `#`: les adreces surten de `src/lib/routes.ts`.
-- La branca `feat/presentation-format` ho aplica; **producció encara ensenya el web del briefing v2.1**
-  (desplegat el 14-12-2026 al matí) fins que l'usuari digui de desplegar.
+- L'usuari va dir de publicar-ho a `gestgroup-web.vercel.app` el 22-12-2026 (PR #11 i #5), abans que Gestgroup ho
+  hagi validat.
 
 ## Ordres
 
@@ -116,14 +116,17 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
   canònica, imatge, títols únics de fins a 60 caràcters i descripcions de fins a 160).
 - Els títols diuen què busca la gent i són **proposta nostra**, sense dades de Search Console. L'H1 continua sent el lema.
 - Els textos legals (en castellà a tots els idiomes) tenen per canònica la versió `/es`.
-- Les adreces de la web vella són a `src/data/redirects.ts` (abans, a la PR #5). `/llms.txt` surt del diccionari.
+- Les adreces de la web vella són a `src/data/redirects.ts`. `/llms.txt` surt del diccionari.
 
 ## Pendent
 
+- **Pas a gestgroup.es** (opció A: es queda a Vercel i ells canvien els DNS): com ho tenen ara, què demanar-los i la
+  llista del dia del canvi, a `docs/llancament.md`.
 - **«Resultados en cifras» (`Charts`, a la portada) porta DADES INVENTADES** (`t.charts`) i **la pàgina no ho
   diu**: l'usuari va demanar veure com quedarien els gràfics i va fer treure l'etiqueta «Datos de ejemplo»
-  (14-12-2026). **No pot anar a producció així**: abans cal posar-hi xifres reals de Gestgroup o treure la
-  secció. Recorda-ho a l'usuari quan digui de desplegar.
+  (14-12-2026). El 22-12-2026 va dir de desplegar-ho així a `gestgroup-web.vercel.app`, sense indexar, perquè
+  Gestgroup ho vegi. **No pot passar a gestgroup.es així**: abans cal posar-hi xifres reals o treure la secció.
+  Recorda-ho a l'usuari abans del canvi de domini.
 - **La reserva és una simulació** (`BookingFlow`, `src/lib/booking.ts` amb proves): quatre passos (tema, i se'n
   pot triar més d'un, `toggleTopic`; «No lo sé aún» va sol,
   dia i hora, dades, confirmació) amb hores inventades, i no reserva ni envia res; ho diu l'etiqueta
@@ -140,13 +143,13 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
   A la seva web només hi ha el fix: s'ha de demanar a Gestgroup quin número té WhatsApp.
 - Si s'acaba incrustant el Bookings (o una analítica), cal refer la política de galetes i no carregar-lo fins que la
   persona hi estigui d'acord, com ja es fa amb el vídeo de YouTube.
-- **El formulari no s'envia enlloc**: `/api/contact` valida i respon `delivered: false`. S'ha de preguntar
-  a Gestgroup a quin correu el volen (fins ara es comptava amb `gestgroup@gestgroup.es`); l'enviament
-  (Resend) és a la PR #5.
+- **El formulari** s'envia amb Resend (`src/lib/contact-mail.ts`; el proveïdor només a `src/lib/email/resend.ts`), des
+  d'un domini verificat de Nertel (`nertel.ai`), cap a `gestgroup@gestgroup.es` (`MAIL_TO`, ho diu el briefing v2.1).
+  Fins que no hi hagi `RESEND_API_KEY`, `MAIL_FROM` i `MAIL_TO` a Vercel, respon `delivered: false` i **la pantalla diu
+  que no s'ha pogut enviar** i dona el telèfon: mai «Gracias» si no ha sortit cap correu. Porta un camp parany.
 - **«Actualidad»** no és al menú ni al peu: aquest web no té notícies. S'ha de decidir amb Gestgroup.
 - Tot el que s'ha de confirmar amb Gestgroup sobre la presentació: «Pendent de confirmar» de
   `docs/presentacio-2026-12.md`. L'avís legal l'han de revisar ells.
-- `og:image` pròpia.
 
 ## Ja no és una demo
 
@@ -156,7 +159,7 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
 - Públic a `gestgroup-web.vercel.app` des del 12-11-2026. Les variables de la demo i de PostHog s'han
   esborrat de Vercel: el projecte no en té cap.
 - Sota el peu hi ha la franja «Web feta per Nertel» (`nertel-credit.ts`), com a les altres webs de
-  clients. Quan passi a `gestgroup.es`, canvia-hi el `utm_source` (i la prova).
+  clients. El `utm_source` surt de `NEXT_PUBLIC_SITE_URL`: canvia sol quan passi a `gestgroup.es`.
 - El web no posa galetes pròpies. La política de galetes (`src/data/legal.ts`, 22-12-2026) explica les tres claus que
   desa al navegador i el vídeo de YouTube; una prova falla si el codi en desa una de nova sense dir-ho. Els textos
   legals els ha de revisar Gestgroup.
@@ -180,6 +183,10 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
     (reading '1')») i les de previsualització no: la memòria cau de build de producció era vella.
     `vercel deploy --prod --force` (sense memòria cau) ho va resoldre.
   - Pla Pro: s'hi pot allotjar la web d'un client (ús comercial).
+  - No hi ha promoció automàtica a `main`: es fa per avanç ràpid des de `developer` (`git push origin developer:main`,
+    sense forçar), i producció es desplega amb la CLI **des de la branca `main` local** (`vercel link` i
+    `vercel deploy --prod`; `ignoreCommand` mira la branca). `vercel link` afegeix línies a `.gitignore` i un
+    `VERCEL_OIDC_TOKEN` a `.env.local`: es desfà després.
 - **Previsualització del briefing v2.1: `gestgroup-v2.vercel.app`**, lligada a la branca
   `feat/briefing-v2.1` (11-12-2026), per ensenyar-la a Gestgroup. Perquè s'hi entri sense sessió es va
   desactivar la «Vercel Authentication» del projecte (ho va demanar l'usuari): **totes les

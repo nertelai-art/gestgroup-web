@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseContact, validateContact, type ContactInput } from "./contact";
+import { isTrapped, parseContact, validateContact, wasDelivered, type ContactInput } from "./contact";
 
 const valid: ContactInput = {
   name: "Marta",
@@ -61,5 +61,23 @@ describe("parseContact", () => {
 
   it("omple amb text buit els camps que no són text", () => {
     expect(parseContact({ name: 3 })?.name).toBe("");
+  });
+});
+
+describe("isTrapped", () => {
+  it("només atrapa qui omple el camp parany", () => {
+    expect(isTrapped({ ...valid, website: "" })).toBe(false);
+    expect(isTrapped(valid)).toBe(false);
+    expect(isTrapped({ ...valid, website: "http://spam.test" })).toBe(true);
+  });
+});
+
+// Fins al 22-12-2026 la pantalla deia «Gracias. Hemos recibido tu solicitud» encara que no s'hagués enviat res.
+describe("wasDelivered", () => {
+  it("només dona les gràcies si el correu ha sortit de debò", () => {
+    expect(wasDelivered({ ok: true, delivered: true })).toBe(true);
+    expect(wasDelivered({ ok: true, delivered: false })).toBe(false);
+    expect(wasDelivered({ ok: true })).toBe(false);
+    expect(wasDelivered(null)).toBe(false);
   });
 });
