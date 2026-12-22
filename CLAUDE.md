@@ -24,8 +24,8 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
 - **Mai el nom del client per a qui era la presentació** (hi ha una prova), ni els mòbils ni els correus
   personals de la diapositiva de contacte: el repositori és públic.
 - Ni preus ni imports (hi ha una prova). Cap botó apunta a `#`: les adreces surten de `src/lib/routes.ts`.
-- La branca `feat/presentation-format` ho aplica; **producció encara ensenya el web del briefing v2.1**
-  (desplegat el 14-12-2026 al matí) fins que l'usuari digui de desplegar.
+- L'usuari va dir de publicar-ho a `gestgroup-web.vercel.app` el 22-12-2026 (PR #11 i #5), abans que Gestgroup ho
+  hagi validat.
 
 ## Ordres
 
@@ -124,8 +124,9 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
   llista del dia del canvi, a `docs/llancament.md`.
 - **«Resultados en cifras» (`Charts`, a la portada) porta DADES INVENTADES** (`t.charts`) i **la pàgina no ho
   diu**: l'usuari va demanar veure com quedarien els gràfics i va fer treure l'etiqueta «Datos de ejemplo»
-  (14-12-2026). **No pot anar a producció així**: abans cal posar-hi xifres reals de Gestgroup o treure la
-  secció. Recorda-ho a l'usuari quan digui de desplegar.
+  (14-12-2026). El 22-12-2026 va dir de desplegar-ho així a `gestgroup-web.vercel.app`, sense indexar, perquè
+  Gestgroup ho vegi. **No pot passar a gestgroup.es així**: abans cal posar-hi xifres reals o treure la secció.
+  Recorda-ho a l'usuari abans del canvi de domini.
 - **La reserva és una simulació** (`BookingFlow`, `src/lib/booking.ts` amb proves): quatre passos (tema, i se'n
   pot triar més d'un, `toggleTopic`; «No lo sé aún» va sol,
   dia i hora, dades, confirmació) amb hores inventades, i no reserva ni envia res; ho diu l'etiqueta
@@ -182,6 +183,10 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
     (reading '1')») i les de previsualització no: la memòria cau de build de producció era vella.
     `vercel deploy --prod --force` (sense memòria cau) ho va resoldre.
   - Pla Pro: s'hi pot allotjar la web d'un client (ús comercial).
+  - No hi ha promoció automàtica a `main`: es fa per avanç ràpid des de `developer` (`git push origin developer:main`,
+    sense forçar), i producció es desplega amb la CLI **des de la branca `main` local** (`vercel link` i
+    `vercel deploy --prod`; `ignoreCommand` mira la branca). `vercel link` afegeix línies a `.gitignore` i un
+    `VERCEL_OIDC_TOKEN` a `.env.local`: es desfà després.
 - **Previsualització del briefing v2.1: `gestgroup-v2.vercel.app`**, lligada a la branca
   `feat/briefing-v2.1` (11-12-2026), per ensenyar-la a Gestgroup. Perquè s'hi entri sense sessió es va
   desactivar la «Vercel Authentication» del projecte (ho va demanar l'usuari): **totes les
