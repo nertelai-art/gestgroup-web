@@ -21,8 +21,9 @@ const signals: { question: number; options: number[]; service: ServiceId }[] = [
   { question: 2, options: [0, 3], service: "gestcost" },
   // Tot el que no és respondre en minuts: el suport de GestHelp.
   { question: 3, options: [1, 2, 3], service: "gesthelp" },
-  // Ningú porta la tecnologia, o un tècnic sol: l'acompanyament de GestMentoring.
-  { question: 4, options: [0, 1], service: "gestmentoring" },
+  // Ningú porta la tecnologia, o un tècnic sol: la gestió del departament, GestManager.
+  // GestWorld (la gestió a altres països) no surt de cap pregunta: el diagnòstic no la recomana.
+  { question: 4, options: [0, 1], service: "gestmanager" },
 ];
 
 /** Si la llista té una resposta vàlida per a cada pregunta. */

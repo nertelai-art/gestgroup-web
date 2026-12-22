@@ -23,7 +23,7 @@ describe("redireccions de la web vella", () => {
   it("porten a pàgines i seccions que existeixen", () => {
     for (const { destination } of legacyRedirects) {
       const [path = "", anchor] = destination.split("#");
-      // Les rutes són les mateixes en tots dos idiomes.
+      // Les rutes són les mateixes en tots els idiomes.
       expect(pages, destination).toContain(path.replace(/^\/(ca|fr|en|:lang)(?=\/|$)/, "/es"));
       if (anchor) expect(sectionIds, destination).toContain(anchor);
     }

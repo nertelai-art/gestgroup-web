@@ -49,8 +49,8 @@ describe("slotsFor", () => {
 
 describe("unpackDiagnosis", () => {
   it("torna tots els serveis recomanats i les respostes", () => {
-    const stored = packDiagnosis(["gesthelp", "gestmentoring"], ["Pregunta Resposta", "Una altra"]);
-    expect(unpackDiagnosis(stored)).toEqual({ topics: ["gesthelp", "gestmentoring"], lines: ["Pregunta Resposta", "Una altra"] });
+    const stored = packDiagnosis(["gesthelp", "gestmanager"], ["Pregunta Resposta", "Una altra"]);
+    expect(unpackDiagnosis(stored)).toEqual({ topics: ["gesthelp", "gestmanager"], lines: ["Pregunta Resposta", "Una altra"] });
   });
 
   it("sense serveis recomanats, les respostes viatgen igualment", () => {
@@ -72,7 +72,7 @@ describe("unpackDiagnosis", () => {
 
 describe("toggleTopic", () => {
   it("se'n poden triar diversos, i surten en l'ordre del menú", () => {
-    expect(toggleTopic(["gestmentoring"], "gestcost")).toEqual(["gestcost", "gestmentoring"]);
+    expect(toggleTopic(["gestmanager"], "gestcost")).toEqual(["gestcost", "gestmanager"]);
   });
 
   it("tornar a prémer un tema el treu", () => {

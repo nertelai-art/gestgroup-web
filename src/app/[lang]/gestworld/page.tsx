@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ServiceView } from "@/components/pages/ServiceView";
+import { isLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
+
+const id = "gestworld";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/gestworld">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+  const { meta } = getDictionary(lang).servicePages[id];
+  return pageMetadata("/gestworld", lang, meta);
+}
+
+export default async function Page({ params }: PageProps<"/[lang]/gestworld">) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  return <ServiceView id={id} locale={lang} t={getDictionary(lang)} />;
+}

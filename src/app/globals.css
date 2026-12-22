@@ -1,31 +1,32 @@
 @import "tailwindcss";
 
 /*
- * Direcció visual: docs/direccio-visual.md. Surt del «modelo de páginas» que Gestgroup ens va passar
- * (11-12-2026): fons clar, taques i cercles amb el degradat del logotip, anells discontinus taronja,
- * targetes de color amb número i Poppins.
- * cel (#3593CB) = «Gest» · magenta (#B00080) = «group» · lila (#7B65E8) i taronja (#FFAD20) = els dos
- * accents del seu model · tinta (#2C3138) = el gris fosc dels seus textos.
+ * Direcció visual: docs/direccio-visual.md. Surt de la presentació que Gestgroup va passar el
+ * 14-12-2026 («el formato adecuado»): pàgines blanques, titulars en majúscules amb l'ona blava, el
+ * degradat cian → violeta de les rajoles i dels plafons, rètols gruixuts en negre amb la segona paraula
+ * de color, i Open Sans, Source Sans i Work Sans.
+ * cian (#4DC3FF) i violeta (#7030A0) = el degradat de la seva plantilla · magenta (#B00080) = «group»
+ * i GestCost · tinta (#262626) = el negre dels seus rètols.
  *
  * Dos temes: clar (per defecte, el del model) i fosc (el tria el botó de la capçalera). Els noms són
  * PAPERS, no colors: «night» és el fons de la pàgina, «night-2» el de les targetes, «snow» el text
  * principal i «slate» el secundari. Així cada classe (bg-night, text-snow…) segueix el tema.
  */
 @theme {
-  --color-night: #f6f7fa;
+  --color-night: #ffffff;
   --color-night-2: #ffffff;
-  --color-night-3: #eceef4;
+  --color-night-3: #eef1f7;
   --color-line: rgb(44 49 56 / 0.12);
-  --color-snow: #2c3138;
-  --color-slate: #5f6672;
-  --color-ink: #2c3138;
+  --color-snow: #262626;
+  --color-slate: #5a6070;
+  --color-ink: #262626;
 
   --color-cyan: #0083b0;
-  --color-sky: #3593cb;
+  --color-sky: #2b9fe0;
   --color-ocean: #006fad;
   --color-indigo: #4d46c0;
-  --color-lilac: #7b65e8;
-  --color-violet: #9c25b6;
+  --color-lilac: #8a6cf5;
+  --color-violet: #7030a0;
   --color-magenta: #b00080;
   --color-wine: #9f005c;
   --color-amber: #ffad20;
@@ -33,8 +34,9 @@
   --color-sky-light: #0a679c;
   --color-pink-light: #a3006f;
 
-  --font-display: var(--font-poppins), "Poppins", system-ui, sans-serif;
-  --font-sans: var(--font-poppins), "Poppins", system-ui, sans-serif;
+  --font-display: var(--font-work-sans), "Work Sans", system-ui, sans-serif;
+  --font-title: var(--font-source-sans), "Source Sans 3", system-ui, sans-serif;
+  --font-sans: var(--font-open-sans), "Open Sans", system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
@@ -43,12 +45,13 @@
 :root {
   color-scheme: light;
   --header-h: 4.5rem;
-  --brand-gradient: linear-gradient(100deg, #1479c4 0%, #5560dc 45%, #9c25b6 78%, #b00080 100%);
-  /* El degradat de les taques del model: cel → lila → magenta. */
-  --blob-gradient: linear-gradient(150deg, #3593cb 0%, #7b65e8 48%, #c2188f 100%);
+  /* El degradat de la plantilla, cian → violeta, enfosquit just perquè el blanc s'hi llegeixi a sobre. */
+  --brand-gradient: linear-gradient(100deg, #1c86cc 0%, #5a63d8 52%, #7030a0 100%);
+  --tile-gradient: linear-gradient(165deg, #1c86cc 0%, #5a63d8 50%, #6b2fa5 100%);
+  --blob-gradient: linear-gradient(150deg, #4dc3ff 0%, #8a6cf5 52%, #7030a0 100%);
   /* Franges: una superfície que es distingeix del fons de la pàgina, en cada tema. */
-  --band: #ffffff;
-  --band-2: var(--color-night);
+  --band: #f4f6fb;
+  --band-2: #ffffff;
   --band-ink: var(--color-snow);
   --band-ink-soft: var(--color-slate);
   --band-line: var(--color-line);
@@ -727,7 +730,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 2rem;
-  background: linear-gradient(110deg, #1479c4 0%, #6a52e0 52%, #b00080 100%);
+  background: var(--tile-gradient);
   color: #fff;
   box-shadow: 0 40px 70px -36px rgb(106 82 224 / 0.75);
 }
@@ -2342,5 +2345,1160 @@
 @media (min-width: 1024px) {
   .book-body {
     min-height: 17rem;
+  }
+}
+
+/* ==========================================================================
+ * El format de la presentació del 14-12-2026 (docs/direccio-visual.md).
+ * ========================================================================== */
+
+/* Titular de secció: majúscules centrades i l'ona blava a sota. */
+.sec-head {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+.sec-title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.sec-head-light {
+  color: #fff;
+}
+
+/* Portada: franja de degradat de banda a banda, tallada en diagonal per baix; a sota, les quatre paraules. */
+.hero {
+  padding-top: var(--header-h);
+}
+.hero-band {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: var(--tile-gradient);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 7vw));
+}
+.hero-rings {
+  position: absolute;
+  right: -10rem;
+  bottom: -14rem;
+  width: 62rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 4.4rem, rgb(255 255 255 / 0.1) 4.4rem 4.5rem);
+  mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+}
+.hero-grid {
+  position: relative;
+  display: grid;
+}
+.hero-copy {
+  padding: 3.5rem 0 1rem;
+}
+.hero-copy .eyebrow {
+  color: rgb(255 255 255 / 0.85);
+}
+.hero-title {
+  margin-top: 1rem;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(2.8rem, 6.6vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.hero-lead {
+  margin-top: 1.5rem;
+  max-width: 32rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  color: rgb(255 255 255 / 0.92);
+}
+.hero-secondary {
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.55);
+}
+.hero-secondary:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+.hero-figure {
+  justify-self: center;
+  align-self: end;
+  width: min(24rem, 80%);
+  margin-top: 1.5rem;
+}
+.hero-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-strip {
+  display: grid;
+  gap: 2rem;
+  padding: 2.5rem 0 1rem;
+}
+.hero-strip li {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+.hero-strip .svc-bar {
+  --svc: #7030a0;
+  margin-bottom: 0.6rem;
+}
+.hero-strip strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+}
+.hero-strip li > span:last-child {
+  color: var(--color-slate);
+}
+@media (min-width: 640px) {
+  .hero-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    min-height: min(calc(100svh - var(--header-h) - 9rem), 42rem);
+  }
+  .hero-copy {
+    align-self: center;
+    padding: 4rem 0 9rem;
+  }
+  .hero-figure {
+    justify-self: end;
+    width: min(36rem, 100%);
+    margin-top: 3rem;
+  }
+  .hero-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.5rem;
+    padding-top: 1.5rem;
+  }
+}
+
+/* «Servicios»: la pregunta i l'escaquer de rajoles. */
+.help-ask {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 12.5rem;
+  padding: 1.6rem 1.5rem;
+}
+.tile h3 {
+  margin-top: 1rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.tile p {
+  margin-top: 0.35rem;
+  color: var(--color-slate);
+}
+.tile-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: #5a63d8;
+}
+.tile-fill {
+  background: var(--tile-gradient);
+  color: #fff;
+  box-shadow: 0 24px 40px -24px rgb(90 99 216 / 0.7);
+}
+.tile-fill p,
+.tile-fill .tile-icon {
+  color: #fff;
+}
+.tile-logo {
+  display: none;
+  align-items: center;
+}
+.tile-logo img {
+  width: 6.5rem;
+  height: auto;
+}
+@media (max-width: 639px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tile {
+    min-height: 0;
+  }
+}
+@media (min-width: 768px) {
+  /* L'escaquer de la diapositiva: tres columnes, amb el símbol al forat de dalt a la dreta. */
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tile:nth-child(1) {
+    order: 1;
+  }
+  .tile:nth-child(2) {
+    order: 2;
+  }
+  .tile-logo {
+    display: flex;
+    order: 3;
+  }
+  .tile:nth-child(3) {
+    order: 4;
+  }
+  .tile:nth-child(4) {
+    order: 5;
+  }
+  .tile:nth-child(5) {
+    order: 6;
+  }
+}
+
+/* El rètol d'una línia: «GEST» en negre i la paraula de color, i la barra inclinada de degradat. */
+.svc-name {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.svc-word {
+  color: var(--svc, var(--color-violet));
+}
+.svc-name-xl {
+  font-size: clamp(2.8rem, 5.4vw, 4.4rem);
+}
+.svc-bar {
+  display: block;
+  width: 7rem;
+  height: 0.7rem;
+  transform: skewX(-24deg);
+  background: linear-gradient(90deg, #4d7cf0, var(--svc, var(--color-violet)));
+}
+.svc-bar-xl {
+  width: 11rem;
+  height: 1rem;
+  margin-top: 1.5rem;
+}
+:root[data-theme="dark"] .svc-word {
+  color: color-mix(in srgb, var(--svc, var(--color-violet)) 55%, #fff);
+}
+
+.line-card {
+  justify-content: flex-start;
+  gap: 1.1rem;
+}
+.line-tagline {
+  flex: 1;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+.line-link {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--svc);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+:root[data-theme="dark"] .line-link {
+  color: color-mix(in srgb, var(--svc) 50%, #fff);
+}
+
+
+/* «Gestgroup en números»: blanc sobre la foto tenyida de blau i violeta. */
+.numbers {
+  color: #fff;
+  background: #3f4fb8;
+}
+.numbers > img {
+  opacity: 0.35;
+  mix-blend-mode: luminosity;
+}
+.numbers::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgb(28 134 204 / 0.78), rgb(90 99 216 / 0.8) 50%, rgb(112 48 160 / 0.86));
+}
+.numbers > .container-x {
+  z-index: 1;
+}
+.number-value {
+  margin-top: 0.8rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  line-height: 1;
+}
+.number-label {
+  margin-top: 0.5rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* «Servicio soporte»: el ventall i les notes amb el punt del seu color. */
+.fan {
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  overflow: visible;
+}
+.fan text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  dominant-baseline: middle;
+}
+.fan .fan-unit {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+.fan-note {
+  position: relative;
+}
+.fan-note h3 {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.fan-note p {
+  margin-top: 0.3rem;
+  color: var(--color-slate);
+}
+.fan-note::before {
+  content: "";
+  display: block;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-bottom: 0.8rem;
+  border-radius: 50%;
+  background: var(--dot);
+}
+@media (min-width: 1024px) {
+  .fan-note-left {
+    padding-right: 2.6rem;
+    text-align: right;
+  }
+  .fan-note-right {
+    padding-left: 2.6rem;
+  }
+  .fan-note::before {
+    position: absolute;
+    top: 0;
+    margin: 0;
+  }
+  .fan-note-left::before {
+    right: 0;
+  }
+  .fan-note-right::before {
+    left: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-live] .fan .fan-wedge {
+    transform-origin: 310px 330px;
+    transform: scale(0.2);
+    opacity: 0;
+    transition:
+      transform 0.9s var(--ease-out-expo),
+      opacity 0.5s;
+    transition-delay: calc(var(--i) * 0.12s);
+  }
+  [data-live] .fan[data-shown] .fan-wedge {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* «Valor añadido»: la foto i el plafó de degradat. */
+.value {
+  display: grid;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  box-shadow: var(--card-shadow);
+}
+.value-photo {
+  position: relative;
+  min-height: 14rem;
+}
+.value-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 2.5rem 1.75rem;
+  color: #fff;
+  background: var(--tile-gradient);
+}
+.value-g {
+  position: absolute;
+  right: -2.5rem;
+  bottom: -3rem;
+  width: 14rem;
+  opacity: 0.18;
+  pointer-events: none;
+}
+.value-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #5a63d8;
+}
+@media (min-width: 1024px) {
+  .value {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+  .value-panel {
+    padding: 3.5rem 3rem;
+  }
+}
+
+/* Pàgina de servei: rètol, lema i text · la foto dins del disc de degradat amb els cercles de les lletres. */
+.svc-hero {
+  position: relative;
+  overflow-x: clip;
+  padding: calc(var(--header-h) + 3.5rem) 0 4rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--svc) 9%, var(--color-night)), var(--color-night));
+}
+.svc-hero-grid {
+  display: grid;
+  align-items: center;
+  gap: 3.5rem;
+}
+.svc-tagline {
+  margin-top: 1.5rem;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.svc-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(26rem, 100%);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+.svc-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #4d7cf0, var(--svc));
+  opacity: 0.92;
+}
+.svc-disc::after {
+  content: "";
+  position: absolute;
+  inset: -1.25rem;
+  border-radius: 50%;
+  border: 2px dashed color-mix(in srgb, var(--svc) 45%, transparent);
+}
+.svc-frame {
+  position: relative;
+  width: 62%;
+  aspect-ratio: 5 / 7;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 0.4rem solid var(--color-night-2);
+  box-shadow: 0 30px 50px -24px rgb(38 38 38 / 0.55);
+}
+.svc-marks {
+  position: absolute;
+  right: 7%;
+  top: 50%;
+  display: grid;
+  gap: 1rem;
+  transform: translateY(-50%);
+}
+.svc-chip {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--color-night-2);
+  color: var(--svc);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  box-shadow:
+    0 0 0 0.4rem color-mix(in srgb, var(--color-night-2) 45%, transparent),
+    0 10px 24px -10px rgb(38 38 38 / 0.45);
+}
+:root[data-theme="dark"] .svc-chip {
+  color: color-mix(in srgb, var(--svc) 50%, #fff);
+}
+@media (min-width: 1024px) {
+  .svc-hero {
+    padding-bottom: 5.5rem;
+  }
+  .svc-hero-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+/* L'escaquer: el model de targeta de tot el web, que és el de les rajoles de «Servicios» (la diapositiva
+   de la presentació): rajoles enganxades, sense vora, unes de blanques i unes de plenes de degradat.
+   `.sq` és la rajola i `.sq-fill` la plena; les que són enllaç s'omplen en passar-hi per sobre. En una
+   pàgina de servei el degradat acaba en el color de la línia (`--svc`). Models rebutjats per l'usuari el
+   14-12-2026: targeta blanca amb vora de color, plafó partit per línies fines i rajoles tenyides amb una
+   lletra gegant de contorn. */
+.checker {
+  display: grid;
+}
+.sq {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  min-height: 13.5rem;
+  padding: 2rem 1.75rem;
+  background: var(--color-night-2);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.sq-fill,
+a.sq:hover {
+  color: #fff;
+  background: linear-gradient(165deg, #1c86cc 0%, #5a63d8 50%, var(--svc, #6b2fa5) 100%);
+  box-shadow: 0 24px 40px -24px color-mix(in srgb, var(--svc, #5a63d8) 70%, transparent);
+}
+.sq-mark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--svc, #5a63d8);
+}
+:root[data-theme="dark"] .sq-mark {
+  color: color-mix(in srgb, var(--svc, #5a63d8) 50%, #fff);
+}
+.sq h2,
+.sq h3 {
+  margin-top: 1rem;
+}
+.sq p {
+  margin-top: 0.4rem;
+  color: var(--color-slate);
+}
+.sq-fill p,
+.sq-fill .sq-mark,
+.sq-fill .aim-icon,
+a.sq:hover p,
+a.sq:hover .svc-word,
+a.sq:hover .line-link {
+  color: #fff;
+}
+a.sq:hover .svc-bar {
+  background: #fff;
+}
+.point-card h2 {
+  display: grid;
+  gap: 0.15rem;
+}
+.point-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.point-sub,
+.info-card h2,
+.info-card h3 {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.aim-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1rem;
+  color: #5a63d8;
+}
+
+/* L'anell d'una xifra (el 33 % d'estalvi mitjà) i els passos numerats. */
+.ring-figure {
+  position: relative;
+  width: min(18rem, 80%);
+  margin-inline: auto;
+}
+.ring-figure svg {
+  display: block;
+  width: 100%;
+  transform: rotate(-90deg);
+}
+.ring-figure circle {
+  fill: none;
+  stroke-width: 12;
+}
+.ring-track {
+  stroke: var(--color-night-3);
+}
+.ring-value {
+  stroke: var(--svc);
+  stroke-linecap: round;
+}
+.ring-figure p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.ring-number {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3.4rem;
+  line-height: 1;
+}
+.ring-label {
+  margin-top: 0.3rem;
+  font-weight: 700;
+}
+.steps {
+  display: grid;
+  gap: 1.75rem 2.5rem;
+}
+.steps li {
+  display: flex;
+  gap: 1.1rem;
+}
+.step-num {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--svc);
+}
+:root[data-theme="dark"] .step-num {
+  color: color-mix(in srgb, var(--svc) 50%, #fff);
+}
+.steps h3 {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.steps p {
+  margin-top: 0.25rem;
+  color: var(--color-slate);
+}
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-live] .ring-figure .ring-value {
+    stroke-dashoffset: var(--ring, 33);
+    transition: stroke-dashoffset 1.4s var(--ease-out-expo) 0.2s;
+  }
+  [data-live] .ring-figure[data-shown] .ring-value {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* L'anàlisi gratuïta: el plafó de degradat de la seva diapositiva, amb les fases a la dreta. */
+.audit {
+  display: grid;
+  gap: 2.5rem;
+  padding: 2.5rem 1.75rem;
+  border-radius: 0.75rem;
+  color: #fff;
+  background: var(--tile-gradient);
+  box-shadow: 0 40px 70px -40px rgb(90 99 216 / 0.8);
+}
+.audit-phases {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  padding: 2rem 1.75rem;
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.12);
+  font-weight: 700;
+}
+.audit-phases li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+@media (min-width: 1024px) {
+  .audit {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    padding: 3.5rem;
+  }
+}
+
+/* La franja de GestWorld: la Terra de nit tenyida de blau i violeta, com el tancament de la presentació. */
+.world-band {
+  position: relative;
+  overflow: hidden;
+  padding: 6rem 0;
+  color: #fff;
+  background: #1b2a6b;
+}
+.world-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgb(28 100 190 / 0.6), rgb(90 70 200 / 0.62) 55%, rgb(112 48 160 / 0.7));
+}
+.world-band > .container-x {
+  z-index: 1;
+}
+.world-motto {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.world-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+  margin-top: 2.5rem;
+  font-size: 1.1rem;
+  color: rgb(255 255 255 / 0.9);
+}
+
+/* «Quiénes somos»: la foto amb el rètol vertical, i la història amb els anys gruixuts. */
+.company-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 34rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  box-shadow: var(--card-shadow);
+}
+.company-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(200deg, rgb(77 195 255 / 0.15), rgb(112 48 160 / 0.55));
+}
+.company-side {
+  position: absolute;
+  left: 1rem;
+  bottom: 1.25rem;
+  z-index: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.years {
+  display: grid;
+  gap: 2.75rem 2.5rem;
+}
+.years li {
+  position: relative;
+  padding-top: 1.75rem;
+  border-top: 3px solid color-mix(in srgb, #5a63d8 35%, transparent);
+}
+.years li::before {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  left: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--tile-gradient);
+  box-shadow: 0 0 0 0.3rem var(--band);
+}
+.years .year {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 5vw, 4rem);
+  line-height: 1;
+}
+.years h3 {
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-sky-light);
+}
+.years h3 + p {
+  margin-top: 0.6rem;
+}
+@media (min-width: 640px) {
+  .years {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .years {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.advisor-photo {
+  width: min(13rem, 100%);
+  margin-inline: auto;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  padding: 0.35rem;
+  background: var(--tile-gradient);
+}
+.advisor-photo img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* «Resultados en cifras»: la corba gran sobre el degradat i, a sota, l'anell i les barres. Cada gràfic
+   porta la seva xifra gran; tot es dibuixa en entrar (al final del bloc) i sense moviment es veu acabat. */
+.viz {
+  display: grid;
+  gap: 1.5rem;
+}
+.viz-hero,
+.viz-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.5rem;
+  border-radius: 1.75rem;
+}
+.viz-hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: var(--tile-gradient);
+  box-shadow: 0 50px 80px -50px rgb(90 99 216 / 0.9);
+}
+.viz-panel {
+  background: var(--band);
+}
+:root[data-theme="dark"] .viz-panel {
+  background: var(--color-night-2);
+}
+.viz figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+.viz-label {
+  flex-basis: 100%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.viz-big {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.viz-panel .viz-big {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+}
+.viz-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  background: rgb(255 255 255 / 0.18);
+}
+.viz-panel .viz-chip {
+  background: color-mix(in srgb, #5a63d8 12%, transparent);
+}
+.viz-chip svg {
+  width: 0.7rem;
+  fill: currentColor;
+}
+@media (min-width: 1024px) {
+  .viz {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .viz-hero {
+    grid-column: 1 / -1;
+    padding: 3rem 3.25rem 2.5rem;
+  }
+  .viz-panel {
+    padding: 2.5rem;
+  }
+}
+
+.curve {
+  margin-top: 3rem;
+  padding-inline: 1.25rem;
+}
+.curve-plot {
+  position: relative;
+  height: clamp(12rem, 26vw, 19rem);
+  background: repeating-linear-gradient(to top, rgb(255 255 255 / 0.2) 0 1px, transparent 1px 25%);
+}
+.curve-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 14px rgb(20 20 80 / 0.45));
+}
+.curve-dot {
+  position: absolute;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 0.3rem rgb(255 255 255 / 0.25);
+  translate: -50% -50%;
+}
+.curve-dot b {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 0.95rem;
+}
+.curve-dot-last {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.curve-dot-last b {
+  bottom: 1.9rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #5a2fb0;
+  font-size: 1.05rem;
+}
+.curve-axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 1rem -1.25rem 0;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.viz-split {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+@media (min-width: 640px) {
+  .viz-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.donut {
+  position: relative;
+  width: min(15rem, 100%);
+  margin-inline: auto;
+}
+.donut svg {
+  display: block;
+  transform: rotate(-90deg);
+}
+.donut circle {
+  fill: none;
+  stroke-width: 14;
+}
+.donut-track {
+  stroke: color-mix(in srgb, #5a63d8 10%, transparent);
+}
+.donut-seg {
+  stroke-dasharray: var(--len) 100;
+}
+.donut p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+}
+.donut p strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.6rem;
+  line-height: 1;
+}
+.donut p > span {
+  max-width: 8rem;
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--color-slate);
+}
+.viz-legend {
+  display: grid;
+  gap: 1.25rem;
+}
+.viz-legend li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 1rem;
+}
+.viz-legend strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.viz-legend i {
+  grid-column: 1 / -1;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+}
+.viz-legend i b {
+  display: block;
+  width: var(--v);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--c);
+}
+
+.pills {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  flex: 1;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.pills li {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  gap: 0.6rem;
+}
+.pill-track {
+  display: flex;
+  align-items: flex-end;
+  width: min(3.5rem, 100%);
+  min-height: 12rem;
+  height: 100%;
+  border-radius: 999px;
+  background: color-mix(in srgb, #5a63d8 10%, transparent);
+}
+.pill-track > span {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  width: 100%;
+  height: var(--h);
+  padding-top: 0.8rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1c86cc, #5a63d8);
+}
+.pill-track b {
+  font-size: 0.9rem;
+  color: #fff;
+}
+.pill-last .pill-track > span {
+  background: linear-gradient(180deg, #7a3fd0, #b00080);
+  box-shadow: 0 14px 26px -10px rgb(176 0 128 / 0.75);
+}
+.pills small {
+  font-size: 0.85rem;
+  color: var(--color-slate);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* La corba es destapa d'esquerra a dreta i els punts hi van sortint al seu pas. */
+  [data-live] .viz .curve-plot svg {
+    clip-path: inset(-40% 105% -5% -5%);
+    transition: clip-path 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
+  }
+  [data-live] .viz [data-shown] .curve-plot svg {
+    clip-path: inset(-40% -5% -5% -5%);
+  }
+  [data-live] .viz .curve-dot {
+    scale: 0;
+    transition: scale 0.5s var(--ease-out-expo) calc(0.3s + var(--n) * 0.32s);
+  }
+  [data-live] .viz [data-shown] .curve-dot {
+    scale: 1;
+  }
+  [data-live] .viz [data-shown] .curve-dot-last::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    animation: viz-ping 2.2s ease-out 2.4s infinite;
+  }
+  /* Els trams de l'anell i les barres de la llegenda s'omplen un darrere l'altre. */
+  [data-live] .viz .donut-seg {
+    stroke-dasharray: 0 100;
+    opacity: 0;
+    transition:
+      stroke-dasharray 1s var(--ease-out-expo) calc(0.2s + var(--n) * 0.35s),
+      opacity 0.1s calc(0.2s + var(--n) * 0.35s);
+  }
+  [data-live] .viz [data-shown] .donut-seg {
+    stroke-dasharray: var(--len) 100;
+    opacity: 1;
+  }
+  [data-live] .viz .viz-legend i b {
+    width: 0;
+    transition: width 1s var(--ease-out-expo) calc(0.2s + var(--n) * 0.35s);
+  }
+  [data-live] .viz [data-shown] .viz-legend i b {
+    width: var(--v);
+  }
+  /* Les barres pugen esglaonades. */
+  [data-live] .viz .pill-track > span {
+    height: 0;
+    padding-top: 0;
+    transition:
+      height 1.1s var(--ease-out-expo) calc(0.15s + var(--n) * 0.12s),
+      padding-top 0.3s calc(0.15s + var(--n) * 0.12s);
+  }
+  [data-live] .viz [data-shown] .pill-track > span {
+    height: var(--h);
+    padding-top: 0.8rem;
+  }
+}
+@keyframes viz-ping {
+  from {
+    scale: 1;
+    opacity: 0.9;
+  }
+  to {
+    scale: 3;
+    opacity: 0;
   }
 }

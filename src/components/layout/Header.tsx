@@ -44,12 +44,13 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
         scrolled || open ? "border-b border-line bg-night/80 backdrop-blur-xl" : "border-b border-transparent"
       }`}
     >
+      {/* El menú sencer surt a partir de 1100 px: a 1024 el francès no hi cap, i el logotip s'aixafava. */}
       <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
-        <Link href={`/${locale}`} className="text-[0.95rem]" aria-label="Gestgroup">
+        <Link href={`/${locale}`} className="shrink-0 text-[0.95rem]" aria-label="Gestgroup">
           <Logo />
         </Link>
 
-        <nav aria-label={t.nav.label} className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-7">
+        <nav aria-label={t.nav.label} className="hidden items-center gap-5 whitespace-nowrap min-[1100px]:flex xl:gap-7">
           {links.map((link) => (
             <Link key={link.href} href={link.href} className="text-sm font-semibold text-slate transition-colors hover:text-snow">
               {link.label}
@@ -65,7 +66,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
           </Link>
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-full border border-line lg:hidden"
+            className="grid size-11 place-items-center rounded-full border border-line min-[1100px]:hidden"
             aria-expanded={open}
             aria-controls="menu-mobil"
             aria-label={open ? t.nav.close : t.nav.menu}
@@ -79,7 +80,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
         </div>
       </div>
 
-      <div id="menu-mobil" hidden={!open} className="container-x h-[calc(100dvh-var(--header-h))] pb-10 pt-6 lg:hidden">
+      <div id="menu-mobil" hidden={!open} className="container-x h-[calc(100dvh-var(--header-h))] pb-10 pt-6 min-[1100px]:hidden">
         <nav aria-label={t.nav.label} className="flex flex-col gap-2">
           {links.map((link) => (
             <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="display border-b border-line py-4 text-3xl">

@@ -8,7 +8,8 @@ export const legacyRedirects = [
   { source: "/index.php", destination: "/es" },
   { source: "/quienes-somos.php", destination: "/es/quienes-somos" },
   { source: "/gestcost.php", destination: "/es/gestcost" },
-  { source: "/gestinnova.php", destination: "/es/gestmentoring" },
+  // GestInnova va passar a dir-se GestMentoring al briefing; a la presentació la mentoria és a GestManager.
+  { source: "/gestinnova.php", destination: "/es/gestmanager" },
   { source: "/gesthelp.php", destination: "/es/gesthelp" },
   { source: "/clientes.php", destination: "/es#clientes" },
   { source: "/contactar.php", destination: "/es/contacto" },
@@ -16,6 +17,7 @@ export const legacyRedirects = [
   { source: "/nota-legal.php", destination: "/es/privacidad" },
   // El blog només tenia un article, el cas dels 800 MDM, que el web nou no porta.
   { source: "/blog.php", destination: "/es" },
+  { source: "/seccion/:path*", destination: "/es" },
   { source: "/blog-details.html", destination: "/es" },
   { source: "/es/blog/instalacion-de-800-mdm-microsoft-intune-en-dispositivos-samsung-3", destination: "/es" },
   { source: "/:lang(es|ca|fr|en)/empresa", destination: "/:lang/quienes-somos" },

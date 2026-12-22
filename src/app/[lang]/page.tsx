@@ -1,18 +1,29 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Clients } from "@/components/sections/Clients";
 import { DiagTeaser } from "@/components/sections/DiagTeaser";
-import { Figures } from "@/components/sections/Figures";
+import { Help } from "@/components/sections/Help";
 import { Hero } from "@/components/sections/Hero";
 import { Interview } from "@/components/sections/Interview";
-import { Services } from "@/components/sections/Services";
-import { Start } from "@/components/sections/Start";
-import { Why } from "@/components/sections/Why";
+import { Lines } from "@/components/sections/Lines";
+import { Charts } from "@/components/sections/Charts";
+import { Numbers } from "@/components/sections/Numbers";
+import { Support } from "@/components/sections/Support";
+import { Value } from "@/components/sections/Value";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 
-// Els blocs i l'ordre són els de l'apartat 4 del briefing v2.1, menys el tancament (4.7): repetia la
-// crida de «Cómo empezamos» i l'usuari el va treure de la portada (11-12-2026). La crida al diagnòstic i
-// l'entrevista tampoc són del briefing: són proposta nostra (docs/redisseny-2026-12.md).
+export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+  return pageMetadata("", lang, getDictionary(lang).meta);
+}
+
+// Els blocs i l'ordre són els de les diapositives de la presentació del 14-12-2026: portada, serveis,
+// xifres, suport, clients i valor afegit. Les quatre línies (que a la presentació tenen una diapositiva
+// cadascuna) hi surten com a targetes cap a la seva pàgina; la crida al diagnòstic i l'entrevista són
+// proposta nostra (docs/presentacio-2026-12.md).
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
@@ -20,13 +31,15 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <Hero locale={lang} t={t} />
-      <Services locale={lang} t={t} />
+      <Help t={t} />
+      <Lines locale={lang} t={t} />
+      <Numbers t={t} />
+      <Charts t={t} />
+      <Support t={t} />
       <DiagTeaser locale={lang} t={t} />
-      <Why t={t} />
-      <Figures t={t} />
-      <Start locale={lang} t={t} />
       <Clients t={t} />
       <Interview t={t} />
+      <Value locale={lang} t={t} />
     </>
   );
 }

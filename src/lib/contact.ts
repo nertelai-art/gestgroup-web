@@ -53,6 +53,9 @@ export const TRAP_FIELD = "website";
 export const isTrapped = (body: unknown) =>
   !!body && typeof body === "object" && typeof (body as Record<string, unknown>)[TRAP_FIELD] === "string" && ((body as Record<string, string>)[TRAP_FIELD] ?? "").trim() !== "";
 
+/** Si la resposta de `/api/contact` diu que el correu ha sortit. Si no, no es poden donar les gràcies. */
+export const wasDelivered = (body: unknown) => !!body && typeof body === "object" && (body as Record<string, unknown>).delivered === true;
+
 /** Converteix un cos desconegut (JSON del navegador) en dades netes, o `null` si no té la forma esperada. */
 export function parseContact(body: unknown): ContactInput | null {
   if (!body || typeof body !== "object") return null;

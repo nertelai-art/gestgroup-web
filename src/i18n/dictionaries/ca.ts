@@ -1,6 +1,5 @@
-// Traducció nostra dels textos del briefing v2.1 (que només els porta en castellà). Gestgroup l'ha de
-// validar: vegeu «Pendent de confirmar» a docs/briefing-v2.1.md. Mateixes regles: ni «estalvi», ni
-// «gratuït», ni anglicismes, ni serveis d'IT general.
+// Traducció nostra dels textos de la presentació que Gestgroup va passar el 14-12-2026 (que només els
+// porta en castellà; vegeu es.ts i docs/presentacio-2026-12.md). Gestgroup l'ha de validar.
 
 import type { ServiceId, ServicePage } from "../types";
 import type { Dictionary } from "./es";
@@ -8,121 +7,205 @@ import type { Dictionary } from "./es";
 const servicePages: Record<ServiceId, ServicePage> = {
   gestcost: {
     meta: {
-      title: "Gestcost · Eficiència econòmica en les comunicacions | Gestgroup",
-      description: "Negociació amb operadors, gestió de factures i revisió de tarifes perquè la teva empresa pagui el just per la seva connectivitat.",
+      title: "Optimització de costos informàtics · Gestcost | Gestgroup",
+      description: "Analitzem les teves factures i optimitzem els costos de l'àrea d'informàtica amb mètodes Lean i Kaizen. 33 % d'estalvi mitjà.",
     },
     name: "Gestcost",
-    tagline: "Eficiència econòmica en les comunicacions",
-    cardText: "Paga el just als teus operadors i mantén-ho en el temps.",
+    word: "Cost",
+    tagline: "Optimització de costos informàtics",
+    intro:
+      "Gestcost, amb més de 20 anys d'experiència en consultoria de telecomunicacions, evoluciona a Gestgroup per oferir la possibilitat d'analitzar, gestionar i optimitzar costos de l'àrea d'informàtica. Actualment Gestcost ha evolucionat i té una gran capacitat d'analitzar i optimitzar la resta de costos del vessant d'informàtica.",
     cardLink: "Veure Gestcost",
-    image: "/images/servicio-gestor.webp",
-    imageAlt: "Dues persones revisen dades en un portàtil durant una reunió",
-    hero: {
-      title: "Paga el just per la teva connectivitat",
-      subtitle: "Negociem, revisem i controlem el que pagues als teus operadors.",
-    },
-    sections: [
+    image: "/images/gestcost.webp",
+    imageAlt: "Una persona consulta el mòbil sobre una taula amb informes",
+    points: [
+      {
+        mark: "1",
+        title: "Anàlisi",
+        subtitle: "De les factures",
+        text: "Analitzem les factures del nostre client i l'assessorem cap a la presa de decisions òptima sense perdre servei.",
+      },
+      {
+        mark: "2",
+        title: "Optimització",
+        subtitle: "Dels costos",
+        text: "Optimització de costos de qualsevol tipus de factures amb mètodes Lean (optimització) i Kaizen (millora contínua).",
+      },
+      {
+        mark: "%",
+        title: "33 %",
+        subtitle: "D'estalvi mitjà",
+        text: "Millorem el seu rendiment econòmic en temps i diners. 33 % d'estalvi de mitjana de tot el departament.",
+      },
+    ],
+    // Del PowerPoint original (diapositives 14, 15, 24 i 57). «Què analitzem» és un títol nostre: la
+    // diapositiva es diu «Price list» (resta de la plantilla) i no hi posem els mesos, que no s'entenen.
+    blocks: [
+      {
+        kind: "steps",
+        title: "Què podem fer per vosaltres?",
+        figure: { value: 33, suffix: " %", label: "Estalvi mitjà" },
+        items: [
+          { title: "Anàlisi", text: "Identifiquem àrees de millora i oferim recomanacions estratègiques." },
+          { title: "Estalvi", text: "Reduïm costos i millorem la rendibilitat amb solucions adaptades." },
+          { title: "Gestió", text: "Simplifiquem operacions per assolir objectius de manera efectiva." },
+          { title: "Negociació de contractes", text: "Maximitzem el valor dels teus contractes amb experts en negociació." },
+          { title: "Suport a l'usuari", text: "Resolem els teus problemes tecnològics de manera ràpida i eficient." },
+        ],
+      },
+      {
+        kind: "audit",
+        title: "En què consisteix l'anàlisi gratuïta?",
+        heading: "Anàlisi gratuïta d'estudi d'optimització de costos",
+        paragraphs: [
+          "Des de Gestgroup ens volem comprometre a fer una auditoria de costos totalment gratuïta.",
+          "Analitzem i optimitzem els costos del departament d'informàtica per reduir costos i guanyar en inversió.",
+        ],
+        facts: ["El temps de dedicació aproximat serà de 6 hores per part del client.", "El termini de lliurament de l'informe és d'1 mes."],
+        phases: ["Recopilació de dades", "Anàlisi de la informació", "Creació de l'informe", "Interpretació de resultats", "Consideracions ètiques"],
+      },
       {
         kind: "cards",
-        title: "Serveis",
+        title: "Què analitzem",
         items: [
-          { title: "Negociació amb operadors", text: "Aconseguim les millors condicions quan et venç el contracte." },
-          { title: "Gestió de factures", text: "Revisem les teves factures cada dia i cada mes. Cap error es queda sense reclamar." },
-          { title: "Eficiència econòmica", text: "En 2 o 3 mesos revisem les teves factures i detectem on millorar les teves tarifes." },
+          { title: "Comunicacions", text: "Mòbil, fix i dades." },
+          { title: "Material informàtic", text: "Compra d'equips informàtics, d'elements de xarxa i d'altres elements informàtics." },
+          { title: "Programes informàtics", text: "Despesa en desenvolupament de programes i en anàlisi de millores en programes informàtics." },
         ],
-        note: ["Cada servei es pot contractar per separat o en conjunt."],
       },
       {
-        kind: "list",
-        title: "Què n'obtens",
-        items: ["Una factura que entens i controles.", "Contractes ajustats al teu ús real.", "Un únic interlocutor davant de l'operador."],
+        kind: "cards",
+        title: "Davant de l'operador",
+        items: [
+          { title: "Agnòstics", text: "Som agnòstics i negociem sempre a favor dels interessos del nostre client i no de l'operador." },
+          { title: "Sense comissions", text: "El nostre valor és en l'estalvi i la gestió sempre a favor dels interessos del nostre client; no tenim comissions de cap operador." },
+        ],
       },
-      { kind: "statement", title: "Honoraris vinculats a resultats", text: "Si la teva empresa no hi guanya, nosaltres tampoc." },
     ],
-    closing: "Quant estàs pagant de més?",
   },
   gesthelp: {
     meta: {
-      title: "GestHelp · Suport de comunicacions 24/7 | Gestgroup",
-      description: "Suport de línies, dispositius i operadors 24/7, amb resposta en un màxim de 20 minuts.",
+      title: "Suport informàtic 24 hores per a empreses | GestHelp",
+      description: "Tècnics de nivell 1 ràpids i eficaços, sense permanències i disponibles les 24 hores per a les incidències i peticions de la teva empresa.",
     },
     name: "GestHelp",
-    tagline: "Suport de comunicacions 24/7",
-    cardText: "Resposta en 20 minuts, qualsevol dia, a qualsevol hora.",
+    word: "Help",
+    tagline: "Molt més que un HelpDesk",
+    intro:
+      "Des de Gestgroup volem que tingui totes les eines possibles cobertes i que, davant de qualsevol incident que hi hagi a la seva companyia, el puguem assessorar i solucionar-l'hi al més ràpid possible. Dubtes, incidències, manteniment, per mantenir la salut de la seva empresa en el millor estat possible.",
     cardLink: "Veure GestHelp",
-    image: "/images/servicio-soporte.webp",
-    imageAlt: "Tècnica de suport amb auriculars atenent una trucada",
-    hero: {
-      title: "Les teves comunicacions, sempre funcionant",
-      subtitle: "Suport 24/7 amb resposta en un màxim de 20 minuts.",
+    image: "/images/gesthelp.webp",
+    imageAlt: "Dos tècnics de suport amb auriculars atenen trucades",
+    points: [
+      {
+        mark: "S",
+        title: "Tècnics",
+        subtitle: "Avançats",
+        text: "Tècnics de nivell 1 ràpids i eficaços. Preparats per ajudar els usuaris en el que necessitin.",
+      },
+      {
+        mark: "O",
+        title: "Econòmics",
+        subtitle: "I sense permanències",
+        text: "Tot això ho volem oferir al preu més competitiu possible pel bé del nostre client.",
+      },
+      {
+        mark: "S",
+        title: "Disponibles",
+        subtitle: "24 h del dia",
+        text: "El nostre HelpDesk és a la seva disposició sempre que el necessiti per a incidències i peticions.",
+      },
+    ],
+    blocks: [{ kind: "support" }],
+  },
+  gestmanager: {
+    meta: {
+      title: "Gestió del departament d'IT de la teva empresa | GestManager",
+      description: "Gestionem el departament d'IT, n'optimitzem la infraestructura i guiem la transformació digital de la teva empresa.",
     },
-    sections: [
+    name: "GestManager",
+    word: "Manager",
+    tagline: "Management del seu departament d'IT",
+    intro:
+      "Durant tots aquests anys hem adquirit coneixement gestionant departaments de manera interna i externa i li volem oferir tota la nostra experiència per ajudar la seva empresa.",
+    cardLink: "Veure GestManager",
+    image: "/images/gestmanager.webp",
+    imageAlt: "Un directiu parla per telèfon davant del portàtil",
+    points: [
+      {
+        mark: "C",
+        title: "Gestió",
+        subtitle: "Del departament d'IT",
+        text: "Analitzem i assessorem el nostre client cap a la presa de decisions òptima, sempre pensant en el negoci.",
+      },
+      {
+        mark: "I",
+        title: "Optimització",
+        subtitle: "De la infraestructura",
+        text: "Optimitzem tots els processos interns amb estratègies de Lean aplicades a IT i creem noves estratègies.",
+      },
+      {
+        mark: "O",
+        title: "Transformació",
+        subtitle: "Del negoci",
+        text: "El guiem cap a la transformació digital de la seva empresa, molt més moderna, rendible i competitiva.",
+      },
+    ],
+    // Del PowerPoint original (diapositiva 8). El títol és nostre.
+    blocks: [
       {
         kind: "cards",
-        title: "Serveis",
+        title: "Com ho fem",
         items: [
-          {
-            title: "Suport 24/7",
-            text: "Resolem les incidències de les teves línies, dispositius i connectivitat, els 365 dies de l'any. Resposta garantida en 20 minuts.",
-          },
-          { title: "Gestió amb l'operador", text: "Altes, baixes, canvis, terminals i reclamacions: parlem amb l'operador per tu." },
-          { title: "Ordre en el teu suport", text: "Si la gestió d'incidències és un caos, l'ordenem." },
-        ],
-        note: [],
-      },
-      {
-        kind: "list",
-        title: "Per què GestHelp",
-        items: [
-          "Resposta en 20 minuts, per escrit.",
-          "Sense contractar ni formar personal.",
-          "Adaptat al teu nombre d'usuaris.",
-          "I, com a conseqüència, una factura més eficient.",
+          { title: "Management", text: "Del seu departament d'IT. Serveis, costos i personal." },
+          { title: "Lean", text: "De la seva infraestructura informàtica. Optimització de costos i processos." },
+          { title: "Kaizen", text: "Manteniment dels costos i millora contínua." },
         ],
       },
     ],
-    closing: "Deixa el suport en bones mans",
   },
-  gestmentoring: {
+  gestworld: {
     meta: {
-      title: "GestMentoring · Formem el teu pròxim responsable d'IT | Gestgroup",
-      description: "Acompanyem el teu tècnic d'IT fins que pugui assumir la responsabilitat d'IT de la teva empresa.",
+      title: "Suport IT internacional i gestió de factures | GestWorld",
+      description: "Gestió de factures a cada país i suport internacional en diferents idiomes, 24 hores, els 365 dies de l'any.",
     },
-    name: "GestMentoring",
-    tagline: "El teu tècnic, el teu pròxim responsable d'IT",
-    cardText: "Preparem el teu equip intern perquè assumeixi el control.",
-    cardLink: "Veure GestMentoring",
-    image: "/images/servicio-innova.webp",
-    imageAlt: "Equip de treball reunit al voltant d'una taula amb portàtils",
-    hero: {
-      title: "El teu pròxim responsable d'IT ja treballa amb tu",
-      subtitle: "Acompanyem el teu tècnic fins que pugui assumir el rol.",
-    },
-    sections: [
+    name: "GestWorld",
+    word: "World",
+    tagline: "Internacionals i amb la mateixa fiabilitat de sempre",
+    intro:
+      "Donar la mateixa qualitat d'Espanya fora de les nostres fronteres, es pot. Això és el que volem oferir i demostrar als nostres clients, mostrant-los que els seus usuaris a escala mundial seran atesos de la mateixa manera i amb la mateixa fiabilitat que en territori nacional. Un dels grans reptes de les companyies.",
+    cardLink: "Veure GestWorld",
+    image: "/images/gestworld.webp",
+    imageAlt: "Mapa del món dibuixat amb punts de llum",
+    points: [
       {
-        kind: "list",
-        title: "Per a qui és",
-        items: ["Empreses amb un tècnic d'IT amb potencial.", "Empreses que prefereixen formar talent intern abans que contractar fora."],
+        mark: "1",
+        title: "Gestió",
+        subtitle: "Mundial",
+        text: "Analitzarem i gestionarem les seves factures de cada país, sigui quin sigui l'operador que hi hagi a cada regió.",
       },
       {
-        kind: "list",
-        title: "Què aporta",
-        items: [
-          "El teu tècnic aprèn a gestionar proveïdors, pressupostos i prioritats.",
-          "Parla l'idioma de la direcció.",
-          "La teva empresa guanya un responsable que ja coneix el negoci.",
-        ],
+        mark: "2",
+        title: "Únics",
+        subtitle: "I sense permanències",
+        text: "No ens importa el lloc, ens importen les persones i atendre'l d'una manera única. Som part de la companyia.",
       },
-      { kind: "statement", title: "Com funciona", text: "Programa individual, sessions setmanals, principalment en línia." },
+      {
+        mark: "3",
+        title: "Suport",
+        subtitle: "Internacional",
+        text: "Diferents idiomes, resposta en 20 minuts i 24 hores disponibles els 365 dies de l'any. Atenció personalitzada.",
+      },
     ],
-    closing: "Inverteix en qui ja coneix el teu negoci",
+    // L'última diapositiva de la presentació. Les cinc paraules no es tradueixen: són el seu «gràcies» en cinc idiomes.
+    blocks: [{ kind: "band", title: "Creuant fronteres junts", text: "Sempre amb tu", words: ["Gracias", "Thank you", "Obrigado", "Danke", "شكراً"] }],
   },
 };
 
 const ca: Dictionary = {
   meta: {
-    title: "Gestgroup · Especialistes en comunicacions d'empresa",
-    description: "Negociem amb els teus operadors, controlem les teves factures i donem suport 24/7 amb resposta en 20 minuts. Reserva 20 minuts amb nosaltres.",
+    title: "Consultoria d'optimització de costos d'IT | Gestgroup",
+    description: "Optimitzem els costos i els recursos del departament d'informàtica: negociació, estalvi, reporting, projectes i suport les 24 hores, els 365 dies de l'any.",
   },
   skip: "Salta al contingut",
   nav: {
@@ -137,85 +220,173 @@ const ca: Dictionary = {
     themeDark: "Canvia al tema fosc",
   },
   hero: {
-    titleStart: "Gestors de",
-    titleHighlight: "tranquil·litat",
-    titleEnd: "per a les teves comunicacions",
-    lead: "Negociem amb els teus operadors, controlem les teves factures i resolem les teves incidències. Tu et dediques al teu negoci.",
-    cta: "Reserva 20 minuts",
+    // L'etiqueta és la que porten les seves diapositives a la vora; la frase, el principi de «Companyia».
+    eyebrow: "Especialistes en optimització",
+    title: "La teva consultoria que pensa en l'estalvi",
+    lead: "Empresa especialitzada en optimització de costos i recursos dels departaments de tecnologia de la informació.",
+    keywords: ["Negociació", "Estalvi", "Reporting", "Suport"],
     secondary: "Coneix els nostres serveis",
-    photoAlt: "Dues persones revisen sobre la taula un informe amb gràfics",
+    photoAlt: "Perfil d'un home fos amb el perfil d'una ciutat",
   },
-  services: {
-    title: "Tres maneres d'ajudar-te",
-    note: "Contracta cada servei per separat o la línia completa.",
-  },
-  why: {
-    title: "Especialistes, no generalistes",
-    photoAlt: "Una professional mira pel finestral d'una oficina",
+  help: {
+    title: "Serveis",
+    headingStart: "Què podem fer nosaltres per",
+    headingHighlight: "ajudar",
+    headingEnd: "la teva empresa?",
+    text: "Gestgroup, empresa especialitzada en estalvi de costos, actualment està dissenyada per oferir serveis d'optimització disminuint la despesa, optimitzant els serveis i millorant els processos interns. Aconseguint així que els departaments d'informàtica siguin molt més rendibles i productius.",
     items: [
-      { title: "Només comunicacions.", text: "Preferim ser els millors en una cosa." },
-      { title: "Al teu costat.", text: "Defensem els teus interessos davant dels operadors." },
-      { title: "Sempre disponibles.", text: "24/7, els 365 dies de l'any, resposta en 20 minuts." },
-      { title: "A la teva mida.", text: "Contractes només el que necessites." },
+      { title: "Negociació,", text: "de tots els costos del departament d'informàtica." },
+      { title: "Estalvi,", text: "de les seves factures del departament d'informàtica." },
+      { title: "Reporting,", text: "manteniment dels costos i millora contínua." },
+      { title: "Projectes,", text: "per decidir i executar la millor decisió per al negoci." },
+      { title: "Suport,", text: "amb tècnics especialitzats, 24 hores i els 365 dies de l'any." },
     ],
+  },
+  lines: {
+    title: "Les nostres línies",
   },
   figures: {
-    title: "Xifres clau",
+    title: "Gestgroup en números",
     items: [
-      { value: 25, prefix: "+", suffix: "", label: "anys en comunicacions d'empresa" },
-      { value: 100, prefix: "+", suffix: "", label: "clients" },
-      { value: 33, prefix: "", suffix: " %", label: "reducció mitjana de la despesa en comunicacions" },
-      { value: 20, prefix: "", suffix: " min", label: "temps màxim de resposta, 24/7" },
+      { value: 26, prefix: "", suffix: "", label: "Empleats" },
+      { value: 33, prefix: "", suffix: " %", label: "Estalvi mitjà" },
+      { value: 25, prefix: "", suffix: "", label: "Anys d'experiència" },
+      { value: 100, prefix: "+", suffix: "", label: "Clients fixos" },
+    ],
+    heading: "Presents per ajudar-lo",
+    text: "Tenim la filosofia d'estar constantment pendents de les necessitats del nostre client, oferint transparència i tracte exclusiu a tots ells. Un ADN que volem transmetre als nostres empleats i als qui ens envolten. Gestgroup disposa d'un equip d'especialistes amb 25 anys d'experiència a l'esquena.",
+  },
+  support: {
+    title: "Servei de suport",
+    chart: [
+      { value: "15.800", label: "usuaris" },
+      { value: "6", label: "Operadors" },
+      { value: "3", label: "SO" },
+      { value: "20", label: "min" },
+    ],
+    chartLabel: "Gràfic del servei de suport: 15.800 usuaris, 6 operadors, 3 sistemes operatius i resposta en 20 minuts",
+    items: [
+      { title: "Usuaris", text: "Donem servei a més de 15.000 usuaris a tot el món." },
+      { title: "Multipartners", text: "Habituats a treballar amb diferents partners: Telefónica, Microsoft, Samsung, Holafly, SAP…" },
+      { title: "Sistemes operatius", text: "Donem suport a diferents SO com Android, iOS i Windows." },
+      { title: "Temps de resposta", text: "Resposta en un màxim de 20 minuts." },
     ],
   },
-  start: {
-    title: "20 minuts per saber què et podem aportar",
-    dialLabel: "Esfera d'un rellotge amb els 20 minuts de la reunió marcats",
-    steps: [
-      "Reserves una reunió de 20 minuts a la nostra agenda.",
-      "Respons 2 o 3 preguntes: quants serveis o usuaris tens i quant pagues, aproximadament.",
-      "Surts amb un preu orientatiu de la mateixa reunió.",
-    ],
+  // Gràfics amb DADES D'EXEMPLE (l'usuari els va demanar el 14-12-2026 per veure com quedarien). Cap xifra
+  // d'aquí és de Gestgroup: s'han de canviar per les reals o treure la secció abans de publicar.
+  charts: {
+    title: "Resultats en xifres",
+    donut: {
+      title: "Repartiment dels costos analitzats",
+      items: [
+        { label: "Comunicacions", value: 45 },
+        { label: "Material informàtic", value: 30 },
+        { label: "Programes informàtics", value: 25 },
+      ],
+    },
+    bars: {
+      title: "Estalvi mitjà per any",
+      items: [
+        { label: "2021", value: 21 },
+        { label: "2022", value: 24 },
+        { label: "2023", value: 27 },
+        { label: "2024", value: 29 },
+        { label: "2025", value: 31 },
+        { label: "2026", value: 33 },
+      ],
+    },
+    line: {
+      title: "Clients actius",
+      items: [
+        { label: "2021", value: 48 },
+        { label: "2022", value: 61 },
+        { label: "2023", value: 72 },
+        { label: "2024", value: 84 },
+        { label: "2025", value: 95 },
+        { label: "2026", value: 104 },
+      ],
+    },
   },
   clients: {
-    title: "Empreses que ja confien en nosaltres",
+    title: "Alguns dels nostres clients",
   },
-  closing: {
-    title: "Parlem 20 minuts?",
-    text: "Et diem, amb dades, què podem millorar en les teves comunicacions.",
+  value: {
+    title: "Valor afegit",
+    heading: "Tota la nostra experiència, a les seves mans",
+    text: "Els beneficis que obté amb Gestgroup superen amb escreix la inversió.",
+    items: ["Management", "Optimització", "Mentoring", "Help"],
+    cta: "Contacta amb els nostres assessors per a més informació.",
+    photoAlt: "Encaixada de mans sobre un fons de gràfics i edificis",
   },
   servicePages,
   about: {
     meta: {
-      title: "Qui som | Gestgroup",
-      description: "Especialistes en comunicacions d'empresa des del 2010. Més de 100 clients. Gestcost, GestHelp i GestMentoring.",
+      title: "Qui som · Consultoria d'IT a Girona | Gestgroup",
+      description: "Empresa especialitzada en optimització de costos i recursos dels departaments de tecnologia de la informació. Més de 25 anys d'experiència.",
     },
-    title: "Especialistes en comunicacions d'empresa",
+    title: "Qui som",
+    label: "Companyia",
+    side: "Optimització",
+    photoAlt: "Vista aèria d'un edifici amb una rampa en espiral",
     paragraphs: [
-      "Des del 2010 ajudem les empreses a pagar el just per les seves comunicacions i a fer que sempre funcionin.",
-      "Vam néixer com a Gestcost i vam créixer amb els nostres clients, de la petita empresa a la multinacional. Avui som Gestgroup: gestors de tranquil·litat per a les teves comunicacions.",
+      "Gestgroup, empresa especialitzada en optimització de costos i recursos dels departaments de tecnologia de la informació, neix de l'actual divisió Gestcost, especialistes en optimització i gestió en comunicacions.",
+      "En els nostres clients vam detectar la importància d'optimitzar costos en diverses àrees dels departaments d'informàtica. És per això que vam decidir ampliar els nostres serveis amb la finalitat de millorar la despesa del departament d'IT i l'automatització de processos interns que ajudin a millorar l'eficiència de la companyia.",
+      "Gestgroup presta serveis d'auditoria, consultoria, assessorament, suport a l'usuari i desenvolupament en el sector IT, principalment per a empreses i multinacionals, nacionals i internacionals.",
+      "Amb més de 25 anys d'experiència en el sector, la nostra companyia té com a missió millorar l'eficiència en la productivitat i reduir costos, augmentant de manera continuada el valor dels departaments de sistemes.",
     ],
-    how: {
-      title: "Com treballem",
-      items: [
-        { title: "Transparència.", text: "Dades clares i sense lletra petita." },
-        { title: "Un interlocutor.", text: "Algú que coneix la teva empresa." },
-        { title: "Compromís amb el resultat.", text: "Si la teva empresa hi guanya, nosaltres també." },
-      ],
+    // Del PowerPoint original (diapositives 2 i 6).
+    growing: {
+      title: "Creixent junts",
+      text: "Des de Gestgroup ajudem les empreses a assolir el seu màxim potencial en gestió i optimització gràcies al nostre coneixement i a la nostra experiència de tots aquests anys al servei dels nostres clients.",
+    },
+    vision: {
+      title: "Visió",
+      text: "Ens esforcem per ser líders globals en l'optimització de costos i recursos de TI, oferint solucions innovadores que impulsin la competitivitat dels nostres clients. Volem ser el soci preferit d'empreses i multinacionals que desitgen maximitzar el valor de les seves inversions en tecnologia i millorar el seu rendiment a llarg termini.",
+    },
+    mission: {
+      title: "Missió",
+      text: "A Gestgroup ens dediquem a millorar l'eficiència i reduir costos als departaments de tecnologia de la informació. El nostre objectiu és augmentar el valor dels sistemes informàtics dels nostres clients mitjançant serveis especialitzats d'auditoria, consultoria i desenvolupament, adaptats a les necessitats específiques de cada empresa.",
     },
     history: {
-      title: "Trajectòria",
+      title: "Història de la companyia",
       items: [
-        { when: "2010", text: "Neix Gestcost." },
-        { when: "2012", text: "Comencem a gestionar el suport de comunicacions." },
-        { when: "2015", text: "Grans clients i projectes internacionals." },
-        { when: "2022", text: "Neix Gestgroup." },
-        { when: "2026", text: "Ens centrem només en comunicacions." },
+        {
+          when: "2010",
+          label: "Neix Gestcost",
+          text: "Fundada el 2010, Gestcost va néixer per assessorar i optimitzar els costos telefònics de les empreses, aconseguint així els nostres primers èxits en gestió i estalvi telefònic.",
+        },
+        {
+          when: "2012",
+          label: "Creixement",
+          text: "Vam anar creixent i millorant en la nostra gestió i en la qualitat del servei. Gestió, estalvi i suport a l'usuari.",
+        },
+        {
+          when: "2013",
+          label: "Gestió de mitjanes empreses",
+          text: "A poc a poc van anar creixent la nostra cartera i els nostres serveis amb l'ajuda dels nostres coneixements i la confiança dels nostres clients.",
+        },
+        {
+          when: "2015",
+          label: "Gestió de grans empreses",
+          text: "Amb el temps comencen a arribar nous reptes, noves empreses i nous projectes, augmentant així el nostre valor i el nostre equip.",
+        },
+        {
+          when: "2020",
+          label: "Covid",
+          text: "Expansió del nostre departament d'atenció a l'usuari a escala mundial, atenent més de 15.000 usuaris.",
+        },
+        {
+          when: "2026",
+          label: "Evolució",
+          text: "Ampliació dels serveis de gestió de tot el departament d'IT, outsourcing i mentoria. Oferint així serveis de valor als nostres clients.",
+        },
       ],
     },
-    figures: {
-      title: "Xifres",
-      items: ["+25 anys", "+100 clients", "Espanya, Andorra i Portugal"],
+    advisors: {
+      label: "Necessita més informació?",
+      title: "Assessors especialitzats",
+      text: "Disposem d'assessors especialitzats que l'assessoraran en tot el que necessiti a qualsevol punt del món.",
+      note: "Sempre atents per ajudar-te",
     },
   },
   contact: {
@@ -243,7 +414,7 @@ const ca: Dictionary = {
         topicText: "En pots triar més d'un. Així arribem a la reunió amb el teu cas preparat.",
         fromDiagnosis: "Segons el teu diagnòstic",
         dayTitle: "Tria dia i hora",
-        dayText: "Hora de Madrid.",
+        dayText: "Reunió de 20 minuts, hora de Madrid.",
         pickDay: "Tria un dia per veure les hores lliures.",
         prevWeek: "Setmana anterior",
         nextWeek: "Setmana següent",
@@ -303,7 +474,7 @@ const ca: Dictionary = {
     },
   },
   footer: {
-    tagline: "Especialistes en comunicacions d'empresa",
+    tagline: "La teva consultoria que pensa en l'estalvi",
     services: "Serveis",
     company: "Empresa",
     contact: "Contacte",
@@ -317,21 +488,17 @@ const ca: Dictionary = {
     privacy: "Política de privacitat",
     cookies: "Política de galetes",
     note: "Informació legal de GESTGROUP IT SERVICES S.L.",
-    updated: "El text és en castellà, com el de la «Nota legal y política de cookies» de gestgroup.es.",
+    updated: "El text d'aquesta pàgina és en castellà.",
   },
   notFound: {
     title: "Aquesta pàgina no existeix",
     text: "Potser l'enllaç és antic. El que buscaves segurament és a la pàgina principal.",
     back: "Ves a l'inici",
   },
-  // El que segueix NO és del briefing. La cita és de l'Albert a la seva web actual (quienes-somos.php),
-  // retallada on passa a parlar d'IT i polida de puntuació; els noms i els retrats, del PDF corporatiu; el
-  // segon cognom i els càrrecs, de LinkedIn i de l'entrevista: s'han de confirmar. Les preguntes del
-  // diagnòstic les hem escrit nosaltres a partir dels serveis del briefing: Gestgroup les ha de validar.
+  // El que segueix NO és de la presentació (vegeu es.ts): els noms i els retrats són els de la seva
+  // diapositiva de contacte; els càrrecs s'han de confirmar. Les preguntes del diagnòstic les hem escrit
+  // nosaltres: Gestgroup les ha de validar.
   people: {
-    founderAlt: "Albert Giró, fundador de Gestgroup",
-    quote: "Quan l'any 2010 començo amb Gestcost com a analista i gestor en les comunicacions, ni els més propers creien en aquest projecte; només jo. Gràcies a la constància, a no renunciar als teus ideals i a escoltar molt els meus clients, hem arribat amb tota la humilitat on som avui.",
-    title: "Qui t'atén",
     items: [
       { name: "Albert Giró", role: "Fundador", alt: "Retrat d'Albert Giró" },
       { name: "Cristian Borrego", role: "Atenció al client", alt: "Retrat de Cristian Borrego" },
@@ -346,15 +513,15 @@ const ca: Dictionary = {
   },
   diag: {
     meta: {
-      title: "Diagnòstic de les teves comunicacions | Gestgroup",
-      description: "Cinc preguntes per saber per on començar a posar les teves comunicacions sota control.",
+      title: "Diagnòstic en cinc preguntes | Gestgroup",
+      description: "Cinc preguntes per saber per on començar a optimitzar els costos i el suport de la teva empresa.",
     },
     teaser: {
-      title: "Com estan les teves comunicacions?",
+      title: "Per on pot millorar la teva empresa?",
       text: "Cinc preguntes i sabràs per on començaríem.",
       cta: "Fes el diagnòstic",
     },
-    title: "Diagnòstic de les teves comunicacions",
+    title: "Diagnòstic en cinc preguntes",
     lead: "Cinc preguntes. En acabar et diem per on començaríem.",
     progress: "Pregunta {n} de {total}",
     back: "Anterior",
@@ -382,8 +549,8 @@ const ca: Dictionary = {
     ],
     result: {
       title: "Per aquí començaríem",
-      text: "Segons les teves respostes, això és el que més et pot ajudar. Ho mirem amb tu en 20 minuts.",
-      fine: "Ho tens ben encaminat. Tot i així, en 20 minuts ho contrastem amb tu amb dades.",
+      text: "Segons les teves respostes, això és el que més et pot ajudar. Ho mirem amb tu en una reunió.",
+      fine: "Ho tens ben encaminat. Tot i així, ho contrastem amb tu amb dades en una reunió.",
       send: "Enviar les meves respostes",
       again: "Repetir el diagnòstic",
       summary: "Les meves respostes al diagnòstic:",

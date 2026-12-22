@@ -9,7 +9,9 @@ Consultat el 12-11-2026 des de fora (DNS i pàgines), sense entrar a cap panell 
 
 1. **Canviar 2 registres DNS** del domini (a SW Hosting, ells o Blaupixel), amb els valors que doni
    Vercel el dia del canvi.
-2. **Dir-nos a quina adreça** volen rebre les sol·licituds del formulari.
+2. **Confirmar l'adreça** on volen rebre les sol·licituds del formulari: comptem amb `gestgroup@gestgroup.es`, que és
+   la del briefing v2.1.
+3. **Passar-nos l'enllaç de Microsoft Bookings**, amb cites de 20 minuts. Sense, la reserva és una simulació.
 
 Res més: el correu no es toca.
 
@@ -29,8 +31,16 @@ Res més: el correu no es toca.
 - **Formulari vell** (`contactar.php`): nom, email, telèfon, web i missatge, amb un camp parany
   («atrapalo»). L'envia el mateix servidor PHP.
 - **Textos legals**: una sola «Nota legal» amb la política de privacitat i la de galetes. No tenen avís
-  legal a part. El web nou en porta còpia literal (`src/data/legal.ts`), més l'avís legal que demana el
-  briefing v2.1, redactat per Nertel i pendent de revisió per Gestgroup.
+  legal a part. El web nou porta còpia literal de la de privacitat (`src/data/legal.ts`); la de galetes i l'avís legal
+  els ha redactat Nertel i els ha de revisar Gestgroup.
+
+## Abans de publicar
+
+- **Gràfics de «Resultados en cifras»**: les xifres són inventades. Cal posar-hi les reals o treure la secció.
+- **Textos**: que Gestgroup confirmi si valen els de la presentació o els del briefing.
+- **Reserva**: amb el Bookings incrustat, refer la política de galetes i carregar-lo només quan la persona ho accepti.
+- **Privacitat**: el text copiat diu que les dades no se cedeixen a tercers. Amb el formulari actiu, el correu passa per
+  Resend i el web és a Vercel (encarregats del tractament): que Gestgroup ho revisi i ho faci constar.
 
 ## El dia del canvi
 
@@ -48,7 +58,7 @@ Per ordre. Res d'això toca el correu.
      de l'enllaç «Web feta per Nertel», que en surt sol).
    - `SITE_INDEXABLE=true` (obre la indexació).
    - `RESEND_API_KEY` (una clau nova, només d'enviament, al compte de Resend de Nertel),
-     `MAIL_FROM` (p. ex. `Web Gestgroup <web@nertel.ai>`) i `MAIL_TO` (l'adreça que ens donin).
+     `MAIL_FROM` (p. ex. `Web Gestgroup <web@nertel.ai>`) i `MAIL_TO` (`gestgroup@gestgroup.es`).
      El formulari es pot activar abans del canvi de domini: no en depèn.
 4. **Desplegar** `main` a producció (`vercel deploy --prod`; si `next/font` peta, `--force`).
 5. **Comprovar**:
@@ -68,7 +78,3 @@ Per ordre. Res d'això toca el correu.
   verificar-lo no es pot.
 - **Estadístiques**: Vercel Web Analytics no posa galetes i no cal bàner. Google Analytics 4 sí que en
   posa, i caldria un bàner de consentiment i refer la política de galetes.
-
-## Encara no fet
-
-- `og:image` pròpia.

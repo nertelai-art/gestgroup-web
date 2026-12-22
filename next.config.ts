@@ -6,10 +6,12 @@ const nextConfig: NextConfig = {
     // L'únic layout arrel és el de /[lang]: sense això, una adreça sense idioma surt amb la 404 nua de Next.
     globalNotFound: true,
   },
+  // La web vella de gestgroup.es (`src/data/redirects.ts`) i les adreces que ja s'havien ensenyat.
   async redirects() {
     return [
       ...legacyRedirects.map((redirect) => ({ ...redirect, permanent: true })),
-      // El cas MDM està pendent de confirmar amb Gestgroup: temporal, per si torna.
+      // GestMentoring era una línia del briefing v2.1; a la presentació del 14-12-2026 la mentoria és dins de GestManager.
+      { source: "/:lang(es|ca|fr|en)/gestmentoring", destination: "/:lang/gestmanager", permanent: false },
       { source: "/:lang(es|ca|fr|en)/casos/:path*", destination: "/:lang", permanent: false },
     ];
   },

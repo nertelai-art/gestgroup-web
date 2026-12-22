@@ -1,19 +1,20 @@
 "use client";
 
+import { serviceColors } from "@/lib/service-colors";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { ServiceMark } from "@/components/layout/ServiceMark";
 import { diagnosisStorageKey } from "@/lib/diagnosis";
-import { serviceChoices, TRAP_FIELD, validateContact, type ContactErrors, type ContactField, type ContactInput, type ServiceChoice } from "@/lib/contact";
+import { serviceChoices, TRAP_FIELD, validateContact, wasDelivered, type ContactErrors, type ContactField, type ContactInput, type ServiceChoice } from "@/lib/contact";
 import { toggleTopic } from "@/lib/booking";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 const fieldOrder: ContactField[] = ["name", "company", "email", "phone", "lines", "service", "privacy"];
 const control = "field mt-2 h-[3.25rem] w-full px-4";
-const colors = { gestcost: "#1d74b3", gesthelp: "#6a52e0", gestmentoring: "#b00080", unknown: "#5b6472" } as const;
+const colors = serviceColors;
 
 /** Formulari de contacte: els camps, l'ordre i el missatge de confirmació són els del briefing (9.2). */
 export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
@@ -70,7 +71,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary }) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ ...input, [TRAP_FIELD]: String(new FormData(form.current ?? undefined).get(TRAP_FIELD) ?? "") }),
       });
-      if (!response.ok) throw new Error(String(response.status));
+      if (!response.ok || !wasDelivered(await response.json())) throw new Error(String(response.status));
       setStatus("sent");
     } catch {
       setStatus("error");
