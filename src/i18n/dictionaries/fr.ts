@@ -194,7 +194,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
         mark: "3",
         title: "Support",
         subtitle: "International",
-        text: "Plusieurs langues, réponse en 30 min et disponibilité 24 heures sur 24, 365 jours par an. Un accompagnement personnalisé.",
+        text: "Plusieurs langues, réponse en 20 minutes et disponibilité 24 heures sur 24, 365 jours par an. Un accompagnement personnalisé.",
       },
     ],
     // L'última diapositiva de la presentació. Les cinc paraules no es tradueixen: són el seu «gràcies» en cinc idiomes.
@@ -262,14 +262,14 @@ const fr: Dictionary = {
       { value: "15 800", label: "utilisateurs" },
       { value: "6", label: "Opérateurs" },
       { value: "3", label: "OS" },
-      { value: "30", label: "min" },
+      { value: "20", label: "min" },
     ],
-    chartLabel: "Graphique du service de support : 15 800 utilisateurs, 6 opérateurs, 3 systèmes d'exploitation et 30 minutes de résolution",
+    chartLabel: "Graphique du service de support : 15 800 utilisateurs, 6 opérateurs, 3 systèmes d'exploitation et réponse en 20 minutes",
     items: [
       { title: "Utilisateurs", text: "Nous servons plus de 15 000 utilisateurs dans le monde entier." },
       { title: "Multipartenaires", text: "Habitués à travailler avec différents partenaires : Telefónica, Microsoft, Samsung, Holafly, SAP…" },
       { title: "Systèmes d'exploitation", text: "Nous assurons le support de différents OS comme Android, iOS et Windows." },
-      { title: "Temps de résolution", text: "Temps de résolution moyen chez les clients : 30 minutes." },
+      { title: "Temps de réponse", text: "Réponse en 20 minutes maximum." },
     ],
   },
   // Gràfics amb DADES D'EXEMPLE (l'usuari els va demanar el 14-12-2026 per veure com quedarien). Cap xifra
@@ -351,9 +351,9 @@ const fr: Dictionary = {
       title: "Histoire de la société",
       items: [
         {
-          when: "2000",
+          when: "2010",
           label: "Naissance de Gestcost",
-          text: "Fondée en 2000, Gestcost a été créée pour conseiller les entreprises et optimiser leurs coûts téléphoniques, obtenant ainsi nos premiers succès en gestion et en économies téléphoniques.",
+          text: "Fondée en 2010, Gestcost a été créée pour conseiller les entreprises et optimiser leurs coûts téléphoniques, obtenant ainsi nos premiers succès en gestion et en économies téléphoniques.",
         },
         {
           when: "2012",

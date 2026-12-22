@@ -50,7 +50,7 @@ export function pageMetadata(path: string, locale: Locale, meta: { title: string
 const businessId = `${site.url}/#empresa`;
 const websiteId = `${site.url}/#web`;
 
-/** El web i l'empresa (cercadors i assistents). Sense any de fundació: 2000 o 2010, per confirmar. */
+/** El web i l'empresa (cercadors i assistents). Sense any de fundació: Gestcost és del 2010, però la societat és del 2023. */
 export function siteJsonLd(locale: Locale, t: Dictionary) {
   return {
     "@context": "https://schema.org",

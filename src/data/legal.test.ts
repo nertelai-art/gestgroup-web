@@ -14,6 +14,7 @@ describe("textos legals", () => {
       expect(text).toContain("C/ Manuel Cazurro Ruiz, 3 - 3º 2ª | 17003 Girona");
     }
     expect(allText(privacyPolicy)).toContain(site.legal.email);
+    expect(allText(legalNotice)).toContain("hoja GI 73901");
   });
 
   it("la política de galetes conserva les quatre taules de galetes i els enllaços dels navegadors", () => {

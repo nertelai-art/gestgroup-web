@@ -194,7 +194,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
         mark: "3",
         title: "Support",
         subtitle: "International",
-        text: "Different languages, a response in 30 min and available 24 hours a day, 365 days a year. Personalised attention.",
+        text: "Different languages, a response in 20 minutes and available 24 hours a day, 365 days a year. Personalised attention.",
       },
     ],
     // L'última diapositiva de la presentació. Les cinc paraules no es tradueixen: són el seu «gràcies» en cinc idiomes.
@@ -262,14 +262,14 @@ const en: Dictionary = {
       { value: "15,800", label: "users" },
       { value: "6", label: "Operators" },
       { value: "3", label: "OS" },
-      { value: "30", label: "min" },
+      { value: "20", label: "min" },
     ],
-    chartLabel: "Chart of the support service: 15,800 users, 6 operators, 3 operating systems and 30 minutes to resolution",
+    chartLabel: "Chart of the support service: 15,800 users, 6 operators, 3 operating systems and a response in 20 minutes",
     items: [
       { title: "Users", text: "We serve more than 15,000 users around the world." },
       { title: "Multi-partner", text: "Used to working with different partners: Telefónica, Microsoft, Samsung, Holafly, SAP…" },
       { title: "Operating systems", text: "We support different OS such as Android, iOS and Windows." },
-      { title: "Resolution time", text: "Average resolution time for clients: 30 minutes." },
+      { title: "Response time", text: "Response in 20 minutes at most." },
     ],
   },
   // Gràfics amb DADES D'EXEMPLE (l'usuari els va demanar el 14-12-2026 per veure com quedarien). Cap xifra
@@ -351,9 +351,9 @@ const en: Dictionary = {
       title: "Company history",
       items: [
         {
-          when: "2000",
+          when: "2010",
           label: "Gestcost is born",
-          text: "Founded in 2000, Gestcost was set up to advise companies on their telephone costs and optimise them, achieving our first successes in telephone management and savings.",
+          text: "Founded in 2010, Gestcost was set up to advise companies on their telephone costs and optimise them, achieving our first successes in telephone management and savings.",
         },
         {
           when: "2012",

@@ -194,7 +194,7 @@ const servicePages: Record<ServiceId, ServicePage> = {
         mark: "3",
         title: "Suport",
         subtitle: "Internacional",
-        text: "Diferents idiomes, resposta en 30 min i 24 hores disponibles els 365 dies de l'any. Atenció personalitzada.",
+        text: "Diferents idiomes, resposta en 20 minuts i 24 hores disponibles els 365 dies de l'any. Atenció personalitzada.",
       },
     ],
     // L'última diapositiva de la presentació. Les cinc paraules no es tradueixen: són el seu «gràcies» en cinc idiomes.
@@ -262,14 +262,14 @@ const ca: Dictionary = {
       { value: "15.800", label: "usuaris" },
       { value: "6", label: "Operadors" },
       { value: "3", label: "SO" },
-      { value: "30", label: "min" },
+      { value: "20", label: "min" },
     ],
-    chartLabel: "Gràfic del servei de suport: 15.800 usuaris, 6 operadors, 3 sistemes operatius i 30 minuts de resolució",
+    chartLabel: "Gràfic del servei de suport: 15.800 usuaris, 6 operadors, 3 sistemes operatius i resposta en 20 minuts",
     items: [
       { title: "Usuaris", text: "Donem servei a més de 15.000 usuaris a tot el món." },
       { title: "Multipartners", text: "Habituats a treballar amb diferents partners: Telefónica, Microsoft, Samsung, Holafly, SAP…" },
       { title: "Sistemes operatius", text: "Donem suport a diferents SO com Android, iOS i Windows." },
-      { title: "Temps de resolució", text: "Temps mitjà de resolució als clients: 30 minuts." },
+      { title: "Temps de resposta", text: "Resposta en un màxim de 20 minuts." },
     ],
   },
   // Gràfics amb DADES D'EXEMPLE (l'usuari els va demanar el 14-12-2026 per veure com quedarien). Cap xifra
@@ -351,9 +351,9 @@ const ca: Dictionary = {
       title: "Història de la companyia",
       items: [
         {
-          when: "2000",
+          when: "2010",
           label: "Neix Gestcost",
-          text: "Fundada el 2000, Gestcost va néixer per assessorar i optimitzar els costos telefònics de les empreses, aconseguint així els nostres primers èxits en gestió i estalvi telefònic.",
+          text: "Fundada el 2010, Gestcost va néixer per assessorar i optimitzar els costos telefònics de les empreses, aconseguint així els nostres primers èxits en gestió i estalvi telefònic.",
         },
         {
           when: "2012",

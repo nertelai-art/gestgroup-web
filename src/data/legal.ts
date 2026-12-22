@@ -26,6 +26,7 @@ export const legalNotice: LegalBlock[] = [
       `Titular: ${legal.name}`,
       `NIF: ${legal.nif}`,
       `Domicilio social: ${legal.address}`,
+      `Datos registrales: ${legal.registry}`,
       `Oficina: ${site.street}, ${site.postalCode} ${site.city}`,
       `Teléfono: ${site.phone}`,
       `Correo electrónico: [${site.email}](mailto:${site.email})`,
@@ -34,7 +35,7 @@ export const legalNotice: LegalBlock[] = [
   { kind: "h3", text: "Objeto" },
   {
     kind: "p",
-    text: `Este sitio web informa de los servicios de consultoría, optimización de costes, soporte e innovación IT de ${legal.name}. El acceso y el uso del sitio atribuyen la condición de usuario e implican la aceptación de este aviso legal.`,
+    text: `Este sitio web informa de los servicios de consultoría, optimización de costes y recursos, y soporte IT de ${legal.name}. El acceso y el uso del sitio atribuyen la condición de usuario e implican la aceptación de este aviso legal.`,
   },
   { kind: "h3", text: "Propiedad intelectual e industrial" },
   {

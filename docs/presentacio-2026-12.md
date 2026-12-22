@@ -56,10 +56,10 @@ La diapositiva 14 (el «gràcies» en cinc idiomes) no té pàgina.
 ## Pendent de confirmar amb Gestgroup
 
 1. Que el contingut de la presentació **substitueix** el briefing v2.1 (ells només van parlar de «formato»).
-2. 2000 o 2010 com a any de naixement de Gestcost; 20 o 30 minuts.
+2. ~~2000 o 2010; 20 o 30 minuts~~ (resolt el 22-12-2026, vegeu el final).
 3. Si «Gratuito» és una oferta general que hagi de sortir al web.
 4. Què passa amb GestMentoring.
-5. La llicència de les fotos de la presentació (banc d'imatges).
+5. ~~La llicència de les fotos~~: l'usuari confirma que la tenen (22-12-2026).
 6. Logos que surten a la presentació i no tenim: Andbank, Bluespace i S&B.
 7. Les traduccions (català, francès i anglès són nostres) i les preguntes del diagnòstic.
 8. Els càrrecs de l'Albert i en Cristian.
@@ -89,3 +89,15 @@ punts en targetes i els blocs (`ServiceBlock` a `src/i18n/types.ts`).
 
 **Pendent de confirmar amb Gestgroup:** que l'anàlisi gratuïta (6 hores del client, informe en 1 mes)
 continua vigent, i que la visió i la missió del PowerPoint antic són les actuals.
+
+## Resolt el 22-12-2026
+
+- **Gestcost neix el 2010**, no el 2000: ho diuen el fundador a la seva web («Cuando en el año 2010 empiezo con
+  Gestcost»), el LinkedIn de l'empresa i el briefing v2.1. La societat actual és del 4-12-2023.
+- **Suport: resposta en un màxim de 20 minuts** (l'usuari i el briefing v2.1); la presentació deia 30 de resolució.
+- **Formulari a `gestgroup@gestgroup.es`**: ho deixa escrit el briefing v2.1 (9.2).
+- **Avís legal**: la seva web no en té (la «Nota legal» és privacitat i galetes, i ja n'és còpia literal). El nostre porta
+  ara les dades del Registre Mercantil, tretes del BORME.
+- **No és públic enlloc**: la pàgina de Microsoft Bookings ni les xifres dels gràfics (clients i estalvi per any,
+  repartiment de costos). Només les pot donar Gestgroup.
+- La política de galetes descriu les de la web vella (Google Analytics inclòs), que el web nou no posa: s'ha de refer.
