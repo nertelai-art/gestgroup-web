@@ -25,6 +25,8 @@ export const site = {
     nif: "B56762339",
     address: "C/ Manuel Cazurro Ruiz, 3 - 3º 2ª | 17003 Girona",
     email: "albert.giro@gestgroup.es",
+    /** Acte 13647 del BORME núm. 7 de Girona, 10-01-2024 (BORME-A-2024-7-17). */
+    registry: "Registro Mercantil de Girona, tomo 3464, folio 71, sección 8, hoja GI 73901, inscripción 1.ª",
   },
   /** Fix i no del rellotge: el web és estàtic i ha de sortir igual a cada build. */
   copyrightYear: 2026,

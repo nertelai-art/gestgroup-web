@@ -4,15 +4,16 @@ import { Diagnostic } from "@/components/sections/Diagnostic";
 import { Words } from "@/components/sections/Words";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/diagnostico">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const { meta } = getDictionary(lang).diag;
-  return { title: meta.title, description: meta.description, alternates: { canonical: `/${lang}/diagnostico` }, openGraph: meta };
+  return pageMetadata("/diagnostico", lang, meta);
 }
 
-/** El diagnòstic de cinc preguntes (proposta nostra, no del briefing: docs/redisseny-2026-12.md). */
+/** El diagnòstic de cinc preguntes (proposta nostra, no de la presentació: docs/presentacio-2026-12.md). */
 export default async function Page({ params }: PageProps<"/[lang]/diagnostico">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();

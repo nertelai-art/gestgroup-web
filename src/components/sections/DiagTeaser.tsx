@@ -3,11 +3,11 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { routes } from "@/lib/routes";
 
-/** La crida al diagnòstic de la portada, sota els serveis. No és del briefing: proposta nostra. */
+/** La crida al diagnòstic de la portada, sota els serveis. No és de la presentació: proposta nostra. */
 export function DiagTeaser({ locale, t }: { locale: Locale; t: Dictionary }) {
   const d = t.diag.teaser;
   return (
-    <section aria-labelledby="diag-teaser-title" className="relative pb-24 md:pb-32">
+    <section aria-labelledby="diag-teaser-title" className="relative py-20 md:py-24">
       <div className="container-x">
         <div className="diag-teaser reveal">
           <div aria-hidden className="diag-teaser-dots">

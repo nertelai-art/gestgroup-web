@@ -15,4 +15,4 @@ export const routes = {
 } as const;
 
 /** Els camins de totes les pàgines, sense idioma: per al sitemap i per a les proves. */
-export const pagePaths = ["", "/gestcost", "/gesthelp", "/gestmentoring", "/quienes-somos", "/diagnostico", "/contacto", "/aviso-legal", "/privacidad", "/cookies"] as const;
+export const pagePaths = ["", "/gestcost", "/gesthelp", "/gestmanager", "/gestworld", "/quienes-somos", "/diagnostico", "/contacto", "/aviso-legal", "/privacidad", "/cookies"] as const;

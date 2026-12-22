@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ServiceView } from "@/components/pages/ServiceView";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 
 const id = "gestcost";
 
@@ -10,7 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/gestcost">
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const { meta } = getDictionary(lang).servicePages[id];
-  return { title: meta.title, description: meta.description, alternates: { canonical: `/${lang}/${id}` }, openGraph: meta };
+  return pageMetadata("/gestcost", lang, meta);
 }
 
 export default async function Page({ params }: PageProps<"/[lang]/gestcost">) {

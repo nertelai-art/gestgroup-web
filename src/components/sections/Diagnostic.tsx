@@ -1,5 +1,6 @@
 "use client";
 
+import { serviceColors } from "@/lib/service-colors";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
@@ -9,7 +10,7 @@ import { diagnose, diagnosisStorageKey, reasons, summarize } from "@/lib/diagnos
 import { diagnosisBookingKey, packDiagnosis } from "@/lib/booking";
 import { routes } from "@/lib/routes";
 
-const colors = { gestcost: "#1d74b3", gesthelp: "#6a52e0", gestmentoring: "#b00080" } as const;
+const colors = serviceColors;
 
 /**
  * El diagnòstic: cinc preguntes d'una sola resposta i, al final, per quin servei començaríem. No desa
@@ -124,7 +125,6 @@ export function Diagnostic({ locale, t }: { locale: Locale; t: Dictionary }) {
                       <span className="min-w-0">
                         <span className="diag-result-name display block text-2xl">{page.name}</span>
                         <span className="diag-result-tag block font-semibold">{page.tagline}</span>
-                        <span className="mt-2 block text-slate">{page.cardText}</span>
                         {/* Per què surt: les respostes de l'usuari que l'han fet sortir, tal com les va triar. */}
                         <span className="mt-3 flex flex-wrap gap-2">
                           {reasons(answers, id).map((q) => (
@@ -142,7 +142,7 @@ export function Diagnostic({ locale, t }: { locale: Locale; t: Dictionary }) {
             </ul>
           ) : null}
           <div className="closing-panel diag-cta">
-            <p className="display relative max-w-xl text-[clamp(1.35rem,2.6vw,2rem)]">{t.start.title}</p>
+            <p className="display relative max-w-xl text-[clamp(1.35rem,2.6vw,2rem)]">{t.value.heading}</p>
             <div className="relative flex flex-wrap items-center gap-3">
               <Link href={routes.booking(locale)} className="btn btn-light" onClick={keep}>
                 {t.nav.cta}
