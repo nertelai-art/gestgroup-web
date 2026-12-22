@@ -138,7 +138,8 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
   viatgen per darrere, per al dia que la cita es creï de debò (`gg-diagnostico-cita` a sessionStorage).
 - **WhatsApp**: el botó de la pàgina de contacte només surt amb `NEXT_PUBLIC_WHATSAPP` (xifres amb el 34).
   A la seva web només hi ha el fix: s'ha de demanar a Gestgroup quin número té WhatsApp.
-- Si s'acaba incrustant el Bookings, la política de galetes ha de dir que hi ha un servei de Microsoft.
+- Si s'acaba incrustant el Bookings (o una analítica), cal refer la política de galetes i no carregar-lo fins que la
+  persona hi estigui d'acord, com ja es fa amb el vídeo de YouTube.
 - **El formulari no s'envia enlloc**: `/api/contact` valida i respon `delivered: false`. S'ha de preguntar
   a Gestgroup a quin correu el volen (fins ara es comptava amb `gestgroup@gestgroup.es`); l'enviament
   (Resend) és a la PR #5.
@@ -156,8 +157,9 @@ surt cada pàgina, què hem fet diferent i què s'ha de confirmar.
   esborrat de Vercel: el projecte no en té cap.
 - Sota el peu hi ha la franja «Web feta per Nertel» (`nertel-credit.ts`), com a les altres webs de
   clients. Quan passi a `gestgroup.es`, canvia-hi el `utm_source` (i la prova).
-- El web no fa servir galetes pròpies (el tema es desa a `localStorage`): la política de galetes s'ha de
-  refer quan passi al domini, i l'avís legal l'ha de revisar Gestgroup.
+- El web no posa galetes pròpies. La política de galetes (`src/data/legal.ts`, 22-12-2026) explica les tres claus que
+  desa al navegador i el vídeo de YouTube; una prova falla si el codi en desa una de nova sense dir-ho. Els textos
+  legals els ha de revisar Gestgroup.
 
 ## Git
 

@@ -502,7 +502,7 @@ const es = {
     privacy: "Política de privacidad",
     cookies: "Política de cookies",
     note: "Información legal de GESTGROUP IT SERVICES S.L.",
-    updated: "Texto de la «Nota legal y política de cookies» de gestgroup.es.",
+    updated: "Titular de esta web: GESTGROUP IT SERVICES S.L.",
   },
   notFound: {
     title: "Esta página no existe",

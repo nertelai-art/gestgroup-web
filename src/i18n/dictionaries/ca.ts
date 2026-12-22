@@ -488,7 +488,7 @@ const ca: Dictionary = {
     privacy: "Política de privacitat",
     cookies: "Política de galetes",
     note: "Informació legal de GESTGROUP IT SERVICES S.L.",
-    updated: "El text és en castellà, com el de la «Nota legal y política de cookies» de gestgroup.es.",
+    updated: "El text d'aquesta pàgina és en castellà.",
   },
   notFound: {
     title: "Aquesta pàgina no existeix",

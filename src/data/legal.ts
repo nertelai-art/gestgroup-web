@@ -1,7 +1,6 @@
-// Textos legals. La política de privacitat i la de galetes són CÒPIA LITERAL de la «Nota legal y política
-// de Cookies» de gestgroup.es (nota-legal.php, consultada el 23-10-2026); només s'hi ha corregit
-// «fimalidad». L'avís legal no existeix a la seva web: el redacta Nertel amb les seves dades i està
-// pendent de revisió per Gestgroup (vegeu docs/fonts.md).
+// Textos legals. La política de privacitat és CÒPIA LITERAL de la «Nota legal» de gestgroup.es
+// (nota-legal.php, consultada el 23-10-2026). La de galetes i l'avís legal els redacta Nertel: la de la
+// web vella descrivia galetes que aquest web no posa, i avís legal no en tenien. Els ha de revisar Gestgroup.
 // Els enllaços van en format [text](url); `{lang}` es canvia per l'idioma de la pàgina.
 
 import { site } from "./site";
@@ -119,114 +118,54 @@ export const privacyPolicy: LegalBlock[] = [
   },
 ];
 
-const cookieHead = ["Nombre", "Titular", "Duración", "Finalidad"];
-const analytics = "[Consultar](https://www.google.com/analytics/learn/privacy.html?hl=es)";
-
+/**
+ * Escrita per Nertel a partir del que fa el codi (22-12-2026): cap galeta pròpia, tres claus al
+ * navegador i el vídeo de YouTube, que només es carrega en prémer-lo. La prova obliga a afegir-hi
+ * qualsevol clau nova. Si s'incrusta el Bookings o una analítica, cal refer-la i mirar el consentiment.
+ */
 export const cookiePolicy: LegalBlock[] = [
-  { kind: "h3", text: "¿Qué son las Cookies?" },
+  { kind: "p", text: "Esta web no utiliza cookies propias, ni técnicas, ni de análisis, ni de publicidad. Por eso no te mostramos ningún aviso de cookies." },
+  { kind: "h3", text: "Qué es una cookie" },
   {
     kind: "p",
-    text: "Las cookies son pequeños archivos de datos que se reciben en el terminal desde el sitio Web visitado y se usan para registrar ciertas interacciones de la navegación en un sitio Web almacenando datos que podrán ser actualizados y recuperados. Estos archivos se almacenan en el ordenador del usuario y contiene datos anónimos que no son perjudiciales para su equipo. Se utilizan para recordar las preferencias del usuario, como el idioma seleccionado, datos de acceso o personalización de la página.",
+    text: "Una cookie es un pequeño archivo que una web guarda en tu dispositivo para reconocerlo o recordar información. Hay tecnologías parecidas, como el almacenamiento del navegador, que sirven para guardar datos sin enviarlos en cada visita.",
   },
+  { kind: "h3", text: "Qué guardamos en tu navegador" },
   {
     kind: "p",
-    text: "Las cookies también pueden ser utilizadas para registrar información anónima acerca de cómo un visitante utiliza un sitio. Por ejemplo, desde qué página Web ha accedido, o si ha utilizado un 'banner' publicitario para llegar.",
-  },
-  { kind: "h3", text: "¿Por qué esta web utiliza cookies?" },
-  {
-    kind: "p",
-    text: `${legal.name} utiliza cookies estrictamente necesarias y esenciales para que usted utilice nuestros sitios Web y le permitan moverse libremente, utilizar áreas seguras, opciones personalizadas, etc. Éstas se utilizan para ayudar a mejorar el servicio al cliente, midiendo el uso y el rendimiento de la página, para optimizarla y personalizarla.`,
-  },
-  {
-    kind: "p",
-    text: `Nuestros sitios también pueden tener enlaces de redes sociales (como Facebook o Twitter). ${legal.name} no controla las cookies utilizadas por estas Web externas. Para más información sobre las cookies de las redes sociales u otras Webs ajenas, aconsejamos revisar sus propias políticas de cookies.`,
+    text: "Usamos el almacenamiento del navegador solo para funciones que tú activas. Estos datos se quedan en tu dispositivo, salvo que nos envíes el formulario con tus respuestas, y no sirven para identificarte ni para seguir tu navegación.",
   },
   {
     kind: "table",
-    caption: "Según su finalidad",
-    head: ["Tipo", "Descripción"],
+    head: ["Nombre", "Para qué sirve", "Cuándo se guarda", "Duración"],
     rows: [
-      [
-        "Cookies técnicas",
-        "Las cookies técnicas son aquellas imprescindibles y estrictamente necesarias para el correcto funcionamiento de un portal Web y la utilización de las diferentes opciones y servicios que ofrece. Por ejemplo, las que sirven para el mantenimiento de la sesión, la gestión del tiempo de respuesta, rendimiento o validación de opciones, utilizar elementos de seguridad, compartir contenido con redes sociales, etc.",
-      ],
-      [
-        "Cookies de personalización",
-        "Estas cookies permiten al usuario especificar o personalizar algunas características de las opciones generales de la página Web, Por ejemplo, definir el idioma, configuración regional o tipo de navegador.",
-      ],
-      [
-        "Cookies analíticas",
-        "Las cookies analíticas son las utilizadas por nuestros portales Web, para elaborar perfiles de navegación y poder conocer las preferencias de los usuarios del mismo con el fin de mejorar la oferta de productos y servicios. Por ejemplo, mediante una cookie analítica se controlarían las áreas geográficas de mayor interés de un usuario, cuál es el producto de más aceptación, etc.",
-      ],
-      [
-        "Cookies publicitarias / de publicidad",
-        "Las cookies publicitarias permiten la gestión de los espacios publicitarios en base a criterios concretos. Por ejemplo la frecuencia de acceso, el contenido editado, etc. Las cookies de publicidad permiten a través de la gestión de la publicidad almacenar información del comportamiento a través de la observación de hábitos, estudiando los accesos y formando un perfil de preferencias del usuario, para ofrecerle publicidad relacionada con los intereses de su perfil.",
-      ],
+      ["gg-theme", "Recordar si prefieres el tema claro o el oscuro", "Al pulsar el botón del tema", "Hasta que lo borres"],
+      ["gg-diagnostico", "Llevar tus respuestas del diagnóstico al formulario de contacto", "Al elegir enviar tus respuestas o reservar", "Hasta que se abre el formulario o cierras la pestaña"],
+      ["gg-diagnostico-cita", "Llevar los servicios recomendados y tus respuestas a la reserva", "Al elegir enviar tus respuestas o reservar", "Hasta que cierras la pestaña"],
     ],
   },
-  {
-    kind: "table",
-    caption: "Según plazo",
-    head: ["Tipo", "Descripción"],
-    rows: [
-      ["Cookies de sesión", "Las cookies de sesión son aquellas que duran el tiempo que el usuario está navegando por la página Web y se borran al término."],
-      [
-        "Cookies persistentes",
-        "Estas cookies quedan almacenadas en el terminal del usuario, por un tiempo más largo, facilitando así el control de las preferencias elegidas sin tener que repetir ciertos parámetros cada vez que se visite el sitio Web.",
-      ],
-    ],
-  },
-  { kind: "h3", text: "¿Qué uso le damos a los diferentes tipos de cookies?" },
-  {
-    kind: "table",
-    caption: "Cookies Esenciales",
-    head: cookieHead,
-    rows: [
-      ["rgpdModel", "Propia", "Ilimitado", "Recoge la validación de cookies"],
-      ["rgpdModelGroup", "Propia", "Ilimitado", "Recoge el número de grupos de cookies"],
-      ["group_1", "Propia", "Ilimitado", "Recoge aceptación o no del grup1"],
-      ["group_2", "Propia", "Ilimitado", "Recoge aceptación o no del grup2"],
-      ["group_3", "Propia", "Ilimitado", "Recoge aceptación o no del grup3"],
-    ],
-  },
-  { kind: "table", caption: "Cookies Funcionalidad", head: cookieHead, rows: [["PHPSESSID", "Propia", "Ilimitado", "Recordar el idioma"]] },
-  {
-    kind: "table",
-    caption: "Cookies Analítica",
-    head: cookieHead,
-    rows: [
-      ["_gat_gtag_UA_43438553_13", "Google Analytics", "30 minutos", analytics],
-      ["_gid", "Google Analytics", "30 minutos", analytics],
-      ["_ga", "Google Analytics", "2 años", analytics],
-    ],
-  },
-  { kind: "table", caption: "Cookies Publicidad", head: cookieHead, rows: [["N/A", "N/A", "N/A", "N/A"]] },
-  { kind: "h3", text: "¿Y si no quiero tener estas cookies o no hago nada al respecto?" },
+  { kind: "h3", text: "Vídeo de YouTube" },
   {
     kind: "p",
-    text: "Para cumplir con la legislación vigente, tenemos que pedir su permiso para gestionar cookies. Si decide no autorizar el tratamiento indicándonos su no conformidad, sólo usaríamos las cookies técnicas, puesto que son imprescindibles para la navegación por nuestra Web. En este caso, no almacenaríamos ninguna cookie. En el caso de seguir navegando por nuestro sitio Web sin denegar su autorización implica que acepta su uso.",
+    text: "La entrevista de esta web está alojada en YouTube, un servicio de Google. No se carga nada de YouTube hasta que pulsas para verla. Al hacerlo, tu navegador se conecta con Google, que recibe datos como tu dirección IP y puede guardar o leer información en tu dispositivo. Usamos la versión de privacidad mejorada de YouTube (youtube-nocookie.com).",
   },
-  {
-    kind: "p",
-    text: "Tenga en cuenta que si rechaza o borra las cookies de navegación, no podremos mantener sus preferencias, algunas características de las páginas no estarán operativas, no podremos ofrecerle servicios personalizados y cada vez que vaya a navegar por nuestra Web tendremos que solicitarle de nuevo su autorización para el uso de cookies.",
-  },
-  {
-    kind: "p",
-    text: "Si aún así, decide modificar la configuración de su acceso a la página Web, debe saber que es posible eliminar las cookies o impedir que se registre esta información en su equipo en cualquier momento mediante la modificación de los parámetros de configuración de su navegador:",
-  },
+  { kind: "p", text: "Google explica cómo trata esos datos en su [Política de privacidad](https://policies.google.com/privacy?hl=es). Si no quieres esa conexión, no reproduzcas el vídeo: el resto de la web funciona igual." },
+  { kind: "h3", text: "Enlaces a otras webs" },
+  { kind: "p", text: "Los enlaces a otras webs, como LinkedIn o Google Maps, te llevan a sitios con sus propias políticas de cookies." },
+  { kind: "h3", text: "Cómo borrar estos datos" },
+  { kind: "p", text: "Puedes borrar o bloquear las cookies y los datos guardados desde la configuración de tu navegador:" },
   {
     kind: "ul",
     items: [
-      "[Configuración de cookies de Internet Explorer](http://windows.microsoft.com/es-es/windows-vista/block-or-allow-cookies)",
-      "[Configuración de cookies de Firefox](http://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-que-los-sitios-we)",
-      "[Configuración de cookies de Google Chrome](https://support.google.com/chrome/answer/95647?hl=es)",
-      "[Configuración de cookies de Safari](http://support.apple.com/kb/HT1677?viewlocale=es_ES&locale=es_ES)",
+      "[Google Chrome](https://support.google.com/chrome/answer/95647?hl=es)",
+      "[Mozilla Firefox](https://support.mozilla.org/es/kb/Borrar%20cookies)",
+      "[Safari](https://support.apple.com/es-es/guide/safari/sfri11471/mac)",
+      "[Microsoft Edge](https://support.microsoft.com/es-es/microsoft-edge)",
     ],
   },
-  {
-    kind: "p",
-    text: "Estos navegadores están sometidos a actualizaciones o modificaciones, por lo que no podemos garantizar que se ajusten completamente a la versión de su navegador. También puede ser que utilice otro navegador no contemplado en estos enlaces como Konqueror, Arora, Flock, etc. Para evitar estos desajustes, puede acceder directamente desde las opciones de su navegador que se encuentra generalmente en el menú de Opciones, en la sección de 'Privacidad'. (Por favor, consulte la ayuda de su navegador para más información.)",
-  },
+  { kind: "h3", text: "Responsable y cambios" },
+  { kind: "p", text: `El responsable de esta web es ${legal.name} Para cualquier duda, escribe a ${email}. Si la web empieza a usar cookies u otros servicios externos, actualizaremos esta página.` },
+  { kind: "p", text: "Última actualización: 22 de diciembre de 2026." },
 ];
 
 export const legalPages = {

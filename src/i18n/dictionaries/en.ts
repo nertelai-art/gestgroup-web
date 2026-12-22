@@ -488,7 +488,7 @@ const en: Dictionary = {
     privacy: "Privacy policy",
     cookies: "Cookie policy",
     note: "Legal information for GESTGROUP IT SERVICES S.L.",
-    updated: "The text is in Spanish, as in the «Nota legal y política de cookies» on gestgroup.es.",
+    updated: "The text on this page is in Spanish.",
   },
   notFound: {
     title: "This page does not exist",

@@ -100,4 +100,4 @@ continua vigent, i que la visió i la missió del PowerPoint antic són les actu
   ara les dades del Registre Mercantil, tretes del BORME.
 - **No és públic enlloc**: la pàgina de Microsoft Bookings ni les xifres dels gràfics (clients i estalvi per any,
   repartiment de costos). Només les pot donar Gestgroup.
-- La política de galetes descriu les de la web vella (Google Analytics inclòs), que el web nou no posa: s'ha de refer.
+- La política de galetes s'ha refet: la de la web vella descrivia Google Analytics i altres galetes que aquest web no posa.
